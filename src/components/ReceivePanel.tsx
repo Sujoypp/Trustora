@@ -90,7 +90,7 @@ export function ReceivePanel({ address }: { address?: string }) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-pretty" style={{ color: 'var(--muted)' }}>
-        <strong style={{ color: 'var(--ink)' }}>Request USDC.</strong> Set an amount and a reference, then share the link, QR code or message. Whoever opens it gets a payment form filled in for you, on Arc Mainnet.
+        <strong style={{ color: 'var(--ink)' }}>Create Payment Request.</strong> Set an amount and a memo, then share the link, QR code or message. Whoever opens it gets a payment form filled in for you, on Arc Mainnet.
       </p>
 
       <div className="glass-inner rounded-2xl p-4">
@@ -120,7 +120,7 @@ export function ReceivePanel({ address }: { address?: string }) {
         <input
           value={note}
           onChange={(e) => setNote(e.target.value.slice(0, LINK_NOTE_MAX))}
-          placeholder="Reference or memo, for example INV-1024 (optional)"
+          placeholder="Memo or reference, for example INV-1024 (optional)"
           aria-label="Reference memo (optional)"
           className="w-full bg-transparent text-sm outline-none placeholder:text-slate-600"
         />

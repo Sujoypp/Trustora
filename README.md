@@ -54,6 +54,10 @@ The Escrow screen stays off until `VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET` points 
 
 `bun run deploy:flows` deploys the invoice, split and recurring contract the same way.
 
+## Contacts
+
+Saved contacts (a name and a wallet address) are kept in this browser only, one list per connected wallet. Pick one from the book icon in the Send form, or save a new address right there.
+
 ## Insights and records
 
 - Advanced Analytics, Transaction Intelligence and Wallet Trust Profiles read your confirmed payments and onchain records. They need no extra contract.

@@ -232,15 +232,29 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
             <span className="tabular-nums" style={{ color: 'var(--subtle)' }}>
               {balanceRaw !== undefined ? `Balance ${hideBalance ? MASK : formatUsdc(balanceRaw)} USDC` : 'Balance unavailable'}
             </span>
-            <button
-              type="button"
-              onClick={fillMax}
-              disabled={busy || balanceRaw === undefined}
-              className="ghost-btn min-h-8 rounded-lg border px-3 font-semibold tracking-wide disabled:opacity-40"
-              style={{ borderColor: 'rgba(79,140,255,0.35)', color: 'var(--accent)' }}
-            >
-              MAX
-            </button>
+            <span className="flex items-center gap-1.5" role="group" aria-label="Quick amounts">
+              {['10', '50', '100'].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setAmount(preset)}
+                  disabled={busy}
+                  className="ghost-btn min-h-8 rounded-lg border px-3 font-semibold tabular-nums disabled:opacity-40"
+                  style={{ borderColor: 'var(--border)', color: 'var(--ink-2)' }}
+                >
+                  {preset}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={fillMax}
+                disabled={busy || balanceRaw === undefined}
+                className="ghost-btn min-h-8 rounded-lg border px-3 font-semibold tracking-wide disabled:opacity-40"
+                style={{ borderColor: 'rgba(79,140,255,0.35)', color: 'var(--accent)' }}
+              >
+                MAX
+              </button>
+            </span>
           </div>
         </div>
 

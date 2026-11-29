@@ -1,12 +1,11 @@
 import { ArrowDownLeft, ArrowUpRight, BadgeCheck, BarChart3, Lightbulb, UserRound, BadgeCheck as ProofIcon, CalendarClock, ExternalLink, FileText, Handshake, Link2, Network, QrCode, Split } from 'lucide-react'
+import { useReadContract } from 'wagmi'
 import { AddressBadge } from '@/components/AddressBadge'
 import { StatusPill } from '@/components/ActivityFeed'
 import { PortfolioStrip } from '@/components/PortfolioStrip'
 import { FeatureCard } from '@/components/FeatureCard'
-import { NetworkMetrics } from '@/components/NetworkPill'
-import { BridgeIcon, ContractIcon, HistoryIcon, SendIcon, SwapIcon, VaultIcon } from '@/components/ToolIcons'
+import { BridgeIcon, ContractIcon, SendIcon, SwapIcon, VaultIcon } from '@/components/ToolIcons'
 import { ESCROW_ADDRESS, FLOWS_ADDRESS } from '@/lib/contracts'
-import { useTrustScore } from '@/hooks/useTrustScore'
 import { useApp } from '@/lib/appContext'
 import { useCctpReadiness, type CctpState } from '@/lib/cctp'
 import { useContractStatus, type ContractState } from '@/lib/contractStatus'
@@ -14,7 +13,7 @@ import { formatUsdc, timeAgo } from '@/lib/format'
 import { MASK } from '@/lib/prefs'
 import { paymentToReceipt } from '@/lib/receipt'
 import { navigate } from '@/lib/router'
-import { CHAIN_ID, NETWORK_NAME, ROUTER_ADDRESS } from '@/lib/trustora'
+import { CHAIN_ID, NETWORK_NAME, ROUTER_ADDRESS, trustoraAbi } from '@/lib/trustora'
 import { buildAddressExplorerUrl } from '@/onchain-facts'
 
 const CONTRACT_LABEL: Record<ContractState, string> = {
@@ -40,6 +39,7 @@ const TOOLS = [
   { to: '/analytics', title: 'Advanced Analytics', description: 'Cash flow, counterparties and habits from your confirmed payments.', icon: BarChart3, contract: undefined },
   { to: '/insights', title: 'Transaction Intelligence', description: 'Spot new recipients, duplicates and payments that should be automated.', icon: Lightbulb, contract: undefined },
   { to: '/profile', title: 'Wallet Trust Profile', description: 'A verifiable wallet reputation you can look up and share.', icon: UserRound, contract: undefined },
+  { to: '/vault', title: 'Trustora Score & Mainnet Status', description: 'Your transparent reputation score, self-custody status, CCTP readiness and live network health.', icon: VaultIcon, contract: undefined },
   { to: '/proof', title: 'Onchain Proof', description: 'Verify transactions and records straight from Arc Mainnet.', icon: ProofIcon, contract: undefined },
 ] as const
 
@@ -61,13 +61,13 @@ function Chip({ ok, children }: { ok: boolean; children: React.ReactNode }) {
 export function DashboardPage() {
   const app = useApp()
   const balanceRaw = app.balance?.raw
-  const trust = useTrustScore(app.address, balanceRaw, app.history.payments)
   const contract = useContractStatus()
   const cctp = useCctpReadiness()
   const payments = app.history.payments
-  const recent = payments.slice(0, 3)
+  const recent = payments.slice(0, 5)
   const hide = app.prefs.hideBalances
   const contractOk = contract === 'verified' || contract === 'live'
+  const { data: noteLimit } = useReadContract({ address: ROUTER_ADDRESS, abi: trustoraAbi, functionName: 'MAX_NOTE_BYTES', chainId: CHAIN_ID, query: { enabled: Boolean(ROUTER_ADDRESS) } })
 
   return (
     <div className="grid gap-4">
@@ -139,98 +139,89 @@ export function DashboardPage() {
         </FeatureCard>
 
         <FeatureCard
-          title="Smart Contract"
-          description={`The Trustora payment contract on ${NETWORK_NAME}: address, live status and explorer link.`}
+          title="Smart Contract & History"
+          description={`The verified Trustora payment contract on ${NETWORK_NAME}, and your latest payments. Select a payment to open its digital receipt.`}
           to="/contract"
           icon={ContractIcon}
           color="#22d3ee"
           order={4}
+          className="sm:col-span-2 lg:col-span-3"
         >
-          <div className="space-y-2.5">
-            <span className="flex items-center gap-1.5 font-semibold" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
-              {contractOk && <BadgeCheck className="size-4" aria-hidden="true" />}
-              {CONTRACT_LABEL[contract]}
-            </span>
-            {ROUTER_ADDRESS ? (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <AddressBadge address={ROUTER_ADDRESS} short />
-                <a
-                  href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium underline underline-offset-2"
-                  style={linkStyle}
-                >
-                  Verify on Arc Explorer
-                  <ExternalLink className="size-3" aria-hidden="true" />
-                </a>
-              </div>
-            ) : (
-              <span style={muted}>Set the contract address to turn on sending.</span>
-            )}
-          </div>
-        </FeatureCard>
-
-        <FeatureCard
-          title="Transaction History"
-          description="Your latest activity. Select a payment to open its digital receipt."
-          to="/history"
-          icon={HistoryIcon}
-          color="#4f8cff"
-          order={5}
-        >
-          {recent.length === 0 ? (
-            <span style={muted}>No payments yet</span>
-          ) : (
-            <ul className="-my-1">
-              {recent.map((p) => {
-                const received = p.direction === 'received'
-                const Arrow = received ? ArrowDownLeft : ArrowUpRight
-                return (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      onClick={() => app.openReceipt(paymentToReceipt(p))}
-                      className="flex w-full items-center justify-between gap-3 rounded-md py-1.5 text-left transition-colors duration-150 hover:bg-white/[0.04]"
-                    >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <Arrow className="size-3.5 shrink-0" style={{ color: received ? 'var(--emerald)' : '#a9c6ff' }} aria-hidden="true" />
-                        <span className="truncate font-medium tabular-nums" style={strong}>
-                          {received ? '+' : '-'}
-                          {hide ? MASK : formatUsdc(p.amountRaw)} USDC
-                        </span>
-                        <span className="hidden shrink-0 sm:inline" style={muted}>
-                          {timeAgo(p.timestamp)}
-                        </span>
-                      </span>
-                      <StatusPill status={p.status} />
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </FeatureCard>
-
-        <FeatureCard
-          title="Trustora Score & Mainnet Status"
-          description="Your transparent reputation score, self-custody status, CCTP readiness and live network health."
-          to="/vault"
-          icon={VaultIcon}
-          color="#22d3ee"
-          order={6}
-        >
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="display text-xl font-bold tabular-nums" style={strong}>
-                {trust.result ? trust.result.score : '--'}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="space-y-2.5">
+              <span className="flex items-center gap-1.5 font-semibold" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
+                {contractOk && <BadgeCheck className="size-4" aria-hidden="true" />}
+                {CONTRACT_LABEL[contract]}
               </span>
-              <span style={muted}>/ 100</span>
-              {trust.result && <span className="font-semibold" style={{ color: trust.result.score >= 70 ? 'var(--emerald)' : '#a9c6ff' }}>{trust.result.tier}</span>}
-              {!trust.enabled && <span style={muted}>Connect to see your score</span>}
+              {ROUTER_ADDRESS ? (
+                <>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <AddressBadge address={ROUTER_ADDRESS} short />
+                    <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium underline underline-offset-2" style={linkStyle}>
+                      Arc Explorer
+                      <ExternalLink className="size-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <dl className="space-y-1 text-xs" style={muted}>
+                    <div className="flex justify-between gap-3">
+                      <dt>Network</dt>
+                      <dd style={strong}>
+                        {NETWORK_NAME} (chain {CHAIN_ID})
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt>Custody</dt>
+                      <dd style={strong}>Non-custodial, no owner, no fees</dd>
+                    </div>
+                    {noteLimit !== undefined && (
+                      <div className="flex justify-between gap-3">
+                        <dt>Note limit</dt>
+                        <dd style={strong}>{noteLimit.toString()} bytes (read from the contract)</dd>
+                      </div>
+                    )}
+                  </dl>
+                </>
+              ) : (
+                <span style={muted}>Set the contract address to turn on sending.</span>
+              )}
             </div>
-            <div style={muted}>
-              <NetworkMetrics />
+
+            <div>
+              <p className="eyebrow mb-1">Recent payments</p>
+              {recent.length === 0 ? (
+                <span style={muted}>No payments yet</span>
+              ) : (
+                <ul className="-my-1">
+                  {recent.map((p) => {
+                    const received = p.direction === 'received'
+                    const Arrow = received ? ArrowDownLeft : ArrowUpRight
+                    return (
+                      <li key={p.id}>
+                        <button
+                          type="button"
+                          onClick={() => app.openReceipt(paymentToReceipt(p))}
+                          className="flex w-full items-center justify-between gap-3 rounded-md py-1.5 text-left transition-colors duration-150 hover:bg-white/[0.04]"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <Arrow className="size-3.5 shrink-0" style={{ color: received ? 'var(--emerald)' : '#a9c6ff' }} aria-hidden="true" />
+                            <span className="truncate font-medium tabular-nums" style={strong}>
+                              {received ? '+' : '-'}
+                              {hide ? MASK : formatUsdc(p.amountRaw)} USDC
+                            </span>
+                            <span className="hidden shrink-0 sm:inline" style={muted}>
+                              {timeAgo(p.timestamp)}
+                            </span>
+                          </span>
+                          <StatusPill status={p.status} />
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+              <button type="button" onClick={() => navigate('/history')} className="mt-2 inline-flex min-h-8 items-center gap-1 text-xs font-semibold underline underline-offset-2" style={linkStyle}>
+                View all history
+              </button>
             </div>
           </div>
         </FeatureCard>

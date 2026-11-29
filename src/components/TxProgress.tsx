@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Hex } from 'viem'
 import { Check } from 'lucide-react'
@@ -12,8 +13,12 @@ interface Props {
   title: string
 }
 
-const WALLET_COPY: Partial<Record<SendPhase, string>> = {
+const PREPARE_COPY: Partial<Record<SendPhase, string>> = {
+  preparing: 'Checking your balance and allowance.',
   switching: `Approve the switch to ${NETWORK_NAME} in your wallet.`,
+}
+
+const WALLET_COPY: Partial<Record<SendPhase, string>> = {
   'signing-approval': 'Confirm the one-time USDC allowance in your wallet.',
   'confirming-approval': `Confirming your allowance on ${NETWORK_NAME}.`,
   signing: 'Review the details and sign in your wallet.',
@@ -21,18 +26,22 @@ const WALLET_COPY: Partial<Record<SendPhase, string>> = {
 
 type StepState = 'done' | 'active' | 'todo'
 
-/** Live three-step progress for a transaction: Signing, Broadcasting, Confirmed. */
+/** Live progress for a transaction: Preparing, Wallet, Network, then Confirmed. */
 export function TxProgress({ phase, txHash, title }: Props) {
+  const [hiddenFor, setHiddenFor] = useState<string | null>(null)
   if (phase === 'idle') return null
-  const current = phase === 'confirming' ? 1 : 0
+  // Once the transaction is on the network the window can step aside; the Send button stays locked and the receipt still opens.
+  if (phase === 'confirming' && txHash && hiddenFor === txHash) return null
+  const current = phase === 'preparing' || phase === 'switching' ? 0 : phase === 'confirming' ? 2 : 1
   const state = (i: number): StepState => (i < current ? 'done' : i === current ? 'active' : 'todo')
 
   const steps: { label: string; detail: React.ReactNode }[] = [
-    { label: 'Signing', detail: current > 0 ? 'Signed in your wallet.' : WALLET_COPY[phase] },
+    { label: 'Preparing', detail: current > 0 ? 'Ready.' : PREPARE_COPY[phase] },
+    { label: 'Wallet', detail: current > 1 ? 'Signed in your wallet.' : current === 1 ? WALLET_COPY[phase] : 'Opens as soon as the checks pass.' },
     {
-      label: 'Broadcasting',
+      label: 'Network',
       detail:
-        current === 1 ? (
+        current === 2 ? (
           <>
             Sent to {NETWORK_NAME}. Waiting for it to confirm.
             {txHash && (
@@ -86,6 +95,11 @@ export function TxProgress({ phase, txHash, title }: Props) {
             )
           })}
         </ol>
+        {phase === 'confirming' && txHash && (
+          <button type="button" onClick={() => setHiddenFor(txHash)} className="ghost-btn mt-5 min-h-10 w-full border text-sm font-semibold" style={{ borderColor: 'var(--border)' }}>
+            Keep working while it confirms
+          </button>
+        )}
       </div>
     </div>,
     document.body,

@@ -106,6 +106,7 @@ export function usePaymentHistory(account?: Address) {
   const key = account && ROUTER_ADDRESS ? `${ROUTER_ADDRESS.toLowerCase()}:${account.toLowerCase()}` : ''
   const [state, setState] = useState<HistoryState>(() => emptyState(key))
   const scanRef = useRef<() => Promise<void>>(() => Promise.resolve())
+  const addRef = useRef<(payment: Payment) => void>(() => undefined)
 
   useEffect(() => {
     if (!client || !account || !ROUTER_ADDRESS) return
@@ -211,6 +212,13 @@ export function usePaymentHistory(account?: Address) {
     }
 
     scanRef.current = scan
+    // A payment confirmed in this session is added at once, with the same id the scan would give it, so it never shows twice.
+    addRef.current = (payment) => {
+      if (ctx.cancelled || ctx.byId.has(payment.id)) return
+      ctx.byId.set(payment.id, payment)
+      patch({ payments: sortPayments([...ctx.byId.values()]) })
+      persist()
+    }
     void scan()
     // Poll only while the tab is visible, and catch up the moment it comes back.
     const timer = setInterval(() => {
@@ -228,10 +236,11 @@ export function usePaymentHistory(account?: Address) {
   }, [client, account, key])
 
   const refresh = useCallback(() => scanRef.current(), [])
+  const addConfirmed = useCallback((payment: Payment) => addRef.current(payment), [])
   const view = state.key === key ? state : emptyState(key)
 
   return useMemo(
-    () => ({ payments: view.payments, progress: view.progress, isLoading: view.isLoading, error: view.error, refresh }),
-    [view.payments, view.progress, view.isLoading, view.error, refresh],
+    () => ({ payments: view.payments, progress: view.progress, isLoading: view.isLoading, error: view.error, refresh, addConfirmed }),
+    [view.payments, view.progress, view.isLoading, view.error, refresh, addConfirmed],
   )
 }

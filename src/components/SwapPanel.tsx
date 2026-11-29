@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAccount, useSwitchChain } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
 import { ConnectKitButton } from 'connectkit'
@@ -47,6 +47,8 @@ export function SwapPanel() {
   const [slippage, setSlippage] = useState<number>(100)
   const [quote, setQuote] = useState<Quote | null>(null)
   const [busy, setBusy] = useState(false)
+  const [stage, setStage] = useState<'preparing' | 'wallet'>('preparing')
+  const locked = useRef(false)
   const [failure, setFailure] = useState<ErrorInfo | null>(null)
   const { gasPrice, balance } = useApp()
   const [done, setDone] = useState<{ hash?: Hex; out?: string; token: TokenId } | null>(null)
@@ -101,11 +103,15 @@ export function SwapPanel() {
   }
 
   async function swap() {
-    if (!connector || !current?.estimate) return
+    if (!connector || !current?.estimate || locked.current) return
+    // Lock instantly so a second click cannot start a second swap.
+    locked.current = true
     setBusy(true)
+    setStage('preparing')
     setFailure(null)
     try {
       const [kit, adapter] = await Promise.all([getKit(), createWalletAdapter(connector)])
+      setStage('wallet')
       const result = await kit.swap({ from: { adapter, chain: 'Arc' }, tokenIn: from, tokenOut: to, amountIn: amount, config: { slippageBps: slippage } })
       setDone({ hash: result.txHash as Hex | undefined, out: result.amountOut, token: to })
       setAmount('')
@@ -114,6 +120,7 @@ export function SwapPanel() {
     } catch (e) {
       setFailure(notifyError(e))
     } finally {
+      locked.current = false
       setBusy(false)
     }
   }
@@ -333,9 +340,25 @@ export function SwapPanel() {
           {switching ? 'Switching...' : `Switch to ${NETWORK_NAME}`}
         </button>
       ) : (
+        <>
         <button onClick={() => void swap()} disabled={!est || busy} className="cta min-h-12 w-full text-base font-semibold">
-          {busy ? 'Confirm in your wallet...' : est ? `Swap ${amount} ${label(from)} to ${label(to)}` : 'Enter an amount'}
+          {busy ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+              Confirming...
+            </span>
+          ) : est ? (
+            `Swap ${amount} ${label(from)} to ${label(to)}`
+          ) : (
+            'Enter an amount'
+          )}
         </button>
+        {busy && (
+          <p className="text-center text-xs" style={{ color: 'var(--muted)' }} role="status">
+            {stage === 'preparing' ? 'Preparing your swap...' : 'Confirm in your wallet, then the network confirms. This usually takes a few seconds.'}
+          </p>
+        )}
+        </>
       )}
     </section>
   )

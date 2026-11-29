@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useRef } from 'react'
 import { useAccount, usePublicClient, useSwitchChain, useWriteContract } from 'wagmi'
 import { erc20Abi, parseEventLogs, type Address, type Hex } from 'viem'
 import { Amount, gasTokenToUsdc, usdcDecimalsFor, usdcToGasToken } from '@/onchain-money'
@@ -16,6 +16,7 @@ import { notifyError } from '@/lib/errors'
 
 export type SendPhase =
   | 'idle'
+  | 'preparing'
   | 'switching'
   | 'signing-approval'
   | 'confirming-approval'
@@ -46,6 +47,7 @@ export function useSendPayment({ recipient, rail, amountRaw, note, onPending, on
   const { writeContractAsync } = useWriteContract()
   const { switchChainAsync } = useSwitchChain()
   const [phase, setPhase] = useState<SendPhase>('idle')
+  const submitting = useRef(false)
   const [txHash, setTxHash] = useState<Hex | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<{ sig: string; fee: FeeEstimate | null } | null>(null)
@@ -125,9 +127,13 @@ export function useSendPayment({ recipient, rail, amountRaw, note, onPending, on
 
   const send = useCallback(async () => {
     if (!address || !client || !ROUTER_ADDRESS || !recipient || amountRaw === null || amountRaw <= 0n) return
+    // Lock instantly: a second click before React re-renders cannot start a second payment.
+    if (submitting.current) return
+    submitting.current = true
     const router = ROUTER_ADDRESS
     setError(null)
     setTxHash(null)
+    setPhase('preparing')
     let pendingHash: Hex | undefined
     try {
       if (chainId !== CHAIN_ID) {
@@ -209,12 +215,14 @@ export function useSendPayment({ recipient, rail, amountRaw, note, onPending, on
         note,
         timestamp: event ? Number(event.args.timestamp) : Math.floor(Date.now() / 1000),
         feeUsdc: gasTokenToUsdc(CHAIN_ID, feeNative).raw,
+        logIndex: event?.logIndex ?? undefined,
       })
     } catch (e) {
       const info = notifyError(e)
       if (info.kind !== 'rejected') setError(info.message)
     } finally {
       if (pendingHash) onSettled(pendingHash)
+      submitting.current = false
       setPhase('idle')
     }
   }, [

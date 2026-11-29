@@ -341,7 +341,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
             {busy ? (
               <>
                 <Loader2 className="size-5 animate-spin" />
-                Processing...
+                Confirming...
               </>
             ) : (
               <>

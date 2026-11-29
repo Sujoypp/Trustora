@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAccount } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
 import { ConnectKitButton } from 'connectkit'
@@ -41,6 +41,7 @@ export function BridgePanel() {
   const [failure, setFailure] = useState<ErrorInfo | null>(null)
   const [result, setResult] = useState<BridgeResult | null>(null)
   const [stage, setStage] = useState<BridgeStage>('idle')
+  const locked = useRef(false)
 
   const fromName: BridgeChainName = into ? other : 'Arc'
   const toName: BridgeChainName = into ? 'Arc' : other
@@ -86,7 +87,9 @@ export function BridgePanel() {
   }, [key, connector, fromName, toName, amount])
 
   async function bridge() {
-    if (!connector) return
+    if (!connector || locked.current) return
+    // Lock instantly so a second click cannot start a second transfer.
+    locked.current = true
     setBusy(true)
     setResult(null)
     setFailure(null)
@@ -116,6 +119,7 @@ export function BridgePanel() {
       setFailure(notifyError(e))
     } finally {
       live.active = false
+      locked.current = false
       setBusy(false)
     }
   }
@@ -304,7 +308,12 @@ export function BridgePanel() {
         </ConnectKitButton.Custom>
       ) : (
         <button onClick={() => void bridge()} disabled={!valid || busy || loading || Boolean(current?.error) || problems.length > 0} className="cta min-h-12 w-full text-base font-semibold">
-          {busy ? 'Bridging... confirm in your wallet' : valid ? `Bridge ${amount} USDC to ${chainLabel(toName)}` : 'Enter an amount'}
+          {busy ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+              Confirming...
+            </span>
+          ) : valid ? `Bridge ${amount} USDC to ${chainLabel(toName)}` : 'Enter an amount'}
         </button>
       )}
     </section>

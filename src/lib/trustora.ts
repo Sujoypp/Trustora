@@ -64,4 +64,6 @@ export interface ReceiptData {
   note: string
   timestamp: number
   feeUsdc?: bigint
+  /** Position of the PaymentSent event in its block, so the payment can be shown in history before the next scan. */
+  logIndex?: number
 }

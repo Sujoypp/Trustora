@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useAccount, usePublicClient, useSwitchChain, useWriteContract } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
 import { erc20Abi, type Abi, type Address, type Hex, type TransactionReceipt } from 'viem'
@@ -36,6 +36,7 @@ export function useOnchainTx() {
   const [phase, setPhase] = useState<SendPhase>('idle')
   const [txHash, setTxHash] = useState<Hex | null>(null)
   const [title, setTitle] = useState('')
+  const submitting = useRef(false)
 
   const run = useCallback(
     async (req: TxRequest): Promise<TransactionReceipt | null> => {
@@ -43,8 +44,12 @@ export function useOnchainTx() {
         toast.error('Connect your wallet first', { id: 'connect-first' })
         return null
       }
+      // Lock instantly: a second click before React re-renders cannot start a second transaction.
+      if (submitting.current) return null
+      submitting.current = true
       setTitle(req.title)
       setTxHash(null)
+      setPhase('preparing')
       try {
         if (chainId !== CHAIN_ID) {
           setPhase('switching')
@@ -82,6 +87,7 @@ export function useOnchainTx() {
         notifyError(error)
         return null
       } finally {
+        submitting.current = false
         setPhase('idle')
       }
     },

@@ -126,7 +126,7 @@ export default function App() {
     }
   }, [])
 
-  const { refresh } = history
+  const { refresh, addConfirmed } = history
   const onTracked = useCallback(() => {
     void refetch()
     void refresh()
@@ -135,10 +135,27 @@ export default function App() {
   const onSuccess = useCallback(
     (data: ReceiptData) => {
       setReceipt(data)
+      // History shows the confirmed payment right away; the scan later finds the same event and does not repeat it.
+      if (data.logIndex !== undefined) {
+        addConfirmed({
+          id: `${data.txHash}-${data.logIndex}`,
+          txHash: data.txHash,
+          blockNumber: data.blockNumber,
+          logIndex: data.logIndex,
+          sender: data.sender,
+          recipient: data.recipient,
+          direction: data.recipient.toLowerCase() === data.sender.toLowerCase() ? 'self' : 'sent',
+          rail: data.rail,
+          amountRaw: data.amountRaw,
+          note: data.note,
+          timestamp: data.timestamp,
+          status: 'confirmed',
+        })
+      }
       void refetch()
       void refresh()
     },
-    [refetch, refresh],
+    [refetch, refresh, addConfirmed],
   )
 
   // Visitors with no wallet and no link parameters see the landing page; "Launch App" remembers the choice.

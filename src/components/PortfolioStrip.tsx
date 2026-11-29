@@ -163,7 +163,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
       <div className="relative flex flex-wrap items-center gap-2 lg:max-w-[24rem] lg:justify-end">
         <button type="button" onClick={() => navigate('/send')} onPointerEnter={() => prefetchRoute('/send')} className="cta flex min-h-12 items-center justify-center gap-2 px-6 text-base">
           <Send className="size-4" aria-hidden="true" />
-          Send
+          Quick Send
         </button>
         {[
           { label: 'Receive', to: '/receive', icon: QrCode },

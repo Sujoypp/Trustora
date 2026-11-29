@@ -27,7 +27,7 @@ export function NetworkPill() {
   return (
     <span
       className="hidden min-h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium sm:flex"
-      style={{ color: 'var(--ink-2)', borderColor: 'rgba(34,211,238,0.35)' }}
+      style={{ color: '#a7f3d0', borderColor: 'rgba(52,211,153,0.4)', background: 'rgba(52,211,153,0.08)' }}
       title={title}
     >
       <span className="live-dot size-2 shrink-0 rounded-full" style={{ background: tone }} />

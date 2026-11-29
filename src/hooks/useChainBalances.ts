@@ -2,15 +2,12 @@ import { useQuery } from '@tanstack/react-query'
 import { createPublicClient, erc20Abi, http, type Address, type PublicClient } from 'viem'
 import { getChain, getUsdc } from '@/onchain-facts'
 
-/** Chains CCTP connects to Arc, with Arc first. Public RPC endpoints and Circle USDC addresses come from the chain registry. */
+/** The chains shown in the breakdown, with Arc first. (The bridge itself reaches more chains.) Public RPC endpoints and Circle USDC addresses come from the chain registry. */
 export const BREAKDOWN_CHAINS = [
   { id: 5042, label: 'Arc Mainnet' },
   { id: 1, label: 'Ethereum' },
   { id: 8453, label: 'Base' },
   { id: 42161, label: 'Arbitrum' },
-  { id: 10, label: 'Optimism' },
-  { id: 137, label: 'Polygon' },
-  { id: 43114, label: 'Avalanche' },
 ] as const
 
 export interface ChainBalance {

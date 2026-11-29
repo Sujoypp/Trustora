@@ -7,8 +7,8 @@ import { toast } from 'sonner'
 import { useShareBase } from '@/hooks/useShareBase'
 import { downloadBlob } from '@/lib/download'
 import { buildReceiptPdf, qrMatrix } from '@/lib/receiptPdf'
-import { buildTxExplorerUrl } from '@/onchain-facts'
-import { CHAIN_ID, type ReceiptData, NETWORK_NAME } from '@/lib/trustora'
+import { buildAddressExplorerUrl, buildTxExplorerUrl } from '@/onchain-facts'
+import { CHAIN_ID, type ReceiptData, NETWORK_NAME, ROUTER_ADDRESS } from '@/lib/trustora'
 import { formatUsdc, fullDate, shortAddress } from '@/lib/format'
 
 interface Props {
@@ -121,9 +121,20 @@ export function ReceiptModal({ receipt, onClose }: Props) {
           </ol>
 
           <dl className="glass-inner mt-4 space-y-2.5 p-4 text-sm">
+            <Row label="Status" value={<span style={{ color: 'var(--emerald)' }}>Confirmed</span>} />
             <Row label="To" value={<span className="mono">{shortAddress(receipt.recipient)}</span>} />
             <Row label="From" value={<span className="mono">{shortAddress(receipt.sender)}</span>} />
             <Row label="Network" value={NETWORK_NAME} />
+            {ROUTER_ADDRESS && (
+              <Row
+                label="Contract"
+                value={
+                  <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="mono underline underline-offset-2" style={{ color: '#a9c6ff' }}>
+                    {shortAddress(ROUTER_ADDRESS)}
+                  </a>
+                }
+              />
+            )}
             {receipt.note && <Row label="Note" value={<span className="line-clamp-2 text-right">{receipt.note}</span>} />}
             {receipt.feeUsdc !== undefined && <Row label="Network fee" value={`${formatUsdc(receipt.feeUsdc, 4)} USDC`} />}
             <Row label="Block" value={receipt.blockNumber.toString()} />

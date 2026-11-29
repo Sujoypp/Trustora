@@ -4,7 +4,7 @@ import { AddressBadge } from '@/components/AddressBadge'
 import { StatusPill } from '@/components/ActivityFeed'
 import { PortfolioStrip } from '@/components/PortfolioStrip'
 import { FeatureCard } from '@/components/FeatureCard'
-import { BridgeIcon, ContractIcon, SendIcon, SwapIcon, VaultIcon } from '@/components/ToolIcons'
+import { BridgeIcon, ContractIcon, HistoryIcon, SendIcon, SwapIcon, VaultIcon } from '@/components/ToolIcons'
 import { ESCROW_ADDRESS, FLOWS_ADDRESS } from '@/lib/contracts'
 import { useApp } from '@/lib/appContext'
 import { useCctpReadiness, type CctpState } from '@/lib/cctp'
@@ -82,7 +82,7 @@ export function DashboardPage() {
       </div>
 
 
-      <section aria-label="Core tools" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label="Core tools" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
         <FeatureCard
           title="Send & Receive"
           description="Peer-to-peer USDC transfers with a live USDC fee estimate, and a QR code to get paid."
@@ -90,6 +90,7 @@ export function DashboardPage() {
           icon={SendIcon}
           color="#4f8cff"
           order={1}
+          className="lg:col-span-2"
         >
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <span>
@@ -117,6 +118,7 @@ export function DashboardPage() {
           icon={SwapIcon}
           color="#22d3ee"
           order={2}
+          className="lg:col-span-2"
         >
           <span className="font-semibold" style={strong}>
             USDC • EURC • cirBTC
@@ -131,6 +133,7 @@ export function DashboardPage() {
           icon={BridgeIcon}
           color="#4f8cff"
           order={3}
+          className="lg:col-span-2"
         >
           <Chip ok={cctp === 'ready'}>
             <Network className="size-3.5" aria-hidden="true" />
@@ -139,16 +142,15 @@ export function DashboardPage() {
         </FeatureCard>
 
         <FeatureCard
-          title="Smart Contract & History"
-          description={`The verified Trustora payment contract on ${NETWORK_NAME}, and your latest payments. Select a payment to open its digital receipt.`}
+          title="Smart Contract Inspector"
+          description={`The verified Trustora payment contract on ${NETWORK_NAME}: copy the address, read its metadata and inspect it on the explorer.`}
           to="/contract"
           icon={ContractIcon}
           color="#22d3ee"
           order={4}
-          className="sm:col-span-2 lg:col-span-3"
+          className="lg:col-span-3"
         >
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="space-y-2.5">
+          <div className="space-y-2.5">
               <span className="flex items-center gap-1.5 font-semibold" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
                 {contractOk && <BadgeCheck className="size-4" aria-hidden="true" />}
                 {CONTRACT_LABEL[contract]}
@@ -170,8 +172,12 @@ export function DashboardPage() {
                       </dd>
                     </div>
                     <div className="flex justify-between gap-3">
+                      <dt>Asset</dt>
+                      <dd style={strong}>Native USDC</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
                       <dt>Custody</dt>
-                      <dd style={strong}>Non-custodial, no owner, no fees</dd>
+                      <dd style={strong}>Non-Custodial (no owner, no fees)</dd>
                     </div>
                     {noteLimit !== undefined && (
                       <div className="flex justify-between gap-3">
@@ -184,9 +190,19 @@ export function DashboardPage() {
               ) : (
                 <span style={muted}>Set the contract address to turn on sending.</span>
               )}
-            </div>
+          </div>
+        </FeatureCard>
 
-            <div>
+        <FeatureCard
+          title="Transaction History"
+          description="Your latest activity, newest first. Select a payment to open its digital receipt."
+          to="/history"
+          icon={HistoryIcon}
+          color="#4f8cff"
+          order={5}
+          className="sm:col-span-2 lg:col-span-3"
+        >
+          <div>
               <p className="eyebrow mb-1">Recent payments</p>
               {recent.length === 0 ? (
                 <span style={muted}>No payments yet</span>
@@ -222,7 +238,6 @@ export function DashboardPage() {
               <button type="button" onClick={() => navigate('/history')} className="mt-2 inline-flex min-h-8 items-center gap-1 text-xs font-semibold underline underline-offset-2" style={linkStyle}>
                 View all history
               </button>
-            </div>
           </div>
         </FeatureCard>
       </section>

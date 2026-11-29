@@ -50,7 +50,7 @@ record('Multicall3 returns the same data as single reads', single.every((v, i) =
 // Cross-chain USDC reads used by the balance breakdown and the bridge validation (each chain's public RPC from the registry).
 const reads = await Promise.allSettled(BREAKDOWN_CHAINS.map((c) => readChainUsdc(c.id, '0x000000000000000000000000000000000000dEaD')))
 const answered = reads.filter((r) => r.status === 'fulfilled').length
-record('Cross-chain USDC balance reads answer', answered >= 5, `${answered}/${BREAKDOWN_CHAINS.length} chains: ${BREAKDOWN_CHAINS.map((c, i) => `${c.label} ${reads[i]?.status === 'fulfilled' ? 'ok' : 'unavailable'}`).join(', ')}`)
+record('Cross-chain USDC balance reads answer', answered === BREAKDOWN_CHAINS.length, `${answered}/${BREAKDOWN_CHAINS.length} chains: ${BREAKDOWN_CHAINS.map((c, i) => `${c.label} ${reads[i]?.status === 'fulfilled' ? 'ok' : 'unavailable'}`).join(', ')}`)
 
 const router = env('VITE_TRUSTORA_PAY_ADDRESS_MAINNET')
 const routerBlock = process.env.VITE_TRUSTORA_PAY_DEPLOY_BLOCK_MAINNET

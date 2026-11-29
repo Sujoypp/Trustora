@@ -17,6 +17,7 @@ export function AddressBadge({ address, short = false }: Props) {
     try {
       await navigator.clipboard.writeText(address)
       setCopied(true)
+      toast.success('Address copied', { id: 'address-copied', description: address })
       setTimeout(() => setCopied(false), 1800)
     } catch {
       toast.error('Could not copy', { id: 'copy-failed', description: 'Select the address and copy it by hand.' })

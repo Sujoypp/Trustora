@@ -55,18 +55,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
 
   return (
     <>
-    <section className="glass gradient-border relative flex flex-col gap-6 overflow-hidden p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between" aria-label="Total balance">
-      <svg className="pointer-events-none absolute -right-16 -top-24 size-80 opacity-60" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="strip-arc" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#4f8cff" stopOpacity="0.6" />
-            <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <circle cx="160" cy="160" r="150" stroke="url(#strip-arc)" strokeWidth="1" />
-        <circle cx="160" cy="160" r="112" stroke="url(#strip-arc)" strokeWidth="1" strokeDasharray="3 7" />
-        <circle cx="160" cy="160" r="74" stroke="url(#strip-arc)" strokeWidth="1" />
-      </svg>
+    <section className="glass relative flex flex-col gap-8 overflow-hidden p-6 sm:p-10" style={{ backgroundImage: 'radial-gradient(640px 260px at 0% 0%, rgba(39,117,202,0.16), transparent 70%)' }} aria-label="Total balance">
       <div className="relative min-w-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="eyebrow">Total Trustora balance</p>
@@ -96,7 +85,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         {connected && (loading || balanceRaw === undefined) ? (
           <span className="shimmer mt-3 block h-12 w-56 rounded-lg" />
         ) : (
-          <p className="display mt-2 flex flex-wrap items-baseline gap-x-2 text-4xl font-bold tracking-tight sm:text-6xl">
+          <p className="display mt-2 flex flex-wrap items-baseline gap-x-2 text-5xl font-bold tracking-tight sm:text-7xl">
             <span>
               {sym}
               {ready ? (hideBalance ? MASK : fiat(animated)) : '0.00'}
@@ -160,7 +149,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         </div>
       </div>
 
-      <div className="relative flex flex-wrap items-center gap-2 lg:max-w-[24rem] lg:justify-end">
+      <div className="relative flex flex-wrap items-center gap-3 border-t pt-6" style={{ borderColor: 'var(--border)' }}>
         <button type="button" onClick={() => navigate('/send')} onPointerEnter={() => prefetchRoute('/send')} className="cta flex min-h-12 items-center justify-center gap-2 px-6 text-base">
           <Send className="size-4" aria-hidden="true" />
           Quick Send
@@ -169,7 +158,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
           { label: 'Receive', to: '/receive', icon: QrCode },
           { label: 'Payment Request', to: '/receive', icon: Link2 },
         ].map(({ label, to, icon: Icon }) => (
-          <button key={to} type="button" onClick={() => navigate(to)} onPointerEnter={() => prefetchRoute(to)} className="ghost-btn flex min-h-12 items-center justify-center gap-2 border px-4 text-sm font-semibold">
+          <button key={label} type="button" onClick={() => navigate(to)} onPointerEnter={() => prefetchRoute(to)} className="ghost-btn flex min-h-12 items-center justify-center gap-2 border px-4 text-sm font-semibold">
             <Icon className="size-4" aria-hidden="true" />
             {label}
           </button>

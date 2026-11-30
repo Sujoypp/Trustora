@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, BadgeCheck, ExternalLink, Network, QrCode } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, BadgeCheck, ExternalLink, Link2, Network, QrCode } from 'lucide-react'
 import { useReadContract } from 'wagmi'
 import { AddressBadge } from '@/components/AddressBadge'
 import { StatusPill } from '@/components/ActivityFeed'
@@ -69,15 +69,16 @@ export function DashboardPage() {
       </div>
 
 
-      <section aria-label="Core tools" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <section aria-label="Core tools" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
         <FeatureCard
+          eyebrow="Pay"
           title="Send & Receive"
           description="Peer-to-peer USDC transfers with a live USDC fee estimate, and a QR code to get paid."
           to="/send"
           icon={SendIcon}
           color="#4f8cff"
           order={1}
-          className="lg:col-span-2"
+          className="sm:col-span-2 lg:col-span-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <span>
@@ -86,6 +87,7 @@ export function DashboardPage() {
                 {app.isConnected && balanceRaw !== undefined ? `${hide ? MASK : formatUsdc(balanceRaw)} USDC` : 'Connect your wallet'}
               </span>
             </span>
+            <span className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => navigate('/receive')}
@@ -95,17 +97,28 @@ export function DashboardPage() {
               <QrCode className="size-3.5" aria-hidden="true" />
               Receive with QR
             </button>
+            <button
+              type="button"
+              onClick={() => navigate('/receive')}
+              className="ghost-btn flex min-h-8 items-center gap-1.5 border px-3 text-xs font-medium"
+              style={{ borderColor: 'var(--border)', color: '#a9c6ff' }}
+            >
+              <Link2 className="size-3.5" aria-hidden="true" />
+              Payment Request
+            </button>
+            </span>
           </div>
         </FeatureCard>
 
         <FeatureCard
+          eyebrow="Exchange"
           title="Swap"
           description="Fast, low-slippage swaps between USDC, EURC and cirBTC, with quick amount presets and a live rate."
           to="/swap"
           icon={SwapIcon}
           color="#22d3ee"
           order={2}
-          className="lg:col-span-2"
+          className="lg:col-span-3"
         >
           <span className="font-semibold" style={strong}>
             USDC • EURC • cirBTC
@@ -114,13 +127,14 @@ export function DashboardPage() {
         </FeatureCard>
 
         <FeatureCard
+          eyebrow="Cross-chain"
           title="Bridge"
           description="Move native USDC to and from Arc Mainnet across chains with Circle's Cross-Chain Transfer Protocol (CCTP)."
           to="/bridge"
           icon={BridgeIcon}
           color="#4f8cff"
           order={3}
-          className="lg:col-span-2"
+          className="lg:col-span-3"
         >
           <Chip ok={cctp === 'ready'}>
             <Network className="size-3.5" aria-hidden="true" />
@@ -129,13 +143,14 @@ export function DashboardPage() {
         </FeatureCard>
 
         <FeatureCard
+          eyebrow="Contract"
           title="Smart Contract Inspector"
           description={`The verified Trustora payment contract on ${NETWORK_NAME}: copy the address, read its metadata and inspect it on the explorer.`}
           to="/contract"
           icon={ContractIcon}
           color="#22d3ee"
           order={4}
-          className="lg:col-span-3"
+          className="sm:col-span-2 lg:col-span-7"
         >
           <div className="space-y-2.5">
               <span className="flex items-center gap-1.5 font-semibold" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
@@ -181,13 +196,14 @@ export function DashboardPage() {
         </FeatureCard>
 
         <FeatureCard
+          eyebrow="Ledger"
           title="Transaction History"
           description="Your latest activity, newest first. Select a payment to open its digital receipt."
           to="/history"
           icon={HistoryIcon}
           color="#4f8cff"
           order={5}
-          className="sm:col-span-2 lg:col-span-3"
+          className="sm:col-span-2 lg:col-span-5"
         >
           <div>
               <p className="eyebrow mb-1">Recent payments</p>

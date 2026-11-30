@@ -1,11 +1,10 @@
-import { ArrowDownLeft, ArrowUpRight, BadgeCheck, BarChart3, Lightbulb, UserRound, BadgeCheck as ProofIcon, CalendarClock, ExternalLink, FileText, Handshake, Link2, Network, QrCode, Split } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, BadgeCheck, ExternalLink, Network, QrCode } from 'lucide-react'
 import { useReadContract } from 'wagmi'
 import { AddressBadge } from '@/components/AddressBadge'
 import { StatusPill } from '@/components/ActivityFeed'
 import { PortfolioStrip } from '@/components/PortfolioStrip'
 import { FeatureCard } from '@/components/FeatureCard'
-import { BridgeIcon, ContractIcon, HistoryIcon, SendIcon, SwapIcon, VaultIcon } from '@/components/ToolIcons'
-import { ESCROW_ADDRESS, FLOWS_ADDRESS } from '@/lib/contracts'
+import { BridgeIcon, ContractIcon, HistoryIcon, SendIcon, SwapIcon } from '@/components/ToolIcons'
 import { useApp } from '@/lib/appContext'
 import { useCctpReadiness, type CctpState } from '@/lib/cctp'
 import { useContractStatus, type ContractState } from '@/lib/contractStatus'
@@ -30,18 +29,6 @@ const CCTP_LABEL: Record<CctpState, string> = {
   unavailable: 'CCTP unavailable',
 }
 
-const TOOLS = [
-  { to: '/escrow', title: 'Escrow & Agreements', description: 'Hold USDC until conditions are met: smart escrow, milestone payments and trust agreements.', icon: Handshake, contract: Boolean(ESCROW_ADDRESS) },
-  { to: '/invoices', title: 'Smart Invoices', description: 'Create, share and pay invoices recorded onchain.', icon: FileText, contract: Boolean(FLOWS_ADDRESS) },
-  { to: '/links', title: 'Payment Links', description: 'Shareable USDC payment links and QR codes.', icon: Link2, contract: undefined },
-  { to: '/split', title: 'Split Payments', description: 'Send one payment to several wallets in a single transaction.', icon: Split, contract: Boolean(FLOWS_ADDRESS) },
-  { to: '/recurring', title: 'Recurring Payments', description: 'Schedule authorized recurring USDC payments.', icon: CalendarClock, contract: Boolean(FLOWS_ADDRESS) },
-  { to: '/analytics', title: 'Advanced Analytics', description: 'Cash flow, counterparties and habits from your confirmed payments.', icon: BarChart3, contract: undefined },
-  { to: '/insights', title: 'Transaction Intelligence', description: 'Spot new recipients, duplicates and payments that should be automated.', icon: Lightbulb, contract: undefined },
-  { to: '/profile', title: 'Wallet Trust Profile', description: 'A verifiable wallet reputation you can look up and share.', icon: UserRound, contract: undefined },
-  { to: '/vault', title: 'Trustora Score & Mainnet Status', description: 'Your transparent reputation score, self-custody status, CCTP readiness and live network health.', icon: VaultIcon, contract: undefined },
-  { to: '/proof', title: 'Onchain Proof', description: 'Verify transactions and records straight from Arc Mainnet.', icon: ProofIcon, contract: undefined },
-] as const
 
 const muted = { color: 'var(--muted)' } as const
 const strong = { color: 'var(--ink)' } as const
@@ -241,22 +228,6 @@ export function DashboardPage() {
           </div>
         </FeatureCard>
       </section>
-
-      <details aria-label="More tools" className="group space-y-3">
-        <summary className="ghost-btn flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 border px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden" style={{ borderColor: 'var(--border)' }}>
-          <span>More tools: escrow, invoices, links, split, recurring, analytics and proof</span>
-          <span aria-hidden="true" className="transition-transform duration-200 group-open:rotate-180">&#9662;</span>
-        </summary>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOLS.map((tool, i) => (
-            <FeatureCard key={tool.to} title={tool.title} description={tool.description} to={tool.to} icon={tool.icon} color={i % 2 ? '#22d3ee' : '#4f8cff'} order={7 + i}>
-              <span className="font-semibold" style={{ color: tool.contract ? 'var(--emerald)' : tool.contract === undefined ? 'var(--muted)' : 'var(--amber)' }}>
-                {tool.contract === undefined ? 'Works with your wallet' : tool.contract ? 'Contract configured' : 'Contract not set up yet'}
-              </span>
-            </FeatureCard>
-          ))}
-        </div>
-      </details>
     </div>
   )
 }

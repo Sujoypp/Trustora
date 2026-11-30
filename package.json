@@ -13,8 +13,6 @@
     "check": "bash scripts/check.sh",
     "contracts:build": "forge build",
     "contracts:test": "forge test",
-    "deploy:escrow": "bun run ./scripts/deploy-trustora.ts escrow",
-    "deploy:flows": "bun run ./scripts/deploy-trustora.ts flows",
     "test:logic": "bun run ./scripts/verify-logic.ts",
     "test:chain": "bun scripts/verify-chain.ts",
     "index:router": "bun scripts/build-router-index.ts"

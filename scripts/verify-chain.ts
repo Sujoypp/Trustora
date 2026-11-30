@@ -6,7 +6,6 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createPublicClient, erc20Abi, http, isAddress, type Address } from 'viem'
 import { getUsdc, requireChain } from '../src/onchain-facts'
 import { scanPaymentLogs } from '../src/lib/historyScan'
-import { escrowAbi, flowsAbi } from '../src/lib/contracts'
 import { BREAKDOWN_CHAINS, readChainUsdc } from '../src/hooks/useChainBalances'
 
 const results: { name: string; ok: boolean; detail: string }[] = []
@@ -75,17 +74,6 @@ if (router && routerBlock) {
   record('Prebuilt history index matches this chain and router', Boolean(file && file.chainId === 5042 && file.router.toLowerCase() === router.toLowerCase() && BigInt(file.scannedTo) <= head), file ? `${file.events.length} events up to block ${file.scannedTo}, ${(head - BigInt(file.scannedTo)).toLocaleString()} blocks behind` : 'run: bun run index:router')
 } else {
   record('Payment router configured', false, 'VITE_TRUSTORA_PAY_ADDRESS_MAINNET / DEPLOY_BLOCK not set')
-}
-
-for (const [label, name, abi] of [['Escrow', 'VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET', escrowAbi], ['Flows', 'VITE_TRUSTORA_FLOWS_ADDRESS_MAINNET', flowsAbi]] as const) {
-  const address = env(name)
-  if (!address) {
-    console.log(`SKIP  ${label}: ${name} is not set, so it is not deployed or not configured`)
-    continue
-  }
-  const code = await client.getCode({ address })
-  const configured = await client.readContract({ address, abi, functionName: 'usdc' })
-  record(`${label} contract is live and wired to Circle USDC`, Boolean(code && code !== '0x') && configured.toLowerCase() === usdc.toLowerCase(), address)
 }
 
 const failed = results.filter((r) => !r.ok)

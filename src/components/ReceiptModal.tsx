@@ -4,7 +4,6 @@ import { SuccessMark } from '@/components/states'
 import { BackButton } from '@/components/PageHeader'
 import { TxLink } from '@/components/TxLink'
 import { toast } from 'sonner'
-import { useShareBase } from '@/hooks/useShareBase'
 import { downloadBlob } from '@/lib/download'
 import { buildReceiptPdf, qrMatrix } from '@/lib/receiptPdf'
 import { buildAddressExplorerUrl, buildTxExplorerUrl } from '@/onchain-facts'
@@ -20,7 +19,6 @@ export function ReceiptModal({ receipt, onClose }: Props) {
   const closeRef = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
   const [pdfBusy, setPdfBusy] = useState(false)
-  const base = useShareBase()
 
   useEffect(() => {
     if (!receipt) return
@@ -42,13 +40,13 @@ export function ReceiptModal({ receipt, onClose }: Props) {
     }
   }
 
-  /** A PDF whose QR code and link open the proof page, which re-reads this payment straight from the chain. */
+  /** A PDF whose QR code and links open this transaction on the Arc Explorer, which reads it straight from the chain. */
   const downloadPdf = async () => {
-    if (!receipt || !base) return
+    if (!receipt) return
     setPdfBusy(true)
     try {
-      const verifyUrl = `${base}/proof?tx=${receipt.txHash}`
       const explorerUrl = buildTxExplorerUrl(CHAIN_ID, receipt.txHash)
+      const verifyUrl = explorerUrl
       const qr = await qrMatrix(verifyUrl)
       downloadBlob(buildReceiptPdf(receipt, { network: NETWORK_NAME, chainId: CHAIN_ID, verifyUrl, explorerUrl, qr }), `trustora-receipt-${receipt.txHash.slice(2, 10)}.pdf`)
     } catch {
@@ -163,7 +161,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
             <button
               type="button"
               onClick={() => void downloadPdf()}
-              disabled={!base || pdfBusy}
+              disabled={pdfBusy}
               className="ghost-btn flex min-h-10 items-center justify-center gap-1.5 border text-sm font-semibold"
               style={{ borderColor: 'rgba(79,140,255,0.45)', color: '#cfe0ff' }}
               title="A PDF with the transaction hash, a QR code and a link anyone can use to verify it"

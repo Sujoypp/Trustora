@@ -41,15 +41,6 @@ export const HistoryIcon = ({ className }: IconProps) => (
   </Duo>
 )
 
-export const VaultIcon = ({ className }: IconProps) => (
-  <Duo className={className}>
-    <path d="M12 3 4.500 6v5.500c0 4.600 3.100 8 7.500 9.500 4.400-1.500 7.500-4.900 7.500-9.500V6L12 3Z" {...FILL} />
-    <path d="M12 3 4.500 6v5.500c0 4.600 3.100 8 7.500 9.500 4.400-1.500 7.500-4.900 7.500-9.500V6L12 3Z" />
-    <rect x="9" y="10.500" width="6" height="4.500" rx="1" />
-    <path d="M10.500 10.500V9a1.500 1.500 0 0 1 3 0v1.500" />
-  </Duo>
-)
-
 export const SwapIcon = ({ className }: IconProps) => (
   <Duo className={className}>
     <circle cx="12" cy="12" r="9" {...FILL} />

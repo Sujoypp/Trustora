@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeftRight, BadgeCheck, BarChart3, Lightbulb, UserRound, CalendarClock, FileCode2, FileText, Handshake, History, LayoutGrid, Link2, MoreHorizontal, Network, Repeat, Settings, ShieldCheck, Split, X, type LucideIcon } from 'lucide-react'
+import { ArrowLeftRight, FileCode2, History, LayoutGrid, MoreHorizontal, Network, Repeat, Settings, X, type LucideIcon } from 'lucide-react'
 import { BrandMark } from '@/components/Logo'
 import { prefetchRoute } from '@/lib/prefetch'
 import { navigate, useRoute } from '@/lib/router'
@@ -20,34 +20,20 @@ const GROUPS: { title: string; items: Item[] }[] = [
       { id: 'send', label: 'Send & Receive', to: '/send', icon: ArrowLeftRight },
       { id: 'swap', label: 'Circle Swap', to: '/swap', icon: Repeat },
       { id: 'bridge', label: 'CCTP Bridge', to: '/bridge', icon: Network },
-      { id: 'links', label: 'Payment Links', to: '/links', icon: Link2 },
-      { id: 'split', label: 'Split Payments', to: '/split', icon: Split },
-    ],
-  },
-  {
-    title: 'Protect',
-    items: [
-      { id: 'escrow', label: 'Escrow & Agreements', to: '/escrow', icon: Handshake },
-      { id: 'invoices', label: 'Smart Invoices', to: '/invoices', icon: FileText },
-      { id: 'recurring', label: 'Recurring Payments', to: '/recurring', icon: CalendarClock },
     ],
   },
   {
     title: 'Records',
     items: [
-      { id: 'history', label: 'Transaction History', to: '/history', icon: History },
-      { id: 'analytics', label: 'Advanced Analytics', to: '/analytics', icon: BarChart3 },
-      { id: 'insights', label: 'Transaction Intelligence', to: '/insights', icon: Lightbulb },
-      { id: 'profile', label: 'Wallet Trust Profile', to: '/profile', icon: UserRound },
-      { id: 'proof', label: 'Onchain Proof', to: '/proof', icon: BadgeCheck },
       { id: 'contract', label: 'Smart Contract', to: '/contract', icon: FileCode2 },
-      { id: 'vault', label: 'Trust Score & Status', to: '/vault', icon: ShieldCheck },
+      { id: 'history', label: 'Transaction History', to: '/history', icon: History },
     ],
   },
 ]
+
 const SETTINGS: Item = { id: 'settings', label: 'Settings', to: '/settings', icon: Settings }
 const ALL = [...GROUPS.flatMap((g) => g.items), SETTINGS]
-const TABS: Item[] = [ALL[0], ALL[1], GROUPS[2].items[0], GROUPS[3].items[0]]
+const TABS: Item[] = [ALL[0], ALL[1], ALL[2], ALL[5]]
 
 const isActive = (current: NavId | undefined, item: Item) => current === item.id || (item.id === 'send' && current === 'receive')
 

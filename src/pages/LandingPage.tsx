@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, CalendarClock, FileText, Handshake, Link2, Lock, Network, Repeat, ShieldCheck, Split, Wallet, Waypoints, type LucideIcon } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, FileCode2, BadgeCheck, History, Lock, Network, Repeat, Wallet, type LucideIcon } from 'lucide-react'
 import { BrandMark, Logo } from '@/components/Logo'
 import { WalletMenu } from '@/components/WalletMenu'
 import { CHAIN, CHAIN_ID, NETWORK_NAME, ROUTER_ADDRESS } from '@/lib/trustora'
@@ -11,30 +11,25 @@ interface Feature {
 }
 
 const FEATURES: Feature[] = [
-  { icon: Handshake, title: 'Smart Escrow', text: 'Lock USDC in a contract and release it only when the agreed conditions are met, with refunds if they are not.' },
-  { icon: Waypoints, title: 'Milestone Payments', text: 'Split a project into stages. Each milestone is approved before its share is released.' },
-  { icon: FileText, title: 'Smart Invoices', text: 'Create an invoice onchain, share its link, and watch it flip to Paid when the USDC arrives.' },
-  { icon: Link2, title: 'Payment Links', text: 'Share a link or QR code that opens a ready-to-pay USDC transfer with your address filled in.' },
-  { icon: Split, title: 'Split Payments', text: 'Divide one payment between many wallets, by amount or percentage, in a single transaction.' },
-  { icon: CalendarClock, title: 'Recurring Payments', text: 'Authorize a schedule once. Each payment goes straight from your wallet when it falls due.' },
-  { icon: ShieldCheck, title: 'Trust Agreements', text: 'Agreements with terms, acceptance windows, auto-release timers and an optional arbiter for disputes.' },
-  { icon: Repeat, title: 'Swap and Bridge', text: 'Swap USDC, EURC and cirBTC, and move native USDC across chains with Circle CCTP.' },
-  { icon: BadgeCheck, title: 'Onchain Proof', text: 'Verify any transaction or record straight from the network, and build a Trust Score from verified activity.' },
+  { icon: ArrowLeftRight, title: 'Send & Receive', text: 'Send USDC with quick amounts, saved contacts and a full cost preview, then receive with a QR code or a payment request link.' },
+  { icon: Repeat, title: 'Circle Swap', text: 'Swap USDC, EURC and cirBTC on Arc Mainnet with a live rate, slippage control and a clear fee preview.' },
+  { icon: Network, title: 'CCTP Bridge', text: 'Move native USDC between Arc Mainnet and other chains with Circle CCTP: Initiate, Attestation, Complete.' },
+  { icon: FileCode2, title: 'Verified Contract', text: 'Inspect the payment contract, copy its address and open it on the Arc Explorer. No owner, no fees, no custody.' },
+  { icon: History, title: 'Transaction History', text: 'A searchable ledger of your payments. Open any entry as a digital receipt with its transaction hash.' },
 ]
 
 const STEPS = [
   { n: '01', title: 'Connect your wallet', text: 'Use the wallet you already have. TRUSTORA never holds your keys or your funds.' },
-  { n: '02', title: 'Choose a payment tool', text: 'Send, escrow, invoice, split or schedule USDC on Arc Mainnet, with fees paid in USDC.' },
-  { n: '03', title: 'Confirm and keep the proof', text: 'You sign every action. Each result comes with a receipt and an explorer link anyone can check.' },
+  { n: '02', title: 'Choose a module', text: 'Send, receive, swap or bridge USDC on Arc Mainnet, with fees paid in USDC.' },
+  { n: '03', title: 'Confirm and keep the receipt', text: 'You sign every action. Each result comes with a receipt and an explorer link anyone can check.' },
 ]
 
 const ORBIT: { icon: LucideIcon; angle: number }[] = [
-  { icon: Handshake, angle: 0 },
-  { icon: FileText, angle: 60 },
-  { icon: Split, angle: 120 },
-  { icon: CalendarClock, angle: 180 },
-  { icon: Link2, angle: 240 },
-  { icon: Network, angle: 300 },
+  { icon: ArrowLeftRight, angle: 0 },
+  { icon: Repeat, angle: 72 },
+  { icon: Network, angle: 144 },
+  { icon: FileCode2, angle: 216 },
+  { icon: History, angle: 288 },
 ]
 
 function HeroEmblem() {
@@ -93,11 +88,11 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
                 Live on {NETWORK_NAME} · Chain {CHAIN_ID}
               </span>
               <h1 className="display text-4xl font-bold leading-[1.05] sm:text-6xl">
-                Programmable USDC payments,{' '}
+                Non-custodial USDC payments,{' '}
                 <span style={{ backgroundImage: 'linear-gradient(90deg, #7aa9ff, #22d3ee)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>built on Arc.</span>
               </h1>
               <p className="max-w-xl text-base sm:text-lg" style={{ color: 'var(--muted)' }}>
-                Send, escrow, invoice, split and schedule USDC with a verifiable record of every step. Non-custodial, signed from your own wallet, and paid for in USDC.
+                Send, receive, swap and bridge native USDC with a verifiable record of every step. Non-custodial, signed from your own wallet, and paid for in USDC.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={onEnter} className="cta flex min-h-12 items-center justify-center gap-2 px-7 text-base">

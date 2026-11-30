@@ -18,7 +18,7 @@ const downloadIcs = (r: Reminder) =>
 export function ReportsReminders() {
   const { address } = useApp()
   const { reminders, add, remove } = useReminders(address)
-  const [title, setTitle] = useState('Pay invoice')
+  const [title, setTitle] = useState('Payment reminder')
   const [payee, setPayee] = useState('')
   const [amount, setAmount] = useState('')
   const [note, setNote] = useState('')
@@ -39,7 +39,7 @@ export function ReportsReminders() {
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block sm:col-span-2">
           <span className="eyebrow mb-1.5 block">Reminder</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} className={inputClass} placeholder="Pay invoice" />
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} className={inputClass} placeholder="Payment reminder" />
         </label>
         <label className="block">
           <span className="eyebrow mb-1.5 block">Pay to (optional)</span>
@@ -65,7 +65,7 @@ export function ReportsReminders() {
         </label>
         <label className="block sm:col-span-2">
           <span className="eyebrow mb-1.5 block">Note (optional)</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={140} className={inputClass} placeholder="Invoice number, terms..." />
+          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={140} className={inputClass} placeholder="Reference or memo" />
         </label>
       </div>
 

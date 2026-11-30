@@ -1,4 +1,4 @@
-export type NavId = 'dashboard' | 'send' | 'receive' | 'swap' | 'bridge' | 'escrow' | 'invoices' | 'links' | 'split' | 'recurring' | 'proof' | 'analytics' | 'insights' | 'profile' | 'contract' | 'history' | 'vault' | 'settings'
+export type NavId = 'dashboard' | 'send' | 'receive' | 'swap' | 'bridge' | 'contract' | 'history' | 'settings'
 
 export interface Crumb {
   label: string
@@ -16,19 +16,19 @@ export interface RouteDef {
 const DASH: Crumb = { label: 'Dashboard', to: '/' }
 
 export const ROUTES: RouteDef[] = [
-  { path: '/', nav: 'dashboard', title: 'Dashboard', subtitle: 'Your balance, trust score and the four core tools.', crumbs: [{ label: 'Dashboard' }] },
+  { path: '/', nav: 'dashboard', title: 'Dashboard', subtitle: 'Your USDC balance and the five core modules.', crumbs: [{ label: 'Dashboard' }] },
   {
     path: '/send',
     nav: 'send',
     title: 'Send & Receive',
-    subtitle: 'Instant USDC transfers, QR codes and payment links.',
+    subtitle: 'Instant USDC transfers, QR codes and payment requests.',
     crumbs: [DASH, { label: 'Send & Receive' }],
   },
   {
     path: '/receive',
     nav: 'receive',
     title: 'Send & Receive',
-    subtitle: 'Instant USDC transfers, QR codes and payment links.',
+    subtitle: 'Instant USDC transfers, QR codes and payment requests.',
     crumbs: [DASH, { label: 'Send & Receive' }],
   },
   {
@@ -46,69 +46,6 @@ export const ROUTES: RouteDef[] = [
     crumbs: [DASH, { label: 'CCTP Bridge' }],
   },
   {
-    path: '/escrow',
-    nav: 'escrow',
-    title: 'Escrow & Agreements',
-    subtitle: 'Hold USDC until conditions are met: smart escrow, milestone payments and trust agreements.',
-    crumbs: [DASH, { label: 'Escrow & Agreements' }],
-  },
-  {
-    path: '/invoices',
-    nav: 'invoices',
-    title: 'Smart Invoices',
-    subtitle: 'Create, share and pay invoices recorded onchain.',
-    crumbs: [DASH, { label: 'Smart Invoices' }],
-  },
-  {
-    path: '/links',
-    nav: 'links',
-    title: 'Payment Links',
-    subtitle: 'Shareable USDC payment links and QR codes.',
-    crumbs: [DASH, { label: 'Payment Links' }],
-  },
-  {
-    path: '/split',
-    nav: 'split',
-    title: 'Split Payments',
-    subtitle: 'Send one payment to several wallets in a single transaction.',
-    crumbs: [DASH, { label: 'Split Payments' }],
-  },
-  {
-    path: '/recurring',
-    nav: 'recurring',
-    title: 'Recurring Payments',
-    subtitle: 'Schedule authorized recurring USDC payments.',
-    crumbs: [DASH, { label: 'Recurring Payments' }],
-  },
-  {
-    path: '/proof',
-    nav: 'proof',
-    title: 'Onchain Proof',
-    subtitle: 'Verify transactions and records straight from Arc Mainnet.',
-    crumbs: [DASH, { label: 'Onchain Proof' }],
-  },
-  {
-    path: '/analytics',
-    nav: 'analytics',
-    title: 'Advanced Analytics',
-    subtitle: 'Cash flow, counterparties and habits computed from your confirmed payments.',
-    crumbs: [DASH, { label: 'Advanced Analytics' }],
-  },
-  {
-    path: '/insights',
-    nav: 'insights',
-    title: 'Transaction Intelligence',
-    subtitle: 'Rule-based findings about your payments: new recipients, duplicates, patterns and spending by tag.',
-    crumbs: [DASH, { label: 'Transaction Intelligence' }],
-  },
-  {
-    path: '/profile',
-    nav: 'profile',
-    title: 'Wallet Trust Profile',
-    subtitle: 'A wallet reputation built from verifiable onchain activity. Look up any wallet and share the link.',
-    crumbs: [DASH, { label: 'Wallet Trust Profile' }],
-  },
-  {
     path: '/contract',
     nav: 'contract',
     title: 'Smart Contract',
@@ -121,13 +58,6 @@ export const ROUTES: RouteDef[] = [
     title: 'Transaction History',
     subtitle: 'A searchable live log of your transfers, with digital receipts and exports.',
     crumbs: [DASH, { label: 'Transaction History' }],
-  },
-  {
-    path: '/vault',
-    nav: 'vault',
-    title: 'Trustora Score & Mainnet Status',
-    subtitle: 'Your Trustora Score, self-custody status, CCTP readiness, live network health and spending protection.',
-    crumbs: [DASH, { label: 'Trustora Score & Mainnet Status' }],
   },
   {
     path: '/settings',

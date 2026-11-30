@@ -17,22 +17,12 @@ import { AppContext, type AppData } from '@/lib/appContext'
 import { parsePaymentRequest } from '@/lib/paymentLink'
 import { usePrefs } from '@/lib/prefs'
 import {
-  loadAnalytics,
   loadBridge,
-  loadInsights,
-  loadProfile,
-  loadEscrow,
-  loadInvoices,
-  loadLinks,
-  loadProof,
-  loadRecurring,
-  loadSplit,
   loadContract,
   loadExchange,
   loadHistory,
   loadSettings,
   loadSwap,
-  loadVault,
   prefetchAllRoutes,
 } from '@/lib/prefetch'
 import { navigate, useRoute } from '@/lib/router'
@@ -44,18 +34,8 @@ const ExchangePage = lazy(loadExchange)
 const ContractPage = lazy(loadContract)
 const SwapPage = lazy(loadSwap)
 const BridgePage = lazy(loadBridge)
-const EscrowPage = lazy(loadEscrow)
-const InvoicesPage = lazy(loadInvoices)
-const LinksPage = lazy(loadLinks)
-const SplitPage = lazy(loadSplit)
-const RecurringPage = lazy(loadRecurring)
-const ProofPage = lazy(loadProof)
-const AnalyticsPage = lazy(loadAnalytics)
-const InsightsPage = lazy(loadInsights)
-const ProfilePage = lazy(loadProfile)
 const HistoryPage = lazy(loadHistory)
 const SettingsPage = lazy(loadSettings)
-const SecurityVaultPage = lazy(loadVault)
 
 function PageFallback() {
   return (
@@ -72,17 +52,7 @@ const PAGES: Record<string, () => ReactElement> = {
   '/receive': () => <ExchangePage />,
   '/swap': () => <SwapPage />,
   '/bridge': () => <BridgePage />,
-  '/escrow': () => <EscrowPage />,
-  '/invoices': () => <InvoicesPage />,
-  '/links': () => <LinksPage />,
-  '/split': () => <SplitPage />,
-  '/recurring': () => <RecurringPage />,
-  '/proof': () => <ProofPage />,
-  '/analytics': () => <AnalyticsPage />,
-  '/insights': () => <InsightsPage />,
-  '/profile': () => <ProfilePage />,
   '/contract': () => <ContractPage />,
-  '/vault': () => <SecurityVaultPage />,
   '/history': () => <HistoryPage />,
   '/settings': () => <SettingsPage />,
 }

@@ -35,7 +35,7 @@ const chunk = (text: string, size: number) => (text.match(new RegExp(`.{1,${size
 
 /**
  * A one-page verifiable receipt as PDF bytes. It carries the transaction hash, block and parties, a link and a QR code
- * that open the in-app proof page (which re-reads the payment from the chain), and the explorer link. The PDF is a
+ * that open the transaction on the Arc Explorer (which reads it from the chain), and the explorer link. The PDF is a
  * convenience copy: the chain record is the proof.
  */
 export function buildReceiptPdfBytes(receipt: ReceiptData, options: ReceiptPdfOptions): Uint8Array {
@@ -86,7 +86,7 @@ export function buildReceiptPdfBytes(receipt: ReceiptData, options: ReceiptPdfOp
   text('Verify this payment', M + 14, y - 18, 12, 'F2')
   const steps = [
     '1. Scan the QR code or open the verification link.',
-    '2. The page reads this transaction from the Arc Mainnet network.',
+    '2. The explorer shows this transaction as recorded on the Arc Mainnet network.',
     '3. Check that the hash, amount, parties and block match this receipt.',
   ]
   steps.forEach((s, i) => text(s, M + 14, y - 38 - i * 14, 9, 'F1', [0.25, 0.3, 0.4]))

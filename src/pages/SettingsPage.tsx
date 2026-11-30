@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { useAccount, useDisconnect, usePublicClient, useSwitchChain } from 'wagmi'
 import { formatGwei } from 'viem'
 import { toast } from 'sonner'
+import { SecurityPrefs } from '@/components/SecurityPrefs'
 import { ExternalLink, LogOut, Network, ShieldCheck, Trash2, TriangleAlert } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Section } from '@/components/SettingsParts'
-import { navigate } from '@/lib/router'
 import { useApp } from '@/lib/appContext'
 import { buildAddressExplorerUrl } from '@/onchain-facts'
 import { CHAIN, CHAIN_ID, ROUTER_ADDRESS, NETWORK_NAME } from '@/lib/trustora'
@@ -130,12 +130,7 @@ export function SettingsPage() {
         </Section>
 
         <Section icon={<ShieldCheck className="size-4" />} title="Security">
-          <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            Balance privacy, large-payment warnings and the multisig guard live on the Arc & Circle Ecosystem page.
-          </p>
-          <button onClick={() => navigate('/vault')} className="cta mt-4 min-h-10 px-5 text-sm font-semibold">
-            Open Arc & Circle Ecosystem
-          </button>
+          <SecurityPrefs />
         </Section>
 
         <Section icon={<LogOut className="size-4" />} title="Wallet and data">

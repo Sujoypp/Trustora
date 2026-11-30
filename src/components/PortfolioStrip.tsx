@@ -167,7 +167,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         </button>
         {[
           { label: 'Receive', to: '/receive', icon: QrCode },
-          { label: 'Payment Link', to: '/links', icon: Link2 },
+          { label: 'Payment Request', to: '/receive', icon: Link2 },
         ].map(({ label, to, icon: Icon }) => (
           <button key={to} type="button" onClick={() => navigate(to)} onPointerEnter={() => prefetchRoute(to)} className="ghost-btn flex min-h-12 items-center justify-center gap-2 border px-4 text-sm font-semibold">
             <Icon className="size-4" aria-hidden="true" />

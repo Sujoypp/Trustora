@@ -74,29 +74,29 @@ createRoot(document.getElementById('root')!).render(
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         <ConnectKitProvider
-          mode="dark"
+          mode="light"
           customTheme={{
             '--ck-font-family': "'DM Sans', system-ui, sans-serif",
-            '--ck-overlay-background': 'rgba(3, 7, 18, 0.78)',
-            '--ck-body-background': '#0B1328',
-            '--ck-body-background-secondary': '#060C1C',
-            '--ck-body-background-tertiary': '#0B1328',
-            '--ck-body-color': '#F1F5FF',
-            '--ck-body-color-muted': '#93A4C3',
-            '--ck-body-color-muted-hover': '#F1F5FF',
-            '--ck-body-color-danger': '#FB7185',
-            '--ck-body-color-valid': '#34D399',
-            '--ck-body-divider': 'rgba(130, 170, 255, 0.16)',
-            '--ck-primary-button-background': '#3B82F6',
+            '--ck-overlay-background': 'rgba(15, 23, 42, 0.45)',
+            '--ck-body-background': '#FFFFFF',
+            '--ck-body-background-secondary': '#F8FAFC',
+            '--ck-body-background-tertiary': '#FFFFFF',
+            '--ck-body-color': '#0F172A',
+            '--ck-body-color-muted': '#475569',
+            '--ck-body-color-muted-hover': '#0F172A',
+            '--ck-body-color-danger': '#DC2626',
+            '--ck-body-color-valid': '#059669',
+            '--ck-body-divider': '#E2E8F0',
+            '--ck-primary-button-background': '#1D4ED8',
             '--ck-primary-button-color': '#FFFFFF',
-            '--ck-secondary-button-background': '#0B1328',
-            '--ck-secondary-button-color': '#F1F5FF',
-            '--ck-focus-color': '#7dd3fc',
+            '--ck-secondary-button-background': '#F8FAFC',
+            '--ck-secondary-button-color': '#0F172A',
+            '--ck-focus-color': '#1D4ED8',
           }}
         >
           <App />
           <StudioWatermark />
-          <Toaster position="top-center" theme="dark" />
+          <Toaster position="top-center" theme="light" />
         </ConnectKitProvider>
       </QueryClientProvider>
     </WagmiProvider>

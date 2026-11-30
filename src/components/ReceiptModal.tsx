@@ -85,7 +85,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
 
   return (
     <div className="anim-enter fixed inset-0 z-[60] flex justify-end" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/70" />
+      <div className="absolute inset-0 bg-slate-900/40" />
       <div
         role="dialog"
         aria-modal="true"
@@ -127,7 +127,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
               <Row
                 label="Contract"
                 value={
-                  <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="mono underline underline-offset-2" style={{ color: '#7dd3fc' }}>
+                  <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="mono underline underline-offset-2" style={{ color: '#1d4ed8' }}>
                     {shortAddress(ROUTER_ADDRESS)}
                   </a>
                 }
@@ -163,7 +163,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
               onClick={() => void downloadPdf()}
               disabled={pdfBusy}
               className="ghost-btn flex min-h-10 items-center justify-center gap-1.5 border text-sm font-semibold"
-              style={{ borderColor: 'rgba(200,185,155,0.45)', color: '#f1f3f5' }}
+              style={{ borderColor: 'rgba(29,78,216,0.45)', color: '#0f172a' }}
               title="A PDF with the transaction hash, a QR code and a link anyone can use to verify it"
             >
               <FileDown className="size-4" aria-hidden="true" />

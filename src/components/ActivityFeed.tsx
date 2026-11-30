@@ -61,7 +61,7 @@ export const PaymentRow = memo(function PaymentRow({ payment: p }: { payment: Pa
       >
         <span
           className="flex size-9 shrink-0 items-center justify-center rounded-lg"
-          style={{ background: incoming ? 'rgba(16,185,129,0.12)' : 'rgba(200,185,155,0.14)', color: incoming ? 'var(--emerald)' : '#7dd3fc' }}
+          style={{ background: incoming ? 'rgba(16,185,129,0.12)' : 'rgba(29,78,216,0.14)', color: incoming ? 'var(--emerald)' : '#1d4ed8' }}
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>
@@ -89,7 +89,7 @@ export const PaymentRow = memo(function PaymentRow({ payment: p }: { payment: Pa
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View transaction on the block explorer"
-            className="flex size-7 items-center justify-center rounded-md transition-colors hover:bg-white/10"
+            className="flex size-7 items-center justify-center rounded-md transition-colors hover:bg-slate-900/5"
             style={{ color: 'var(--muted)' }}
           >
             <ExternalLink className="size-3.5" aria-hidden="true" />

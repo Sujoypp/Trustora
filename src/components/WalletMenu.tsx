@@ -64,7 +64,7 @@ export function WalletMenu() {
           aria-haspopup="menu"
           aria-label="Wallet menu"
           className="ghost-btn pill mono flex min-h-10 shrink-0 items-center gap-2 border px-2.5 text-xs font-medium sm:px-3"
-          style={{ background: 'rgba(255,255,255,0.03)' }}
+          style={{ background: 'rgba(15,23,42,0.03)' }}
         >
           <Avatar address={address} />
           <span className="sm:hidden">{shortAddress(address, 4, 4)}</span>

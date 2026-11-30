@@ -4,27 +4,27 @@
 
 /* TRUSTORA design system: midnight navy surfaces, electric blue + cyan accents, a touch of violet. */
 :root {
-  --bg: #090a0d;
-  --card: #0f1116;
-  --header: #090a0d;
-  --line: #1a1d24;
-  --ink: #f1f3f5;
-  --ink-2: #c9ced6;
-  --muted: #8e96a4;
-  --subtle: #6b7381;
-  --border: #1a1d24;
-  --border-hot: #2e3340;
-  --accent: #c8b99b;
-  --accent-hover: #d9ccb2;
-  --sand: #c8b99b;
-  --glacier: #7dd3fc;
-  --violet: #8e96a4;
-  --gold: #c8b99b;
-  --cyan: #7dd3fc;
-  --emerald: #7fc8a9;
-  --danger: #e58a8a;
-  --amber: #d6b36a;
-  --radius: 14px;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --header: #ffffff;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #475569;
+  --subtle: #64748b;
+  --border: #e2e8f0;
+  --border-hot: rgba(29, 78, 216, 0.4);
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --sand: #1d4ed8;
+  --glacier: #1d4ed8;
+  --violet: #64748b;
+  --gold: #b45309;
+  --cyan: #1d4ed8;
+  --emerald: #059669;
+  --danger: #dc2626;
+  --amber: #b45309;
+  --radius: 16px;
 }
 
 * {
@@ -32,7 +32,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -83,7 +83,7 @@ p {
 }
 
 ::selection {
-  background: rgba(200,185,155, 0.4);
+  background: rgba(29,78,216, 0.4);
 }
 
 /* Matte slate surface with a hairline border. No blur, no glow. */
@@ -105,7 +105,7 @@ p {
 
 /* Quiet, inner surfaces: inputs, rows, chips */
 .glass-inner {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(15,23,42, 0.025);
   border: 1px solid var(--border);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -120,7 +120,7 @@ p {
 
 
 .glass-inner:focus-within {
-  border-color: rgba(200, 185, 155, 0.6);
+  border-color: rgba(29,78,216, 0.6);
   box-shadow: none;
 }
 
@@ -133,7 +133,7 @@ p {
 .cta {
   position: relative;
   background: var(--sand);
-  color: #14110b;
+  color: #ffffff;
   font-weight: 600;
   border-radius: 10px;
   transition: background-color 0.15s ease-out, opacity 0.15s ease-out, transform 0.15s ease-out;
@@ -162,7 +162,7 @@ p {
 }
 
 .ghost-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(15,23,42, 0.04);
   border-color: var(--border-hot);
 }
 
@@ -185,7 +185,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgba(125,211,252, 0.95);
+  outline: 2px solid rgba(29,78,216, 0.95);
   outline-offset: 2px;
 }
 
@@ -215,8 +215,8 @@ select:focus-visible {
 .chip-ok { color: var(--emerald); background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.28); }
 .chip-warn { color: var(--amber); background: rgba(245, 181, 68, 0.1); border-color: rgba(245, 181, 68, 0.28); }
 .chip-bad { color: var(--danger); background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.28); }
-.chip-info { color: #7dd3fc; background: rgba(200,185,155, 0.12); border-color: rgba(200,185,155, 0.3); }
-.chip-mute { color: var(--muted); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+.chip-info { color: #1d4ed8; background: rgba(29,78,216, 0.12); border-color: rgba(29,78,216, 0.3); }
+.chip-mute { color: var(--muted); background: rgba(15,23,42, 0.05); border-color: rgba(15,23,42, 0.08); }
 
 /* Gradient hairline border (static) */
 .gradient-border {
@@ -230,7 +230,7 @@ select:focus-visible {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(200,185,155, 0.55), rgba(125,211,252, 0.35) 55%, rgba(139, 92, 246, 0.3));
+  background: linear-gradient(135deg, rgba(29,78,216, 0.55), rgba(29,78,216, 0.35) 55%, rgba(139, 92, 246, 0.3));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -241,7 +241,7 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 1.5px solid rgba(200,185,155, 0.6);
+  border: 1.5px solid rgba(29,78,216, 0.6);
 }
 
 
@@ -326,7 +326,7 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(190, 215, 255, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.06), transparent);
   animation: sweep 1.3s ease-in-out infinite;
 }
 
@@ -354,17 +354,20 @@ select:focus-visible {
   to { transform: none; opacity: 1; }
 }
 
-/* Editorial module rows: hairline dividers, a calm background shift, a title underline and an arrow that slide in */
+/* Module cards: white, a 1px cool-gray border, a blue border on hover, a sliding arrow and title underline */
 .module {
   position: relative;
-  border-top: 1px solid var(--line);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .module:hover,
 .module:focus-within {
-  background: var(--card);
+  border-color: rgba(29, 78, 216, 0.45);
+  transform: translateY(-2px);
 }
 
 .module-title {
@@ -395,18 +398,18 @@ select:focus-visible {
 
 /* Toasts follow the palette */
 [data-sonner-toaster] {
-  --normal-bg: #0b1328;
-  --normal-text: #f1f5ff;
-  --normal-border: rgba(130, 170, 255, 0.18);
-  --success-bg: #0b1328;
-  --success-text: #34d399;
-  --success-border: rgba(52, 211, 153, 0.4);
-  --error-bg: #0b1328;
-  --error-text: #fb7185;
-  --error-border: rgba(251, 113, 133, 0.4);
-  --info-bg: #0b1328;
-  --info-text: #7dd3fc;
-  --info-border: rgba(125,211,252, 0.4);
+  --normal-bg: #ffffff;
+  --normal-text: #0f172a;
+  --normal-border: #e2e8f0;
+  --success-bg: #ffffff;
+  --success-text: #059669;
+  --success-border: rgba(5, 150, 105, 0.35);
+  --error-bg: #ffffff;
+  --error-text: #dc2626;
+  --error-border: rgba(220, 38, 38, 0.35);
+  --info-bg: #ffffff;
+  --info-text: #1d4ed8;
+  --info-border: rgba(29, 78, 216, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

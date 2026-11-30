@@ -94,7 +94,7 @@ export function ContractPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2"
-                  style={{ color: '#7dd3fc' }}
+                  style={{ color: '#1d4ed8' }}
                 >
                   View on Arc Etherscan
                   <ExternalLink className="size-3" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function ContractPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2"
-                  style={{ color: '#7dd3fc' }}
+                  style={{ color: '#1d4ed8' }}
                 >
                   View on Arc Explorer
                   <ExternalLink className="size-3" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function ContractPage() {
                 No payment contract is set for {NETWORK_NAME}, so sending is off. Deploy the contract from your own wallet (Arc Studio does not deploy to mainnet for you), have it audited, then set
                 these two values and restart the app:
               </p>
-              <p className="mono rounded-lg px-3 py-2 text-xs" style={{ background: 'rgba(255,255,255,0.04)' }}>
+              <p className="mono rounded-lg px-3 py-2 text-xs" style={{ background: 'rgba(15,23,42,0.04)' }}>
                 VITE_TRUSTORA_PAY_ADDRESS_MAINNET
                 <br />
                 VITE_TRUSTORA_PAY_DEPLOY_BLOCK_MAINNET
@@ -139,7 +139,7 @@ export function ContractPage() {
           <ul className="space-y-3">
             {FUNCTIONS.map((f) => (
               <li key={f.sig}>
-                <p className="mono break-all text-xs" style={{ color: '#7dd3fc' }}>
+                <p className="mono break-all text-xs" style={{ color: '#1d4ed8' }}>
                   {f.sig}
                 </p>
                 <p className="mt-0.5 text-sm" style={{ color: 'var(--muted)' }}>
@@ -163,7 +163,7 @@ export function ContractPage() {
               {mine.map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 text-sm">
                   <span className="min-w-0">
-                    <span className="mono text-xs" style={{ color: '#7dd3fc' }}>
+                    <span className="mono text-xs" style={{ color: '#1d4ed8' }}>
                       {p.rail === 'native' ? 'sendNative' : 'sendToken'}
                     </span>{' '}
                     <span style={{ color: 'var(--muted)' }}>

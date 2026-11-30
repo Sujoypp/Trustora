@@ -7,7 +7,7 @@ export function Header() {
   return (
     <header
       className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between gap-2 border-b px-3 sm:gap-3 sm:px-6"
-      style={{ background: 'var(--bg)', borderColor: 'var(--line)' }}
+      style={{ background: '#ffffff', borderColor: 'var(--line)' }}
     >
       <Logo />
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">

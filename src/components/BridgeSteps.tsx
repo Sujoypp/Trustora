@@ -23,12 +23,12 @@ export function BridgeSteps({ stage, failedAt, from, to }: { stage: BridgeStage;
           <li
             key={s.key}
             className="flex items-start gap-3 rounded-xl border p-3"
-            style={{ borderColor: failed ? 'rgba(244,63,94,0.45)' : active ? 'rgba(125,211,252,0.5)' : done ? 'rgba(52,211,153,0.35)' : 'var(--border)', background: active ? 'rgba(125,211,252,0.05)' : 'transparent' }}
+            style={{ borderColor: failed ? 'rgba(244,63,94,0.45)' : active ? 'rgba(29,78,216,0.5)' : done ? 'rgba(52,211,153,0.35)' : 'var(--border)', background: active ? 'rgba(29,78,216,0.05)' : 'transparent' }}
             aria-current={active ? 'step' : undefined}
           >
             <span
               className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold"
-              style={{ borderColor: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? '#7dd3fc' : 'var(--border)', color: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? '#7dd3fc' : 'var(--muted)' }}
+              style={{ borderColor: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? '#1d4ed8' : 'var(--border)', color: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? '#1d4ed8' : 'var(--muted)' }}
             >
               {failed ? <X className="size-3.5" aria-hidden="true" /> : done ? <Check className="size-3.5" aria-hidden="true" /> : active ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : i + 1}
             </span>

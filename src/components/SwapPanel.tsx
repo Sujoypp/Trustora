@@ -161,7 +161,7 @@ export function SwapPanel() {
           </label>
           <select aria-label="Token to pay with" value={from} onChange={(e) => pick('from', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">
             {TOKENS.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[#0f1116]">
+              <option key={t.id} value={t.id} className="bg-[#ffffff]">
                 {t.label}
               </option>
             ))}
@@ -179,7 +179,7 @@ export function SwapPanel() {
               setFailure(null)
             }
           }}
-          className="display mt-2 w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20"
+          className="display mt-2 w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-slate-400"
         />
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Quick amounts">
           {presets.map((preset) => (
@@ -217,7 +217,7 @@ export function SwapPanel() {
           <span className="eyebrow">You receive (estimate)</span>
           <select aria-label="Token to receive" value={to} onChange={(e) => pick('to', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">
             {TOKENS.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[#0f1116]">
+              <option key={t.id} value={t.id} className="bg-[#ffffff]">
                 {t.label}
               </option>
             ))}
@@ -239,7 +239,7 @@ export function SwapPanel() {
             onClick={() => setSlippage(s.bps)}
             aria-pressed={slippage === s.bps}
             className="rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150"
-            style={{ borderColor: slippage === s.bps ? 'rgba(200,185,155,0.6)' : 'var(--border)', background: slippage === s.bps ? 'rgba(200,185,155,0.18)' : 'transparent', color: slippage === s.bps ? '#fff' : 'var(--muted)' }}
+            style={{ borderColor: slippage === s.bps ? 'rgba(29,78,216,0.6)' : 'var(--border)', background: slippage === s.bps ? 'rgba(29,78,216,0.18)' : 'transparent', color: slippage === s.bps ? '#fff' : 'var(--muted)' }}
           >
             {s.label}
           </button>
@@ -288,7 +288,7 @@ export function SwapPanel() {
       )}
 
       {est && valid && (
-        <div className="rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(200,185,155,0.3)', background: 'rgba(200,185,155,0.06)' }} aria-label="Cost preview">
+        <div className="rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(29,78,216,0.3)', background: 'rgba(29,78,216,0.06)' }} aria-label="Cost preview">
           <p className="eyebrow mb-2">Cost preview</p>
           <dl className="space-y-1.5">
             <div className="flex items-center justify-between gap-3">
@@ -307,7 +307,7 @@ export function SwapPanel() {
               <dt className="font-semibold" style={{ color: 'var(--ink)' }}>
                 Total USDC deducted
               </dt>
-              <dd className="text-right font-bold tabular-nums" style={{ color: '#ffffff' }}>
+              <dd className="text-right font-bold tabular-nums" style={{ color: 'var(--ink)' }}>
                 {from === 'USDC' ? `${amount} USDC + network fee` : 'Network fee only'}
               </dd>
             </div>

@@ -35,13 +35,13 @@ const ORBIT: { icon: LucideIcon; angle: number }[] = [
 function HeroEmblem() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[440px]" aria-hidden="true">
-      <div className="absolute inset-[8%] rounded-full" style={{ background: 'radial-gradient(circle, rgba(200,185,155,0.28), rgba(125,211,252,0.1) 55%, transparent 72%)' }} />
-      <div className="absolute inset-[6%] rounded-full border" style={{ borderColor: 'rgba(130,170,255,0.18)' }} />
-      <div className="absolute inset-[22%] rounded-full border border-dashed" style={{ borderColor: 'rgba(125,211,252,0.22)' }} />
+      <div className="absolute inset-[8%] rounded-full" style={{ background: 'radial-gradient(circle, rgba(29,78,216,0.12), rgba(29,78,216,0.04) 55%, transparent 72%)' }} />
+      <div className="absolute inset-[6%] rounded-full border" style={{ borderColor: 'rgba(15,23,42,0.18)' }} />
+      <div className="absolute inset-[22%] rounded-full border border-dashed" style={{ borderColor: 'rgba(29,78,216,0.22)' }} />
       <div>
         {ORBIT.map(({ icon: Icon, angle }) => (
           <div key={angle} className="absolute left-1/2 top-1/2 size-0" style={{ transform: `rotate(${angle}deg) translateY(-min(38vw, 176px)) rotate(${-angle}deg)` }}>
-            <span className="glass flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl sm:size-12" style={{ color: '#9fc2ff' }}>
+            <span className="glass flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl sm:size-12" style={{ color: '#475569' }}>
               <Icon className="size-5" />
             </span>
           </div>
@@ -61,12 +61,12 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
   return (
     <div className="min-h-dvh">
       <div className="relative z-10">
-        <header className="blur-surface sticky top-0 z-50 border-b" style={{ background: '#090a0d', borderColor: 'var(--border)' }}>
+        <header className="blur-surface sticky top-0 z-50 border-b" style={{ background: '#f8fafc', borderColor: 'var(--border)' }}>
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
             <Logo interactive={false} />
             <nav aria-label="Sections" className="hidden items-center gap-1 text-sm md:flex">
               {[['features', 'Features'], ['how', 'How it works'], ['security', 'Security']].map(([id, label]) => (
-                <button key={id} type="button" onClick={() => scrollTo(id)} className="rounded-lg px-3 py-2 font-medium transition-colors duration-150 hover:text-white" style={{ color: 'var(--muted)' }}>
+                <button key={id} type="button" onClick={() => scrollTo(id)} className="rounded-lg px-3 py-2 font-medium transition-colors duration-150 hover:text-slate-900" style={{ color: 'var(--muted)' }}>
                   {label}
                 </button>
               ))}
@@ -89,7 +89,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
               </span>
               <h1 className="display text-4xl font-bold leading-[1.05] sm:text-6xl">
                 Non-custodial USDC payments,{' '}
-                <span style={{ backgroundImage: 'linear-gradient(90deg, #d9ccb2, #7dd3fc)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>built on Arc.</span>
+                <span style={{ backgroundImage: 'linear-gradient(90deg, #1e40af, #1d4ed8)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>built on Arc.</span>
               </h1>
               <p className="max-w-xl text-base sm:text-lg" style={{ color: 'var(--muted)' }}>
                 Send, receive, swap and bridge native USDC with a verifiable record of every step. Non-custodial, signed from your own wallet, and paid for in USDC.
@@ -120,7 +120,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, text }, i) => (
                 <article key={title} className="glass rise p-6 transition-transform duration-200 ease-out hover:-translate-y-1" style={{ '--i': i } as React.CSSProperties}>
-                  <span className="flex size-11 items-center justify-center rounded-xl" style={{ background: 'rgba(200,185,155,0.14)', color: '#d9ccb2' }}>
+                  <span className="flex size-11 items-center justify-center rounded-xl" style={{ background: 'rgba(29,78,216,0.14)', color: '#1e40af' }}>
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="display mt-4 text-lg font-semibold">{title}</h3>
@@ -136,7 +136,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
               {STEPS.map((s) => (
                 <li key={s.n} className="glass p-6">
-                  <span className="display text-3xl font-bold" style={{ color: 'rgba(125,211,252,0.55)' }}>{s.n}</span>
+                  <span className="display text-3xl font-bold" style={{ color: 'rgba(29,78,216,0.55)' }}>{s.n}</span>
                   <h3 className="display mt-3 text-lg font-semibold">{s.title}</h3>
                   <p className="mt-1.5 text-sm" style={{ color: 'var(--muted)' }}>{s.text}</p>
                 </li>
@@ -161,7 +161,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
                   { icon: Network, t: 'Cross-chain ready', d: 'Circle CCTP for native USDC transfers.' },
                 ].map(({ icon: Icon, t, d }) => (
                   <li key={t} className="glass-inner flex gap-3 p-4">
-                    <Icon className="mt-0.5 size-5 shrink-0" style={{ color: '#7dd3fc' }} aria-hidden="true" />
+                    <Icon className="mt-0.5 size-5 shrink-0" style={{ color: '#1d4ed8' }} aria-hidden="true" />
                     <span>
                       <span className="block text-sm font-semibold">{t}</span>
                       <span className="block text-xs" style={{ color: 'var(--muted)' }}>{d}</span>

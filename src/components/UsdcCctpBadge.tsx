@@ -21,7 +21,7 @@ export function UsdcCctpBadge() {
   return (
     <p
       className="mb-4 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium"
-      style={{ color, borderColor: ok ? 'rgba(52,211,153,0.28)' : 'var(--border)', background: ok ? 'rgba(16,185,129,0.07)' : 'rgba(255,255,255,0.03)' }}
+      style={{ color, borderColor: ok ? 'rgba(52,211,153,0.28)' : 'var(--border)', background: ok ? 'rgba(16,185,129,0.07)' : 'rgba(15,23,42,0.03)' }}
       role="status"
     >
       <Icon className={`size-4 shrink-0 ${checking ? 'animate-spin' : ''}`} aria-hidden="true" />

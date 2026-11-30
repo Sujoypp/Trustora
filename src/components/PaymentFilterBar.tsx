@@ -38,8 +38,8 @@ function Segment<T extends string>({
               onClick={() => onChange(o.id)}
               className="min-h-8 rounded-full px-3 text-xs font-semibold transition-all"
               style={{
-                background: active ? 'rgba(200,185,155,0.3)' : 'transparent',
-                color: active ? '#fff' : 'var(--muted)',
+                background: active ? 'rgba(29,78,216,0.3)' : 'transparent',
+                color: active ? 'var(--ink)' : 'var(--muted)',
                 }}
             >
               {o.label}
@@ -72,7 +72,7 @@ export function PaymentFilterBar({ state, tags, total, shown, showDirection = fa
           <button
             onClick={() => patch({ query: '' })}
             aria-label="Clear search"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full hover:bg-white/10"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full hover:bg-slate-900/5"
             style={{ color: 'var(--muted)' }}
           >
             <X className="size-4" />
@@ -129,7 +129,7 @@ export function PaymentFilterBar({ state, tags, total, shown, showDirection = fa
                 style={{
                   borderColor: on ? 'rgba(244,114,182,0.7)' : 'var(--border)',
                   background: on ? 'rgba(244,114,182,0.16)' : 'transparent',
-                  color: on ? '#f9a8d4' : 'var(--ink-2)',
+                  color: on ? '#be185d' : 'var(--ink-2)',
                 }}
               >
                 {tag} <span style={{ color: 'var(--subtle)' }}>{count}</span>

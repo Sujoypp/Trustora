@@ -34,15 +34,15 @@ export function ChainBreakdown({ owner, hideBalance }: { owner: Address | undefi
           return (
             <li key={r.id} className="space-y-1">
               <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="font-medium" style={{ color: r.id === 5042 ? '#7dd3fc' : 'var(--ink)' }}>
+                <span className="font-medium" style={{ color: r.id === 5042 ? '#1d4ed8' : 'var(--ink)' }}>
                   {r.label}
                 </span>
                 <span className="tabular-nums" style={{ color: r.raw === null ? 'var(--amber)' : 'var(--ink)' }}>
                   {r.raw === null ? 'Unavailable' : hideBalance ? MASK : `${formatUsdc(r.raw)} USDC`}
                 </span>
               </div>
-              <div className="h-1 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }} aria-hidden="true">
-                <div className="h-full rounded-full" style={{ width: `${share}%`, background: r.id === 5042 ? '#7dd3fc' : '#c8b99b' }} />
+              <div className="h-1 overflow-hidden rounded-full" style={{ background: 'rgba(15,23,42,0.06)' }} aria-hidden="true">
+                <div className="h-full rounded-full" style={{ width: `${share}%`, background: r.id === 5042 ? '#1d4ed8' : '#1d4ed8' }} />
               </div>
             </li>
           )
@@ -52,7 +52,7 @@ export function ChainBreakdown({ owner, hideBalance }: { owner: Address | undefi
         Read from each chain&apos;s public RPC, so a chain may show Unavailable when its endpoint is busy. Only Arc Mainnet USDC counts toward your balance above.
       </p>
       {elsewhere && (
-        <button type="button" onClick={() => navigate('/bridge')} className="ghost-btn flex min-h-10 items-center gap-2 border px-4 text-sm font-semibold" style={{ borderColor: 'rgba(125,211,252,0.4)', color: '#7dd3fc' }}>
+        <button type="button" onClick={() => navigate('/bridge')} className="ghost-btn flex min-h-10 items-center gap-2 border px-4 text-sm font-semibold" style={{ borderColor: 'rgba(29,78,216,0.4)', color: '#1d4ed8' }}>
           Bridge USDC to Arc <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       )}

@@ -52,8 +52,8 @@ export function BrandMark({ className = 'size-11', ring = false }: { className?:
 
       {ring && (
         <g className="logo-ring" style={{ transformOrigin: '32px 32px' }}>
-          <circle cx="32" cy="32" r="30.4" stroke="#6366f1" strokeOpacity="0.14" strokeWidth="1.2" />
-          <path d={RING} pathLength="1" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.3 0.7" />
+          <circle cx="32" cy="32" r="30.4" stroke="#2775ca" strokeOpacity="0.2" strokeWidth="1.2" />
+          <path d={RING} pathLength="1" stroke="#2775ca" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="0.3 0.7" />
           <path d={RING} pathLength="1" stroke="#22d3ee" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.3 0.7" strokeDashoffset="-0.5" />
         </g>
       )}

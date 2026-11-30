@@ -12,11 +12,11 @@ export function UsdcVerifiedBadge() {
   return (
     <span
       className="flex min-h-9 items-center gap-2 rounded-full border px-3 text-xs font-medium"
-      style={{ color, borderColor: ok ? 'rgba(16,185,129,0.4)' : 'var(--border)' }}
+      style={{ color, borderColor: ok ? 'rgba(16,185,129,0.45)' : 'var(--border)', background: ok ? 'rgba(16,185,129,0.1)' : undefined, boxShadow: ok ? '0 0 18px -4px rgba(52,211,153,0.5)' : undefined }}
       title={`USDC at ${USDC_ADDRESS} on ${NETWORK_NAME}: ${ok ? 'matches the address Circle publishes and reports USDC with 6 decimals.' : state === 'checking' ? 'checking.' : 'did not match the expected symbol or decimals.'}`}
     >
       <Icon className={`size-4 ${state === 'checking' ? 'animate-spin' : ''}`} aria-hidden="true" />
-      {ok ? 'Circle USDC Native' : state === 'checking' ? 'Checking USDC...' : 'USDC unverified'}
+      {ok ? 'Circle Native USDC' : state === 'checking' ? 'Checking USDC...' : 'USDC unverified'}
     </span>
   )
 }

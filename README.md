@@ -14,7 +14,7 @@ Built with [Arc Studio](https://studio.arc.io)
 
 ## Key features
 
-- **Unified USDC balance:** your Arc Mainnet USDC with a USD, EUR or GBP display, a "Circle USDC Native" check, and a "USDC by chain" breakdown for Arc Mainnet, Ethereum, Base and Arbitrum.
+- **Unified USDC balance:** your Arc Mainnet USDC with a USD, EUR or GBP display, a "Circle Native USDC" check, and a "USDC by chain" breakdown for Arc Mainnet, Ethereum, Base and Arbitrum.
 - **Send, Receive and Payment Requests:** USDC transfers with quick amounts (10, 50, 100, MAX), saved contacts, a live USDC network fee estimate and a total cost preview. Receive with a QR code and one-click address copy, or create a payment request (amount plus memo) as a shareable link and message.
 - **Circle Swap:** swap USDC, EURC and cirBTC on Arc Mainnet with a live rate, quick amounts and a fee preview, using Circle's App Kit.
 - **CCTP Native USDC Bridge:** move native USDC between Arc Mainnet and other chains with Circle's Cross-Chain Transfer Protocol, tracked as Initiate, Attestation and Complete, with amount validation against your real source-chain balance.

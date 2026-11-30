@@ -4,15 +4,16 @@
 
 /* TRUSTORA design system: midnight navy surfaces, electric blue + cyan accents, a touch of violet. */
 :root {
-  --bg: #05070c;
-  --card: #0c101b;
+  --bg: #04060b;
+  --card: #0b101c;
   --header: #070a12;
-  --ink: #f1f5ff;
+  --ink: #f8fafc;
   --ink-2: #cdd8f0;
-  --muted: #93a4c3;
+  --muted: #94a3b8;
   --subtle: #66779a;
   --border: rgba(255, 255, 255, 0.08);
-  --border-hot: rgba(99, 102, 241, 0.55);
+  --border-hot: rgba(34, 211, 238, 0.4);
+  --sapphire: #2775ca;
   --accent: #4f8cff;
   --accent-hover: #7aa9ff;
   --violet: #8b5cf6;
@@ -42,8 +43,8 @@ body::before {
   pointer-events: none;
   background-color: var(--bg);
   background-image:
-    radial-gradient(900px 520px at 6% -8%, rgba(99, 102, 241, 0.14), transparent 62%),
-    radial-gradient(900px 560px at 94% 106%, rgba(34, 211, 238, 0.1), transparent 62%);
+    radial-gradient(1000px 520px at 50% -10%, rgba(39, 117, 202, 0.15), transparent 66%),
+    radial-gradient(760px 440px at 14% -6%, rgba(99, 102, 241, 0.15), transparent 62%);
 }
 
 body {
@@ -89,7 +90,7 @@ p {
 /* Layered glass: a lit top edge, a deep soft shadow, and a navy gradient body. Blur is reserved for the header and dialogs. */
 .glass {
   position: relative;
-  background: #0c101b;
+  background: rgba(11, 16, 28, 0.9);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 44px -24px rgba(0, 0, 0, 0.8);
   transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
@@ -102,6 +103,7 @@ p {
 .glass:hover,
 .glass-hover:hover {
   border-color: var(--border-hot);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(34, 211, 238, 0.08), 0 20px 44px -24px rgba(39, 117, 202, 0.45);
 }
 
 /* Quiet, inner surfaces: inputs, rows, chips */
@@ -281,6 +283,26 @@ select:focus-visible {
   position: relative;
 }
 
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: dot-ping 2s ease-out infinite;
+}
+
+@keyframes dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 
 /* Brand wordmark: crisp pure white */
 .brand-title {
@@ -389,7 +411,7 @@ select:focus-visible {
   padding: 1px;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(135deg, rgba(79, 140, 255, 0.8), rgba(34, 211, 238, 0.6) 55%, rgba(139, 92, 246, 0.5));
+  background: linear-gradient(135deg, rgba(39, 117, 202, 0.9), rgba(34, 211, 238, 0.7));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);

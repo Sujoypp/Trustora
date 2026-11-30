@@ -136,7 +136,7 @@ export function ReceivePanel({ address }: { address?: string }) {
               onClick={() => setQrMode(m)}
               className="min-h-9 rounded-full px-4 text-xs font-semibold capitalize transition-colors"
               style={{
-                background: qrMode === m ? 'rgba(79,140,255,0.25)' : 'transparent',
+                background: qrMode === m ? 'rgba(200,185,155,0.25)' : 'transparent',
                 color: qrMode === m ? 'var(--ink)' : 'var(--muted)',
               }}
             >
@@ -150,7 +150,7 @@ export function ReceivePanel({ address }: { address?: string }) {
           style={{ background: '#ffffff' }}
         >
           {qrValue ? (
-            <QRCodeSVG value={qrValue} size={176} bgColor="#f6f3ff" fgColor="#05070C" level="M" />
+            <QRCodeSVG value={qrValue} size={176} bgColor="#f6f3ff" fgColor="#090a0d" level="M" />
           ) : (
             <div className="shimmer size-[176px] rounded-lg" />
           )}

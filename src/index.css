@@ -4,25 +4,27 @@
 
 /* TRUSTORA design system: midnight navy surfaces, electric blue + cyan accents, a touch of violet. */
 :root {
-  --bg: #04060b;
-  --card: #0b101c;
-  --header: #070a12;
-  --ink: #f8fafc;
-  --ink-2: #cdd8f0;
-  --muted: #94a3b8;
-  --subtle: #66779a;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hot: rgba(34, 211, 238, 0.4);
-  --sapphire: #2775ca;
-  --accent: #4f8cff;
-  --accent-hover: #7aa9ff;
-  --violet: #8b5cf6;
-  --gold: #f5b544;
-  --cyan: #22d3ee;
-  --emerald: #34d399;
-  --danger: #fb7185;
-  --amber: #f5b544;
-  --radius: 18px;
+  --bg: #090a0d;
+  --card: #0f1116;
+  --header: #090a0d;
+  --line: #1a1d24;
+  --ink: #f1f3f5;
+  --ink-2: #c9ced6;
+  --muted: #8e96a4;
+  --subtle: #6b7381;
+  --border: #1a1d24;
+  --border-hot: #2e3340;
+  --accent: #c8b99b;
+  --accent-hover: #d9ccb2;
+  --sand: #c8b99b;
+  --glacier: #7dd3fc;
+  --violet: #8e96a4;
+  --gold: #c8b99b;
+  --cyan: #7dd3fc;
+  --emerald: #7fc8a9;
+  --danger: #e58a8a;
+  --amber: #d6b36a;
+  --radius: 14px;
 }
 
 * {
@@ -34,17 +36,14 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Ambient light: soft blue, violet and cyan glows on a deep navy base (no blur filters, so it is cheap to paint) */
+/* A flat, quiet charcoal canvas: no glows, no texture */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(1100px 560px at 50% -12%, rgba(39, 117, 202, 0.2), transparent 66%),
-    radial-gradient(720px 420px at 84% -8%, rgba(34, 211, 238, 0.12), transparent 62%);
+  background: var(--bg);
 }
 
 body {
@@ -84,16 +83,15 @@ p {
 }
 
 ::selection {
-  background: rgba(79, 140, 255, 0.4);
+  background: rgba(200,185,155, 0.4);
 }
 
-/* Layered glass: a lit top edge, a deep soft shadow, and a navy gradient body. Blur is reserved for the header and dialogs. */
+/* Matte slate surface with a hairline border. No blur, no glow. */
 .glass {
   position: relative;
-  background: rgba(11, 16, 28, 0.9);
-  border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 44px -24px rgba(0, 0, 0, 0.8);
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .glass:not(.rounded-full) {
@@ -103,12 +101,11 @@ p {
 .glass:hover,
 .glass-hover:hover {
   border-color: var(--border-hot);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(34, 211, 238, 0.08), 0 20px 44px -24px rgba(39, 117, 202, 0.45);
 }
 
 /* Quiet, inner surfaces: inputs, rows, chips */
 .glass-inner {
-  background: rgba(8, 15, 34, 0.55);
+  background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--border);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -118,79 +115,59 @@ p {
 }
 
 .glass-inner:hover {
-  border-color: rgba(150, 190, 255, 0.28);
+  border-color: var(--border-hot);
 }
 
+
 .glass-inner:focus-within {
-  border-color: var(--border-hot);
-  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
+  border-color: rgba(200, 185, 155, 0.6);
+  box-shadow: none;
 }
 
 /* Blur only where it earns its cost: the header and dialog backdrops */
 .blur-surface {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: var(--bg);
 }
 
-/* Primary action: Electric Indigo to Cyber Cyan with dark navy text for strong contrast */
+/* Primary action: a flat champagne button with dark text */
 .cta {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-image: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
-  color: #04101f;
-  font-weight: 700;
-  border-radius: 12px;
-  box-shadow: 0 12px 28px -12px rgba(34, 211, 238, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.15s ease-out, opacity 0.15s ease-out, box-shadow 0.15s ease-out;
-}
-
-.cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(135deg, #818cf8 0%, #67e8f9 100%);
-  opacity: 0;
-  transition: opacity 0.15s ease-out;
-}
-
-.cta:hover:not(:disabled)::before {
-  opacity: 1;
+  background: var(--sand);
+  color: #14110b;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-color 0.15s ease-out, opacity 0.15s ease-out, transform 0.15s ease-out;
 }
 
 .cta:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 16px 34px -12px rgba(34, 211, 238, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: var(--accent-hover);
 }
 
 .cta:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .cta:disabled {
   cursor: not-allowed;
   opacity: 0.4;
-  box-shadow: none;
 }
 
 .ghost-btn {
-  border-color: var(--border);
+  border-color: var(--line);
   transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.15s ease-out;
 }
 
 .ghost-btn:not(.rounded-full) {
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .ghost-btn:hover:not(:disabled) {
-  background: rgba(79, 140, 255, 0.1);
-  border-color: rgba(96, 165, 250, 0.45);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-hot);
 }
 
 .ghost-btn:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .ghost-btn:disabled {
@@ -208,7 +185,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgba(122, 169, 255, 0.95);
+  outline: 2px solid rgba(125,211,252, 0.95);
   outline-offset: 2px;
 }
 
@@ -238,7 +215,7 @@ select:focus-visible {
 .chip-ok { color: var(--emerald); background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.28); }
 .chip-warn { color: var(--amber); background: rgba(245, 181, 68, 0.1); border-color: rgba(245, 181, 68, 0.28); }
 .chip-bad { color: var(--danger); background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.28); }
-.chip-info { color: #a9c6ff; background: rgba(79, 140, 255, 0.12); border-color: rgba(79, 140, 255, 0.3); }
+.chip-info { color: #7dd3fc; background: rgba(200,185,155, 0.12); border-color: rgba(200,185,155, 0.3); }
 .chip-mute { color: var(--muted); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
 
 /* Gradient hairline border (static) */
@@ -253,7 +230,7 @@ select:focus-visible {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(79, 140, 255, 0.55), rgba(34, 211, 238, 0.35) 55%, rgba(139, 92, 246, 0.3));
+  background: linear-gradient(135deg, rgba(200,185,155, 0.55), rgba(125,211,252, 0.35) 55%, rgba(139, 92, 246, 0.3));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -264,7 +241,7 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 1.5px solid rgba(79, 140, 255, 0.6);
+  border: 1.5px solid rgba(200,185,155, 0.6);
 }
 
 
@@ -283,30 +260,11 @@ select:focus-visible {
   position: relative;
 }
 
-.live-dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: dot-ping 2s ease-out infinite;
-}
-
-@keyframes dot-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
 
 
 /* Brand wordmark: crisp pure white */
 .brand-title {
-  color: #ffffff;
+  color: var(--ink);
   line-height: 1;
 }
 
@@ -396,51 +354,42 @@ select:focus-visible {
   to { transform: none; opacity: 1; }
 }
 
-/* Dashboard tiles: dark glass, a glowing cyan edge on hover, a recessed live preview */
-.tile {
+/* Editorial module rows: hairline dividers, a calm background shift, a title underline and an arrow that slide in */
+.module {
   position: relative;
-  text-align: left;
+  border-top: 1px solid var(--line);
   cursor: pointer;
-  background: #0b101c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition: background-color 0.2s ease;
 }
 
-.tile:hover,
-.tile:focus-within {
-  transform: translateY(-2px);
-  border-color: rgba(34, 211, 238, 0.42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(34, 211, 238, 0.1), 0 26px 50px -28px color-mix(in srgb, var(--c, #2775ca) 65%, transparent);
+.module:hover,
+.module:focus-within {
+  background: var(--card);
 }
 
-.tile:active {
-  transform: scale(0.99);
+.module-title {
+  background-image: linear-gradient(var(--sand), var(--sand));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  padding-bottom: 3px;
+  transition: background-size 0.3s ease;
 }
 
-.tile-icon {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--c, #2775ca) 24%, transparent), color-mix(in srgb, var(--c, #2775ca) 6%, transparent));
-  border: 1px solid color-mix(in srgb, var(--c, #2775ca) 34%, transparent);
-  color: var(--c, #2775ca);
+.module:hover .module-title,
+.module:focus-within .module-title {
+  background-size: 100% 1px;
 }
 
-.tile-arrow {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.module-arrow {
   color: var(--subtle);
-  transition: transform 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out;
+  transition: transform 0.25s ease, color 0.2s ease;
 }
 
-.tile:hover .tile-arrow,
-.tile:focus-within .tile-arrow {
-  transform: translate(2px, -2px);
-  border-color: rgba(34, 211, 238, 0.5);
-  color: #f8fafc;
-}
-
-.tile-preview {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.module:hover .module-arrow,
+.module:focus-within .module-arrow {
+  transform: translateX(6px);
+  color: var(--sand);
 }
 
 
@@ -456,8 +405,8 @@ select:focus-visible {
   --error-text: #fb7185;
   --error-border: rgba(251, 113, 133, 0.4);
   --info-bg: #0b1328;
-  --info-text: #22d3ee;
-  --info-border: rgba(34, 211, 238, 0.4);
+  --info-text: #7dd3fc;
+  --info-border: rgba(125,211,252, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -469,7 +418,7 @@ select:focus-visible {
     animation: none;
     stroke-dashoffset: 0;
   }
-  .tile, .tile-arrow, .cta, .ghost-btn {
+  .module, .module-title, .module-arrow, .cta, .ghost-btn {
     transition: none;
   }
 }

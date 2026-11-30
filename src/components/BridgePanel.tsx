@@ -163,7 +163,7 @@ export function BridgePanel() {
           {into ? (
             <select aria-label="Source chain" value={other} onChange={(e) => setOther(e.target.value as Exclude<BridgeChainName, 'Arc'>)} className="w-full rounded-lg bg-transparent py-1 text-sm font-semibold">
               {OTHERS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#0C101B]">
+                <option key={c.kit} value={c.kit} className="bg-[#0f1116]">
                   {c.label}
                 </option>
               ))}
@@ -182,7 +182,7 @@ export function BridgePanel() {
           ) : (
             <select aria-label="Destination chain" value={other} onChange={(e) => setOther(e.target.value as Exclude<BridgeChainName, 'Arc'>)} className="w-full rounded-lg bg-transparent py-1 text-right text-sm font-semibold">
               {OTHERS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#0C101B]">
+                <option key={c.kit} value={c.kit} className="bg-[#0f1116]">
                   {c.label}
                 </option>
               ))}
@@ -276,7 +276,7 @@ export function BridgePanel() {
                 <span className="flex items-center gap-2">
                   <span style={{ color: s.state === 'success' ? 'var(--emerald)' : s.state === 'error' ? 'var(--danger)' : 'var(--muted)' }}>{s.state}</span>
                   {s.explorerUrl && (
-                    <a href={s.explorerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#a9c6ff' }}>
+                    <a href={s.explorerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#7dd3fc' }}>
                       View <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   )}

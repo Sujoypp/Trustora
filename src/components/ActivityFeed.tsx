@@ -61,7 +61,7 @@ export const PaymentRow = memo(function PaymentRow({ payment: p }: { payment: Pa
       >
         <span
           className="flex size-9 shrink-0 items-center justify-center rounded-lg"
-          style={{ background: incoming ? 'rgba(16,185,129,0.12)' : 'rgba(79,140,255,0.14)', color: incoming ? 'var(--emerald)' : '#a9c6ff' }}
+          style={{ background: incoming ? 'rgba(16,185,129,0.12)' : 'rgba(200,185,155,0.14)', color: incoming ? 'var(--emerald)' : '#7dd3fc' }}
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>

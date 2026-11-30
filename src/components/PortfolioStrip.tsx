@@ -55,7 +55,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
 
   return (
     <>
-    <section className="glass relative flex flex-col gap-8 overflow-hidden p-6 sm:p-10" style={{ backgroundImage: 'radial-gradient(640px 260px at 0% 0%, rgba(39,117,202,0.16), transparent 70%)' }} aria-label="Total balance">
+    <section className="relative flex flex-col gap-8 pb-2" aria-label="Total balance">
       <div className="relative min-w-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="eyebrow">Total Trustora balance</p>
@@ -73,7 +73,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
                   onClick={() => setCurrency(c.code)}
                   title={unavailable ? (fx.failed ? 'Exchange rates could not be loaded' : 'Loading exchange rates') : undefined}
                   className="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: active ? 'rgba(79,140,255,0.25)' : 'transparent', color: active ? '#e4eeff' : 'var(--muted)' }}
+                  style={{ background: active ? 'rgba(200,185,155,0.25)' : 'transparent', color: active ? '#f1f3f5' : 'var(--muted)' }}
                 >
                   {c.symbol} {c.code}
                 </button>
@@ -85,7 +85,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         {connected && (loading || balanceRaw === undefined) ? (
           <span className="shimmer mt-3 block h-12 w-56 rounded-lg" />
         ) : (
-          <p className="display mt-2 flex flex-wrap items-baseline gap-x-2 text-5xl font-bold tracking-tight sm:text-7xl">
+          <p className="display mt-2 flex flex-wrap items-baseline gap-x-2 text-5xl font-medium tracking-tight sm:text-7xl">
             <span>
               {sym}
               {ready ? (hideBalance ? MASK : fiat(animated)) : '0.00'}
@@ -139,7 +139,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
               aria-expanded={showChains}
               aria-controls="chain-breakdown"
               className="ghost-btn flex min-h-9 items-center gap-1.5 border px-3 text-xs font-semibold"
-              style={{ borderColor: 'var(--border)', color: showChains ? '#9fe9f5' : 'var(--muted)' }}
+              style={{ borderColor: 'var(--border)', color: showChains ? '#7dd3fc' : 'var(--muted)' }}
             >
               <Layers className="size-3.5" aria-hidden="true" />
               USDC by chain
@@ -166,7 +166,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         {!connected && (
           <ConnectKitButton.Custom>
             {({ show }) => (
-              <button type="button" onClick={show} className="ghost-btn min-h-12 border px-5 text-sm font-semibold" style={{ borderColor: 'rgba(34,211,238,0.45)', color: '#9fe9f5' }}>
+              <button type="button" onClick={show} className="ghost-btn min-h-12 border px-5 text-sm font-semibold" style={{ borderColor: 'rgba(125,211,252,0.45)', color: '#7dd3fc' }}>
                 Connect Wallet
               </button>
             )}

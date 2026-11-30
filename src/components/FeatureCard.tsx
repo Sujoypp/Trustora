@@ -1,61 +1,47 @@
-import { memo, type ComponentType, type CSSProperties, type ReactNode } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { memo, type CSSProperties, type ReactNode } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { prefetchRoute } from '@/lib/prefetch'
 import { navigate } from '@/lib/router'
 
 interface Props {
+  /** Two-digit position shown in the margin, for example "01". */
+  index: string
   title: string
   description: string
-  /** Short category label above the title, for example "Pay" or "Ledger". */
-  eyebrow: string
-  icon: ComponentType<{ className?: string }>
   to: string
-  /** Live preview in a recessed panel. Links and buttons in it stay clickable above the tile's own link. */
+  /** Live detail on the right. Links and buttons in it stay clickable above the row's own link. */
   children?: ReactNode
-  /** Accent color (hex) for the icon and the hover glow. */
-  color: string
   /** Position in the entrance stagger (fractions allowed). */
   order: number
-  /** Extra layout classes, for example column spans. */
-  className?: string
 }
 
-/** One dashboard tile: icon, category, title, description, a recessed live preview and an arrow. The whole tile opens its screen. */
-export const FeatureCard = memo(function FeatureCard({ title, description, eyebrow, icon: Icon, to, color, order, children, className = '' }: Props) {
+/** One module on the dashboard, set as an editorial row. The whole row opens its screen. */
+export const FeatureCard = memo(function FeatureCard({ index, title, description, to, order, children }: Props) {
   return (
-    <div
-      className={`tile rise group relative flex h-full min-h-[220px] w-full flex-col p-6 sm:p-7 ${className}`}
-      style={{ '--i': order, '--c': color, '--duo': color === '#22d3ee' ? '#2775ca' : '#22d3ee' } as CSSProperties}
-    >
-      {/* The whole tile opens the screen. Inner links and buttons sit above this layer. */}
+    <div className="module rise group" style={{ '--i': order } as CSSProperties}>
       <button
         type="button"
         onClick={() => navigate(to)}
         onPointerEnter={() => prefetchRoute(to)}
         onFocus={() => prefetchRoute(to)}
         aria-label={`Open ${title}`}
-        className="absolute inset-0 z-[1] rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+        className="absolute inset-0 z-[1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200"
       />
-      <span className="pointer-events-none relative flex w-full items-start justify-between">
-        <span className="tile-icon flex size-12 items-center justify-center rounded-2xl">
-          <Icon className="size-7" />
+      <div className="pointer-events-none relative grid gap-x-8 gap-y-5 px-3 py-8 sm:px-5 md:grid-cols-12">
+        <span className="display text-sm tabular-nums md:col-span-1" style={{ color: 'var(--sand)' }}>
+          {index}
         </span>
-        <span className="tile-arrow flex size-9 items-center justify-center rounded-full">
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </span>
-      </span>
-      <div className="pointer-events-none relative mt-6 flex-1">
-        <p className="eyebrow" style={{ color }}>
-          {eyebrow}
-        </p>
-        <p className="display mt-1 text-xl font-semibold">{title}</p>
-        <p className="mt-1.5 max-w-prose text-sm text-pretty" style={{ color: 'var(--muted)' }}>
-          {description}
-        </p>
+        <div className="md:col-span-4">
+          <h2 className="display text-2xl font-medium">
+            <span className="module-title">{title}</span>
+          </h2>
+          <p className="mt-2 max-w-sm text-sm text-pretty" style={{ color: 'var(--muted)' }}>
+            {description}
+          </p>
+        </div>
+        <div className="min-w-0 text-sm md:col-span-6 [&_a]:pointer-events-auto [&_a]:relative [&_a]:z-[2] [&_button]:pointer-events-auto [&_button]:relative [&_button]:z-[2]">{children}</div>
+        <ArrowRight className="module-arrow absolute right-3 top-8 size-5 sm:right-5 md:static md:col-span-1 md:justify-self-end" aria-hidden="true" />
       </div>
-      {children && (
-        <div className="tile-preview relative mt-5 rounded-xl p-3.5 text-xs [&_a]:relative [&_a]:z-[2] [&_button]:relative [&_button]:z-[2]">{children}</div>
-      )}
     </div>
   )
 })

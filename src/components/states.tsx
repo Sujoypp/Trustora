@@ -16,7 +16,7 @@ export function LoadingState({ label = 'Loading', rows = 3 }: { label?: string; 
 export function EmptyState({ icon: Icon = Inbox, title, description, action }: { icon?: LucideIcon; title: string; description?: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-5 py-9 text-center" style={{ borderColor: 'var(--border)', background: 'rgba(8,15,34,0.35)' }}>
-      <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: 'rgba(79,140,255,0.12)', color: '#7aa9ff' }}>
+      <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: 'rgba(200,185,155,0.12)', color: '#d9ccb2' }}>
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <div className="space-y-1">

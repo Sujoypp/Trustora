@@ -68,7 +68,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
             aria-label="Saved contacts"
             title="Saved contacts"
             className="ghost-btn flex size-10 shrink-0 items-center justify-center rounded-xl border"
-            style={{ borderColor: open ? 'var(--border-hot)' : 'var(--border)', color: open ? '#9fe9f5' : 'var(--muted)' }}
+            style={{ borderColor: open ? 'var(--border-hot)' : 'var(--border)', color: open ? '#7dd3fc' : 'var(--muted)' }}
           >
             <BookUser className="size-4" />
           </button>

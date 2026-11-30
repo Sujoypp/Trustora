@@ -91,7 +91,7 @@ createRoot(document.getElementById('root')!).render(
             '--ck-primary-button-color': '#FFFFFF',
             '--ck-secondary-button-background': '#0B1328',
             '--ck-secondary-button-color': '#F1F5FF',
-            '--ck-focus-color': '#22D3EE',
+            '--ck-focus-color': '#7dd3fc',
           }}
         >
           <App />

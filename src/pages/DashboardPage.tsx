@@ -4,7 +4,6 @@ import { AddressBadge } from '@/components/AddressBadge'
 import { StatusPill } from '@/components/ActivityFeed'
 import { PortfolioStrip } from '@/components/PortfolioStrip'
 import { FeatureCard } from '@/components/FeatureCard'
-import { BridgeIcon, ContractIcon, HistoryIcon, SendIcon, SwapIcon } from '@/components/ToolIcons'
 import { useApp } from '@/lib/appContext'
 import { useCctpReadiness, type CctpState } from '@/lib/cctp'
 import { useContractStatus, type ContractState } from '@/lib/contractStatus'
@@ -32,7 +31,7 @@ const CCTP_LABEL: Record<CctpState, string> = {
 
 const muted = { color: 'var(--muted)' } as const
 const strong = { color: 'var(--ink)' } as const
-const linkStyle = { color: '#a9c6ff' } as const
+const linkStyle = { color: '#7dd3fc' } as const
 
 function Chip({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
@@ -57,103 +56,55 @@ export function DashboardPage() {
   const { data: noteLimit } = useReadContract({ address: ROUTER_ADDRESS, abi: trustoraAbi, functionName: 'MAX_NOTE_BYTES', chainId: CHAIN_ID, query: { enabled: Boolean(ROUTER_ADDRESS) } })
 
   return (
-    <div className="grid gap-4">
-      <div className="rise relative z-20" style={{ '--i': 0 } as React.CSSProperties}>
-        <PortfolioStrip
-          connected={app.isConnected}
-          balanceRaw={balanceRaw}
-          loading={app.balanceLoading}
-          hideBalance={hide}
-          payments={payments}
-        />
+    <div className="space-y-12">
+      <div className="rise" style={{ '--i': 0 } as React.CSSProperties}>
+        <PortfolioStrip connected={app.isConnected} balanceRaw={balanceRaw} loading={app.balanceLoading} hideBalance={hide} payments={payments} />
       </div>
 
-
-      <section aria-label="Core tools" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-        <FeatureCard
-          eyebrow="Pay"
-          title="Send & Receive"
-          description="Peer-to-peer USDC transfers with a live USDC fee estimate, and a QR code to get paid."
-          to="/send"
-          icon={SendIcon}
-          color="#4f8cff"
-          order={1}
-          className="sm:col-span-2 lg:col-span-6"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <span>
-              <span style={muted}>Available </span>
-              <span className="font-semibold tabular-nums" style={strong}>
-                {app.isConnected && balanceRaw !== undefined ? `${hide ? MASK : formatUsdc(balanceRaw)} USDC` : 'Connect your wallet'}
+      <section aria-label="Modules" className="rise" style={{ '--i': 1 } as React.CSSProperties}>
+        <p className="eyebrow mb-3">Modules</p>
+        <div className="border-b" style={{ borderColor: 'var(--line)' }}>
+          <FeatureCard index="01" title="Send & Receive" description="Peer-to-peer USDC transfers with a live USDC fee estimate, a QR code to get paid and shareable payment requests." to="/send" order={2}>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+              <span>
+                <span style={muted}>Available </span>
+                <span className="font-medium tabular-nums" style={strong}>
+                  {app.isConnected && balanceRaw !== undefined ? `${hide ? MASK : formatUsdc(balanceRaw)} USDC` : 'Connect your wallet'}
+                </span>
               </span>
+              <span className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => navigate('/receive')} className="ghost-btn flex min-h-9 items-center gap-1.5 border px-3 text-xs font-medium">
+                  <QrCode className="size-3.5" aria-hidden="true" />
+                  Receive with QR
+                </button>
+                <button type="button" onClick={() => navigate('/receive')} className="ghost-btn flex min-h-9 items-center gap-1.5 border px-3 text-xs font-medium">
+                  <Link2 className="size-3.5" aria-hidden="true" />
+                  Payment Request
+                </button>
+              </span>
+            </div>
+          </FeatureCard>
+
+          <FeatureCard index="02" title="Circle Swap" description="Low-slippage swaps between USDC, EURC and cirBTC, with quick amount presets and a live rate." to="/swap" order={3}>
+            <span className="font-medium" style={strong}>
+              USDC · EURC · cirBTC
             </span>
-            <span className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('/receive')}
-              className="ghost-btn flex min-h-8 items-center gap-1.5 border px-3 text-xs font-medium"
-              style={{ borderColor: 'var(--border)', color: '#a9c6ff' }}
-            >
-              <QrCode className="size-3.5" aria-hidden="true" />
-              Receive with QR
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/receive')}
-              className="ghost-btn flex min-h-8 items-center gap-1.5 border px-3 text-xs font-medium"
-              style={{ borderColor: 'var(--border)', color: '#a9c6ff' }}
-            >
-              <Link2 className="size-3.5" aria-hidden="true" />
-              Payment Request
-            </button>
-            </span>
-          </div>
-        </FeatureCard>
+            <span style={muted}> · quote before you swap, fees shown in USDC</span>
+          </FeatureCard>
 
-        <FeatureCard
-          eyebrow="Exchange"
-          title="Swap"
-          description="Fast, low-slippage swaps between USDC, EURC and cirBTC, with quick amount presets and a live rate."
-          to="/swap"
-          icon={SwapIcon}
-          color="#22d3ee"
-          order={2}
-          className="lg:col-span-3"
-        >
-          <span className="font-semibold" style={strong}>
-            USDC • EURC • cirBTC
-          </span>
-          <span style={muted}> · quote before you swap</span>
-        </FeatureCard>
+          <FeatureCard index="03" title="CCTP Bridge" description="Move native USDC to and from Arc Mainnet with Circle's Cross-Chain Transfer Protocol." to="/bridge" order={4}>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Chip ok={cctp === 'ready'}>
+                <Network className="size-3.5" aria-hidden="true" />
+                {CCTP_LABEL[cctp]}
+              </Chip>
+              <span style={muted}>Initiate, Attestation, Complete</span>
+            </div>
+          </FeatureCard>
 
-        <FeatureCard
-          eyebrow="Cross-chain"
-          title="Bridge"
-          description="Move native USDC to and from Arc Mainnet across chains with Circle's Cross-Chain Transfer Protocol (CCTP)."
-          to="/bridge"
-          icon={BridgeIcon}
-          color="#4f8cff"
-          order={3}
-          className="lg:col-span-3"
-        >
-          <Chip ok={cctp === 'ready'}>
-            <Network className="size-3.5" aria-hidden="true" />
-            {CCTP_LABEL[cctp]}
-          </Chip>
-        </FeatureCard>
-
-        <FeatureCard
-          eyebrow="Contract"
-          title="Smart Contract Inspector"
-          description={`The verified Trustora payment contract on ${NETWORK_NAME}: copy the address, read its metadata and inspect it on the explorer.`}
-          to="/contract"
-          icon={ContractIcon}
-          color="#22d3ee"
-          order={4}
-          className="sm:col-span-2 lg:col-span-7"
-        >
-          <div className="space-y-2.5">
-              <span className="flex items-center gap-1.5 font-semibold" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
+          <FeatureCard index="04" title="Smart Contract" description={`The Trustora payment contract on ${NETWORK_NAME}: copy the address, read its details and inspect it on the explorer.`} to="/contract" order={5}>
+            <div className="space-y-3">
+              <span className="flex items-center gap-1.5 font-medium" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
                 {contractOk && <BadgeCheck className="size-4" aria-hidden="true" />}
                 {CONTRACT_LABEL[contract]}
               </span>
@@ -161,30 +112,30 @@ export function DashboardPage() {
                 <>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <AddressBadge address={ROUTER_ADDRESS} short />
-                    <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium underline underline-offset-2" style={linkStyle}>
+                    <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium underline underline-offset-4" style={linkStyle}>
                       Arc Explorer
                       <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   </div>
-                  <dl className="space-y-1 text-xs" style={muted}>
-                    <div className="flex justify-between gap-3">
+                  <dl className="grid gap-x-8 gap-y-1 text-xs sm:grid-cols-2" style={muted}>
+                    <div className="flex justify-between gap-3 border-b py-1" style={{ borderColor: 'var(--line)' }}>
                       <dt>Network</dt>
                       <dd style={strong}>
                         {NETWORK_NAME} (chain {CHAIN_ID})
                       </dd>
                     </div>
-                    <div className="flex justify-between gap-3">
+                    <div className="flex justify-between gap-3 border-b py-1" style={{ borderColor: 'var(--line)' }}>
                       <dt>Asset</dt>
                       <dd style={strong}>Native USDC</dd>
                     </div>
-                    <div className="flex justify-between gap-3">
+                    <div className="flex justify-between gap-3 border-b py-1" style={{ borderColor: 'var(--line)' }}>
                       <dt>Custody</dt>
-                      <dd style={strong}>Non-Custodial (no owner, no fees)</dd>
+                      <dd style={strong}>Non-Custodial</dd>
                     </div>
                     {noteLimit !== undefined && (
-                      <div className="flex justify-between gap-3">
+                      <div className="flex justify-between gap-3 border-b py-1" style={{ borderColor: 'var(--line)' }}>
                         <dt>Note limit</dt>
-                        <dd style={strong}>{noteLimit.toString()} bytes (read from the contract)</dd>
+                        <dd style={strong}>{noteLimit.toString()} bytes</dd>
                       </div>
                     )}
                   </dl>
@@ -192,57 +143,42 @@ export function DashboardPage() {
               ) : (
                 <span style={muted}>Set the contract address to turn on sending.</span>
               )}
-          </div>
-        </FeatureCard>
+            </div>
+          </FeatureCard>
 
-        <FeatureCard
-          eyebrow="Ledger"
-          title="Transaction History"
-          description="Your latest activity, newest first. Select a payment to open its digital receipt."
-          to="/history"
-          icon={HistoryIcon}
-          color="#4f8cff"
-          order={5}
-          className="sm:col-span-2 lg:col-span-5"
-        >
-          <div>
-              <p className="eyebrow mb-1">Recent payments</p>
-              {recent.length === 0 ? (
-                <span style={muted}>No payments yet</span>
-              ) : (
-                <ul className="-my-1">
-                  {recent.map((p) => {
-                    const received = p.direction === 'received'
-                    const Arrow = received ? ArrowDownLeft : ArrowUpRight
-                    return (
-                      <li key={p.id}>
-                        <button
-                          type="button"
-                          onClick={() => app.openReceipt(paymentToReceipt(p))}
-                          className="flex w-full items-center justify-between gap-3 rounded-md py-1.5 text-left transition-colors duration-150 hover:bg-white/[0.04]"
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            <Arrow className="size-3.5 shrink-0" style={{ color: received ? 'var(--emerald)' : '#a9c6ff' }} aria-hidden="true" />
-                            <span className="truncate font-medium tabular-nums" style={strong}>
-                              {received ? '+' : '-'}
-                              {hide ? MASK : formatUsdc(p.amountRaw)} USDC
-                            </span>
-                            <span className="hidden shrink-0 sm:inline" style={muted}>
-                              {timeAgo(p.timestamp)}
-                            </span>
+          <FeatureCard index="05" title="Transaction History" description="Your latest activity, newest first. Select a payment to open its digital receipt." to="/history" order={6}>
+            {recent.length === 0 ? (
+              <span style={muted}>No payments yet</span>
+            ) : (
+              <ul>
+                {recent.map((p) => {
+                  const received = p.direction === 'received'
+                  const Arrow = received ? ArrowDownLeft : ArrowUpRight
+                  return (
+                    <li key={p.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--line)' }}>
+                      <button type="button" onClick={() => app.openReceipt(paymentToReceipt(p))} className="flex w-full items-center justify-between gap-3 py-2 text-left transition-colors duration-150 hover:bg-white/[0.03]">
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Arrow className="size-3.5 shrink-0" style={{ color: received ? 'var(--emerald)' : 'var(--sand)' }} aria-hidden="true" />
+                          <span className="truncate font-medium tabular-nums" style={strong}>
+                            {received ? '+' : '-'}
+                            {hide ? MASK : formatUsdc(p.amountRaw)} USDC
                           </span>
-                          <StatusPill status={p.status} />
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              )}
-              <button type="button" onClick={() => navigate('/history')} className="mt-2 inline-flex min-h-8 items-center gap-1 text-xs font-semibold underline underline-offset-2" style={linkStyle}>
-                View all history
-              </button>
-          </div>
-        </FeatureCard>
+                          <span className="hidden shrink-0 sm:inline" style={muted}>
+                            {timeAgo(p.timestamp)}
+                          </span>
+                        </span>
+                        <StatusPill status={p.status} />
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+            <button type="button" onClick={() => navigate('/history')} className="mt-3 inline-flex min-h-8 items-center gap-1 text-xs font-medium underline underline-offset-4" style={linkStyle}>
+              View all history
+            </button>
+          </FeatureCard>
+        </div>
       </section>
     </div>
   )

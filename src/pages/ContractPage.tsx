@@ -39,7 +39,7 @@ export function ContractPage() {
     status === 'verified' ? 'Live and verified' : status === 'live' ? 'Live on Arc Mainnet' : status === 'checking' ? 'Checking...' : status === 'missing' ? 'No code at this address' : 'Not configured yet'
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-4xl">
       <PageHeader
         actions={
           ROUTER_ADDRESS && (

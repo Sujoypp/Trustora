@@ -69,7 +69,7 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-4xl">
       <PageHeader />
       <div className="grid gap-5">
         <Section icon={<Network className="size-4" />} title={`${NETWORK_NAME} RPC status`}>

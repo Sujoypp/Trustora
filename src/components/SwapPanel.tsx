@@ -132,11 +132,11 @@ export function SwapPanel() {
   return (
     <section className="glass space-y-4 p-5 sm:p-6" aria-labelledby="swap-title">
       <div>
-        <h2 id="swap-title" className="text-lg font-semibold">
-          Circle Swap
+        <h2 id="swap-title" className="eyebrow">
+          Swap tokens
         </h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-          Swap USDC, EURC and cirBTC on {NETWORK_NAME}. On Arc, native gas and USDC are the same asset, so there is nothing to swap between them.
+          USDC, EURC and cirBTC on {NETWORK_NAME}. Native gas and USDC are the same asset on Arc, so they are never swapped for each other.
         </p>
       </div>
 

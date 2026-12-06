@@ -92,7 +92,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
                 <span style={{ backgroundImage: 'linear-gradient(90deg, #1e40af, #1d4ed8)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>built on Arc.</span>
               </h1>
               <p className="max-w-xl text-base sm:text-lg" style={{ color: 'var(--muted)' }}>
-                Send, receive, swap and bridge native USDC with a verifiable record of every step. Non-custodial, signed from your own wallet, and paid for in USDC.
+                Send, receive, swap and bridge native USDC from your own wallet. Fees are paid in USDC, every transaction links to the Arc Explorer, and TRUSTORA never holds your funds.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={onEnter} className="cta flex min-h-12 items-center justify-center gap-2 px-7 text-base">
@@ -116,7 +116,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
 
           <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6">
             <p className="eyebrow">What you can do</p>
-            <h2 className="display mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">One platform for every kind of USDC payment</h2>
+            <h2 className="display mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">Five tools for moving USDC</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, text }, i) => (
                 <article key={title} className="glass rise p-6 transition-transform duration-200 ease-out hover:-translate-y-1" style={{ '--i': i } as React.CSSProperties}>
@@ -132,7 +132,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
 
           <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6">
             <p className="eyebrow">How it works</p>
-            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">Three steps from wallet to proof</h2>
+            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">Three steps from wallet to receipt</h2>
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
               {STEPS.map((s) => (
                 <li key={s.n} className="glass p-6">
@@ -173,7 +173,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
           </section>
 
           <section className="mx-auto max-w-6xl px-4 pb-20 pt-6 text-center sm:px-6">
-            <h2 className="display text-3xl font-bold sm:text-4xl">Ready to move USDC with confidence?</h2>
+            <h2 className="display text-3xl font-bold sm:text-4xl">Ready to send your first USDC payment?</h2>
             <button type="button" onClick={onEnter} className="cta mx-auto mt-6 flex min-h-12 items-center gap-2 px-8 text-base">
               Launch App
               <ArrowRight className="size-4" aria-hidden="true" />

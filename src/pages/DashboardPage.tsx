@@ -56,7 +56,7 @@ export function DashboardPage() {
   const { data: noteLimit } = useReadContract({ address: ROUTER_ADDRESS, abi: trustoraAbi, functionName: 'MAX_NOTE_BYTES', chainId: CHAIN_ID, query: { enabled: Boolean(ROUTER_ADDRESS) } })
 
   return (
-    <div className="space-y-12">
+    <div className="mx-auto max-w-4xl space-y-12">
       <div className="rise" style={{ '--i': 0 } as React.CSSProperties}>
         <PortfolioStrip connected={app.isConnected} balanceRaw={balanceRaw} loading={app.balanceLoading} hideBalance={hide} payments={payments} />
       </div>

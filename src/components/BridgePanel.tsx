@@ -146,11 +146,11 @@ export function BridgePanel() {
   return (
     <section className="glass space-y-4 p-5 sm:p-6" aria-labelledby="bridge-title">
       <div>
-        <h2 id="bridge-title" className="text-lg font-semibold">
-          CCTP Bridge
+        <h2 id="bridge-title" className="eyebrow">
+          Bridge native USDC
         </h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-          Move native USDC between {NETWORK_NAME} and other chains with Circle&apos;s Cross-Chain Transfer Protocol: USDC is burned on one chain and minted on the other.
+          Move native USDC between {NETWORK_NAME} and other chains with Circle&apos;s Cross-Chain Transfer Protocol. Your USDC is burned on one chain and minted on the other, never wrapped.
         </p>
         <p className="mt-2 text-xs font-medium" style={{ color: cctp === 'ready' ? 'var(--emerald)' : 'var(--amber)' }}>
           {cctp === 'ready' ? 'CCTP is live on Arc Mainnet' : cctp === 'checking' ? 'Checking CCTP...' : 'CCTP is not responding on Arc Mainnet right now'}

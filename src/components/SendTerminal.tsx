@@ -124,7 +124,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
     <section className="glass glass-hover relative overflow-hidden rounded-xl p-5 sm:p-6" aria-labelledby="send-title">
       <div className="mb-4">
         <h2 id="send-title" className="eyebrow">
-          Secure Exchange
+          {tab === 'send' ? 'Send USDC' : 'Request USDC'}
         </h2>
         <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
           {tab === 'send' ? 'Send USDC instantly with an optional onchain note.' : 'Request USDC with a shareable link or QR code.'}

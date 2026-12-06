@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, BadgeCheck, ExternalLink, Link2, Network, QrCode } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, BadgeCheck, ExternalLink, Layers, Link2, Network, QrCode } from 'lucide-react'
 import { useReadContract } from 'wagmi'
 import { AddressBadge } from '@/components/AddressBadge'
 import { StatusPill } from '@/components/ActivityFeed'
@@ -64,7 +64,17 @@ export function DashboardPage() {
       <section aria-label="Modules" className="rise" style={{ '--i': 1 } as React.CSSProperties}>
         <p className="eyebrow mb-3">Modules</p>
         <div className="grid gap-4">
-          <FeatureCard index="01" title="Send & Receive" description="Peer-to-peer USDC transfers with a live USDC fee estimate, a QR code to get paid and shareable payment requests." to="/send" order={2}>
+          <FeatureCard index="01" title="Circle Gateway" description="One USDC balance across chains. Deposit once, then settle it onto Arc Mainnet in a single step." to="/gateway" order={1}>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Chip ok>
+                <Layers className="size-3.5" aria-hidden="true" />
+                Unified balance
+              </Chip>
+              <span style={muted}>Deposit, settle on Arc, fees shown first</span>
+            </div>
+          </FeatureCard>
+
+          <FeatureCard index="02" title="Send & Receive" description="Peer-to-peer USDC transfers with a live USDC fee estimate, a QR code to get paid and shareable payment requests." to="/send" order={2}>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
               <span>
                 <span style={muted}>Available </span>
@@ -85,14 +95,14 @@ export function DashboardPage() {
             </div>
           </FeatureCard>
 
-          <FeatureCard index="02" title="Circle Swap" description="Low-slippage swaps between USDC, EURC and cirBTC, with quick amount presets and a live rate." to="/swap" order={3}>
+          <FeatureCard index="03" title="Circle Swap" description="Low-slippage swaps between USDC, EURC and cirBTC, with quick amount presets and a live rate." to="/swap" order={3}>
             <span className="font-medium" style={strong}>
               USDC · EURC · cirBTC
             </span>
             <span style={muted}> · quote before you swap, fees shown in USDC</span>
           </FeatureCard>
 
-          <FeatureCard index="03" title="CCTP Bridge" description="Move native USDC to and from Arc Mainnet with Circle's Cross-Chain Transfer Protocol." to="/bridge" order={4}>
+          <FeatureCard index="04" title="CCTP Bridge" description="Move native USDC to and from Arc Mainnet with Circle's Cross-Chain Transfer Protocol." to="/bridge" order={4}>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Chip ok={cctp === 'ready'}>
                 <Network className="size-3.5" aria-hidden="true" />
@@ -102,7 +112,9 @@ export function DashboardPage() {
             </div>
           </FeatureCard>
 
-          <FeatureCard index="04" title="Smart Contract" description={`The Trustora payment contract on ${NETWORK_NAME}: copy the address, read its details and inspect it on the explorer.`} to="/contract" order={5}>
+          <FeatureCard index="05" title="Verified Contract & History" description={`The Trustora payment contract on ${NETWORK_NAME}, with your latest payments. Select a payment to open its digital receipt.`} to="/contract" order={5}>
+            <div className="grid gap-8 lg:grid-cols-2">
+              <div>
             <div className="space-y-3">
               <span className="flex items-center gap-1.5 font-medium" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
                 {contractOk && <BadgeCheck className="size-4" aria-hidden="true" />}
@@ -144,9 +156,9 @@ export function DashboardPage() {
                 <span style={muted}>Set the contract address to turn on sending.</span>
               )}
             </div>
-          </FeatureCard>
-
-          <FeatureCard index="05" title="Transaction History" description="Your latest activity, newest first. Select a payment to open its digital receipt." to="/history" order={6}>
+              </div>
+              <div>
+                <p className="eyebrow mb-1">Recent payments</p>
             {recent.length === 0 ? (
               <span style={muted}>No payments yet</span>
             ) : (
@@ -177,7 +189,10 @@ export function DashboardPage() {
             <button type="button" onClick={() => navigate('/history')} className="mt-3 inline-flex min-h-8 items-center gap-1 text-xs font-medium underline underline-offset-4" style={linkStyle}>
               View all history
             </button>
+              </div>
+            </div>
           </FeatureCard>
+
         </div>
       </section>
     </div>

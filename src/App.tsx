@@ -20,6 +20,7 @@ import {
   loadBridge,
   loadContract,
   loadExchange,
+  loadGateway,
   loadHistory,
   loadSettings,
   loadSwap,
@@ -33,6 +34,7 @@ import { CHAIN_ID, ROUTER_ADDRESS, type ReceiptData } from '@/lib/trustora'
 const ExchangePage = lazy(loadExchange)
 const ContractPage = lazy(loadContract)
 const SwapPage = lazy(loadSwap)
+const GatewayPage = lazy(loadGateway)
 const BridgePage = lazy(loadBridge)
 const HistoryPage = lazy(loadHistory)
 const SettingsPage = lazy(loadSettings)
@@ -50,6 +52,7 @@ const PAGES: Record<string, () => ReactElement> = {
   '/': () => <DashboardPage />,
   '/send': () => <ExchangePage />,
   '/receive': () => <ExchangePage />,
+  '/gateway': () => <GatewayPage />,
   '/swap': () => <SwapPage />,
   '/bridge': () => <BridgePage />,
   '/contract': () => <ContractPage />,

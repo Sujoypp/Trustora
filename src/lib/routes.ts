@@ -1,4 +1,4 @@
-export type NavId = 'dashboard' | 'send' | 'receive' | 'swap' | 'bridge' | 'contract' | 'history' | 'settings'
+export type NavId = 'dashboard' | 'gateway' | 'send' | 'receive' | 'swap' | 'bridge' | 'contract' | 'history' | 'settings'
 
 export interface Crumb {
   label: string
@@ -17,6 +17,13 @@ const DASH: Crumb = { label: 'Dashboard', to: '/' }
 
 export const ROUTES: RouteDef[] = [
   { path: '/', nav: 'dashboard', title: 'Dashboard', subtitle: 'Your USDC balance and the five core modules.', crumbs: [{ label: 'Dashboard' }] },
+  {
+    path: '/gateway',
+    nav: 'gateway',
+    title: 'Circle Gateway',
+    subtitle: 'One USDC balance across chains, settled onto Arc Mainnet when you need it.',
+    crumbs: [DASH, { label: 'Circle Gateway' }],
+  },
   {
     path: '/send',
     nav: 'send',

@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowRight, FileCode2, BadgeCheck, History, Lock, Network, Repeat, Wallet, type LucideIcon } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, BadgeCheck, FileCode2, History, Layers, Lock, Network, Repeat, Wallet, type LucideIcon } from 'lucide-react'
 import { BrandMark, Logo } from '@/components/Logo'
 import { WalletMenu } from '@/components/WalletMenu'
 import { CHAIN, CHAIN_ID, NETWORK_NAME, ROUTER_ADDRESS } from '@/lib/trustora'
@@ -11,11 +11,11 @@ interface Feature {
 }
 
 const FEATURES: Feature[] = [
+  { icon: Layers, title: 'Circle Gateway', text: 'Hold one USDC balance across chains. Deposit once, then settle it onto Arc Mainnet in a single step, with fees shown first.' },
   { icon: ArrowLeftRight, title: 'Send & Receive', text: 'Send USDC with quick amounts, saved contacts and a full cost preview, then receive with a QR code or a payment request link.' },
   { icon: Repeat, title: 'Circle Swap', text: 'Swap USDC, EURC and cirBTC on Arc Mainnet with a live rate, slippage control and a clear fee preview.' },
   { icon: Network, title: 'CCTP Bridge', text: 'Move native USDC between Arc Mainnet and other chains with Circle CCTP: Initiate, Attestation, Complete.' },
-  { icon: FileCode2, title: 'Verified Contract', text: 'Inspect the payment contract, copy its address and open it on the Arc Explorer. No owner, no fees, no custody.' },
-  { icon: History, title: 'Transaction History', text: 'A searchable ledger of your payments. Open any entry as a digital receipt with its transaction hash.' },
+  { icon: FileCode2, title: 'Contract & History', text: 'Inspect the payment contract and open any payment in your history as a digital receipt with its transaction hash.' },
 ]
 
 const STEPS = [

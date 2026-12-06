@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeftRight, FileCode2, History, LayoutGrid, MoreHorizontal, Network, Repeat, Settings, X, type LucideIcon } from 'lucide-react'
+import { ArrowLeftRight, FileCode2, Layers, History, LayoutGrid, MoreHorizontal, Network, Repeat, Settings, X, type LucideIcon } from 'lucide-react'
 import { BrandMark } from '@/components/Logo'
 import { prefetchRoute } from '@/lib/prefetch'
 import { navigate, useRoute } from '@/lib/router'
@@ -17,6 +17,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
   {
     title: 'Pay',
     items: [
+      { id: 'gateway', label: 'Circle Gateway', to: '/gateway', icon: Layers },
       { id: 'send', label: 'Send & Receive', to: '/send', icon: ArrowLeftRight },
       { id: 'swap', label: 'Circle Swap', to: '/swap', icon: Repeat },
       { id: 'bridge', label: 'CCTP Bridge', to: '/bridge', icon: Network },
@@ -33,7 +34,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
 
 const SETTINGS: Item = { id: 'settings', label: 'Settings', to: '/settings', icon: Settings }
 const ALL = [...GROUPS.flatMap((g) => g.items), SETTINGS]
-const TABS: Item[] = [ALL[0], ALL[1], ALL[2], ALL[5]]
+const TABS: Item[] = [ALL[0], ALL[1], ALL[2], ALL[3]]
 
 const isActive = (current: NavId | undefined, item: Item) => current === item.id || (item.id === 'send' && current === 'receive')
 

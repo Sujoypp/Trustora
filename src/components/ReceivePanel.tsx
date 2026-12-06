@@ -122,7 +122,7 @@ export function ReceivePanel({ address }: { address?: string }) {
           onChange={(e) => setNote(e.target.value.slice(0, LINK_NOTE_MAX))}
           placeholder="Memo or reference, for example INV-1024 (optional)"
           aria-label="Reference memo (optional)"
-          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-600"
+          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
         />
       </div>
 
@@ -136,7 +136,7 @@ export function ReceivePanel({ address }: { address?: string }) {
               onClick={() => setQrMode(m)}
               className="min-h-9 rounded-full px-4 text-xs font-semibold capitalize transition-colors"
               style={{
-                background: qrMode === m ? 'rgba(29,78,216,0.25)' : 'transparent',
+                background: qrMode === m ? 'rgba(34,211,238,0.25)' : 'transparent',
                 color: qrMode === m ? 'var(--ink)' : 'var(--muted)',
               }}
             >
@@ -150,7 +150,7 @@ export function ReceivePanel({ address }: { address?: string }) {
           style={{ background: '#ffffff' }}
         >
           {qrValue ? (
-            <QRCodeSVG value={qrValue} size={176} bgColor="#ffffff" fgColor="#f8fafc" level="M" />
+            <QRCodeSVG value={qrValue} size={176} bgColor="#ffffff" fgColor="#05070c" level="M" />
           ) : (
             <div className="shimmer size-[176px] rounded-lg" />
           )}

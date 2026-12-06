@@ -22,7 +22,7 @@ export function ReportsModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="anim-enter fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="absolute inset-0 bg-slate-900/40" />
+      <div className="absolute inset-0 bg-black/70" />
       <div
         role="dialog"
         aria-modal="true"
@@ -50,7 +50,7 @@ export function ReportsModal({ onClose }: { onClose: () => void }) {
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className="rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150"
-                style={{ background: tab === t.id ? 'rgba(29,78,216,0.25)' : 'transparent', color: tab === t.id ? '#0f172a' : 'var(--muted)' }}
+                style={{ background: tab === t.id ? 'rgba(34,211,238,0.25)' : 'transparent', color: tab === t.id ? '#f8fafc' : 'var(--muted)' }}
               >
                 {t.label}
               </button>

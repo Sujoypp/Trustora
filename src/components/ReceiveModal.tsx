@@ -22,7 +22,7 @@ export function ReceiveModal({ onClose }: Props) {
 
   return (
     <div className="anim-enter fixed inset-0 z-[60] flex items-center justify-center p-4" onClick={onClose}>
-      <div className="absolute inset-0 bg-slate-900/40" />
+      <div className="absolute inset-0 bg-black/70" />
       <div
         role="dialog"
         aria-modal="true"

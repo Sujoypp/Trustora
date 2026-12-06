@@ -31,7 +31,7 @@ const CCTP_LABEL: Record<CctpState, string> = {
 
 const muted = { color: 'var(--muted)' } as const
 const strong = { color: 'var(--ink)' } as const
-const linkStyle = { color: '#1d4ed8' } as const
+const linkStyle = { color: '#22d3ee' } as const
 
 function Chip({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
@@ -156,7 +156,7 @@ export function DashboardPage() {
                   const Arrow = received ? ArrowDownLeft : ArrowUpRight
                   return (
                     <li key={p.id} className="border-b last:border-b-0" style={{ borderColor: 'var(--line)' }}>
-                      <button type="button" onClick={() => app.openReceipt(paymentToReceipt(p))} className="flex w-full items-center justify-between gap-3 py-2 text-left transition-colors duration-150 hover:bg-slate-900/5">
+                      <button type="button" onClick={() => app.openReceipt(paymentToReceipt(p))} className="flex w-full items-center justify-between gap-3 py-2 text-left transition-colors duration-150 hover:bg-white/10">
                         <span className="flex min-w-0 items-center gap-2">
                           <Arrow className="size-3.5 shrink-0" style={{ color: received ? 'var(--emerald)' : 'var(--sand)' }} aria-hidden="true" />
                           <span className="truncate font-medium tabular-nums" style={strong}>

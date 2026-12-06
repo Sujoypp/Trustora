@@ -163,7 +163,7 @@ export function BridgePanel() {
           {into ? (
             <select aria-label="Source chain" value={other} onChange={(e) => setOther(e.target.value as Exclude<BridgeChainName, 'Arc'>)} className="w-full rounded-lg bg-transparent py-1 text-sm font-semibold">
               {OTHERS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#ffffff]">
+                <option key={c.kit} value={c.kit} className="bg-[#0c101b]">
                   {c.label}
                 </option>
               ))}
@@ -182,7 +182,7 @@ export function BridgePanel() {
           ) : (
             <select aria-label="Destination chain" value={other} onChange={(e) => setOther(e.target.value as Exclude<BridgeChainName, 'Arc'>)} className="w-full rounded-lg bg-transparent py-1 text-right text-sm font-semibold">
               {OTHERS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#ffffff]">
+                <option key={c.kit} value={c.kit} className="bg-[#0c101b]">
                   {c.label}
                 </option>
               ))}
@@ -201,7 +201,7 @@ export function BridgePanel() {
           placeholder="0.00"
           value={amount}
           onChange={(e) => AMOUNT_RE.test(e.target.value) && (setAmount(e.target.value), setResult(null))}
-          className="display mt-2 w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-slate-400"
+          className="display mt-2 w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/25"
         />
       </div>
 
@@ -276,7 +276,7 @@ export function BridgePanel() {
                 <span className="flex items-center gap-2">
                   <span style={{ color: s.state === 'success' ? 'var(--emerald)' : s.state === 'error' ? 'var(--danger)' : 'var(--muted)' }}>{s.state}</span>
                   {s.explorerUrl && (
-                    <a href={s.explorerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#1d4ed8' }}>
+                    <a href={s.explorerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#22d3ee' }}>
                       View <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   )}

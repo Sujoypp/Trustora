@@ -44,7 +44,7 @@ export function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className="relative h-7 w-12 shrink-0 rounded-full transition-colors"
-        style={{ background: checked ? '#1d4ed8' : 'rgba(29,78,216,0.18)' }}
+        style={{ background: checked ? '#22d3ee' : 'rgba(34,211,238,0.18)' }}
       >
         <span
           className="absolute left-0.5 top-0.5 size-6 rounded-full bg-white transition-transform"

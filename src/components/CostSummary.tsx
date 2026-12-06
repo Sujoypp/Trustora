@@ -32,7 +32,7 @@ export function CostSummary({
   rows.push({ label: approval ? 'Total deducted now' : 'Total deducted', value: total !== null ? `~${formatUsdc(total, 4)} USDC` : `${formatUsdc(amountRaw, 2)} USDC + fee`, strong: true })
 
   return (
-    <div className="rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(29,78,216,0.3)', background: 'rgba(29,78,216,0.06)' }} aria-label="Cost preview">
+    <div className="rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(34,211,238,0.3)', background: 'rgba(34,211,238,0.06)' }} aria-label="Cost preview">
       <p className="eyebrow mb-2">Cost preview</p>
       <dl className="space-y-1.5">
         {rows.map((r) => (

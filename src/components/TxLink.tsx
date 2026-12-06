@@ -18,8 +18,8 @@ export function TxLink({ hash, full = false, className = '' }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       title="View this transaction on the block explorer"
-      className={`mono inline-flex items-center gap-1.5 rounded-md text-xs underline decoration-slate-300 underline-offset-2 transition-colors duration-150 hover:decoration-indigo-300 hover:text-slate-900 ${full ? 'break-all' : ''} ${className}`}
-      style={{ color: '#1d4ed8' }}
+      className={`mono inline-flex items-center gap-1.5 rounded-md text-xs underline decoration-white/20 underline-offset-2 transition-colors duration-150 hover:decoration-indigo-300 hover:text-white ${full ? 'break-all' : ''} ${className}`}
+      style={{ color: '#22d3ee' }}
     >
       <span>{full ? hash : shortHash(hash)}</span>
       <ExternalLink className="size-3 shrink-0" aria-hidden="true" />

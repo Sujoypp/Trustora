@@ -31,9 +31,9 @@ function Choice<T extends string>({ label, value, onChange, options }: { label: 
             onClick={() => onChange(o.id)}
             className="rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-150"
             style={{
-              borderColor: value === o.id ? 'rgba(29,78,216,0.6)' : 'var(--border)',
-              background: value === o.id ? 'rgba(29,78,216,0.2)' : 'transparent',
-              color: value === o.id ? '#0f172a' : 'var(--muted)',
+              borderColor: value === o.id ? 'rgba(34,211,238,0.6)' : 'var(--border)',
+              background: value === o.id ? 'rgba(34,211,238,0.2)' : 'transparent',
+              color: value === o.id ? '#f8fafc' : 'var(--muted)',
             }}
           >
             {o.label}

@@ -2,28 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-/* TRUSTORA design system: midnight navy surfaces, electric blue + cyan accents, a touch of violet. */
+/* TRUSTORA design system: Midnight Carbon canvas, #0C101B cards, Circle sapphire and cyan accents. */
 :root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --header: #ffffff;
-  --line: #e2e8f0;
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --muted: #475569;
+  --bg: #05070c;
+  --card: #0c101b;
+  --header: #05070c;
+  --line: rgba(255, 255, 255, 0.08);
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
   --subtle: #64748b;
-  --border: #e2e8f0;
-  --border-hot: rgba(29, 78, 216, 0.4);
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --sand: #1d4ed8;
-  --glacier: #1d4ed8;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hot: rgba(34, 211, 238, 0.4);
+  --accent: #2775ca;
+  --accent-hover: #3b8ae0;
+  --sapphire: #2775ca;
+  --sand: #22d3ee;
+  --glacier: #22d3ee;
   --violet: #64748b;
-  --gold: #b45309;
-  --cyan: #1d4ed8;
-  --emerald: #059669;
-  --danger: #dc2626;
-  --amber: #b45309;
+  --gold: #f5b544;
+  --cyan: #22d3ee;
+  --emerald: #34d399;
+  --danger: #fb7185;
+  --amber: #f5b544;
   --radius: 16px;
 }
 
@@ -32,7 +33,7 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -90,7 +91,7 @@ p {
 }
 
 ::selection {
-  background: rgba(29,78,216, 0.4);
+  background: rgba(34,211,238, 0.4);
 }
 
 /* Matte slate surface with a hairline border. No blur, no glow. */
@@ -112,7 +113,7 @@ p {
 
 /* Quiet, inner surfaces: inputs, rows, chips */
 .glass-inner {
-  background: rgba(15,23,42, 0.025);
+  background: rgba(255,255,255, 0.025);
   border: 1px solid var(--border);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -127,7 +128,7 @@ p {
 
 
 .glass-inner:focus-within {
-  border-color: rgba(29,78,216, 0.6);
+  border-color: rgba(34,211,238, 0.6);
   box-shadow: none;
 }
 
@@ -139,15 +140,15 @@ p {
 /* Primary action: a flat champagne button with dark text */
 .cta {
   position: relative;
-  background: var(--sand);
-  color: #ffffff;
-  font-weight: 600;
+  background-image: linear-gradient(135deg, #2775ca 0%, #22d3ee 100%);
+  color: #04101f;
+  font-weight: 700;
   border-radius: 10px;
-  transition: background-color 0.15s ease-out, opacity 0.15s ease-out, transform 0.15s ease-out;
+  transition: filter 0.15s ease-out, opacity 0.15s ease-out, transform 0.15s ease-out;
 }
 
 .cta:hover:not(:disabled) {
-  background: var(--accent-hover);
+  filter: brightness(1.1);
 }
 
 .cta:active:not(:disabled) {
@@ -169,7 +170,7 @@ p {
 }
 
 .ghost-btn:hover:not(:disabled) {
-  background: rgba(15,23,42, 0.04);
+  background: rgba(255,255,255, 0.04);
   border-color: var(--border-hot);
 }
 
@@ -192,7 +193,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgba(29,78,216, 0.95);
+  outline: 2px solid rgba(34,211,238, 0.95);
   outline-offset: 2px;
 }
 
@@ -221,9 +222,8 @@ select:focus-visible {
 
 .chip-ok { color: var(--emerald); background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.28); }
 .chip-warn { color: var(--amber); background: rgba(245, 181, 68, 0.1); border-color: rgba(245, 181, 68, 0.28); }
-.chip-bad { color: var(--danger); background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.28); }
-.chip-info { color: #1d4ed8; background: rgba(29,78,216, 0.12); border-color: rgba(29,78,216, 0.3); }
-.chip-mute { color: var(--muted); background: rgba(15,23,42, 0.05); border-color: rgba(15,23,42, 0.08); }
+.chip-info { color: #22d3ee; background: rgba(34,211,238, 0.12); border-color: rgba(34,211,238, 0.3); }
+.chip-mute { color: var(--muted); background: rgba(255,255,255, 0.05); border-color: rgba(255,255,255, 0.08); }
 
 /* Gradient hairline border (static) */
 .gradient-border {
@@ -237,19 +237,13 @@ select:focus-visible {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(29,78,216, 0.55), rgba(29,78,216, 0.35) 55%, rgba(139, 92, 246, 0.3));
+  background: linear-gradient(135deg, rgba(34,211,238, 0.55), rgba(34,211,238, 0.35) 55%, rgba(139, 92, 246, 0.3));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 /* Loader pieces used by the confirmation screen */
-.pulse-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(29,78,216, 0.6);
-}
 
 
 
@@ -333,7 +327,7 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.06), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255, 0.06), transparent);
   animation: sweep 1.3s ease-in-out infinite;
 }
 
@@ -364,7 +358,7 @@ select:focus-visible {
 /* Module cards: white, a 1px cool-gray border, a blue border on hover, a sliding arrow and title underline */
 .module {
   position: relative;
-  background: #ffffff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   cursor: pointer;
@@ -373,7 +367,7 @@ select:focus-visible {
 
 .module:hover,
 .module:focus-within {
-  border-color: rgba(29, 78, 216, 0.45);
+  border-color: rgba(34,211,238, 0.45);
   transform: translateY(-2px);
 }
 
@@ -405,18 +399,18 @@ select:focus-visible {
 
 /* Toasts follow the palette */
 [data-sonner-toaster] {
-  --normal-bg: #ffffff;
-  --normal-text: #0f172a;
-  --normal-border: #e2e8f0;
-  --success-bg: #ffffff;
-  --success-text: #059669;
+  --normal-bg: #0c101b;
+  --normal-text: #f8fafc;
+  --normal-border: rgba(255,255,255,0.08);
+  --success-bg: #0c101b;
+  --success-text: #34d399;
   --success-border: rgba(5, 150, 105, 0.35);
-  --error-bg: #ffffff;
-  --error-text: #dc2626;
+  --error-bg: #0c101b;
+  --error-text: #fb7185;
   --error-border: rgba(220, 38, 38, 0.35);
-  --info-bg: #ffffff;
-  --info-text: #1d4ed8;
-  --info-border: rgba(29, 78, 216, 0.35);
+  --info-bg: #0c101b;
+  --info-text: #22d3ee;
+  --info-border: rgba(34,211,238, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

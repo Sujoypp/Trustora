@@ -117,7 +117,7 @@ export function ReportsReminders() {
                 >
                   Google
                 </a>
-                <button type="button" onClick={() => remove(r.id)} aria-label={`Delete ${r.title}`} className="flex size-8 items-center justify-center rounded-lg hover:bg-slate-900/5" style={{ color: 'var(--muted)' }}>
+                <button type="button" onClick={() => remove(r.id)} aria-label={`Delete ${r.title}`} className="flex size-8 items-center justify-center rounded-lg hover:bg-white/10" style={{ color: 'var(--muted)' }}>
                   <Trash2 className="size-4" aria-hidden="true" />
                 </button>
               </li>

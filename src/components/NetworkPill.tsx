@@ -36,26 +36,3 @@ export function NetworkPill() {
     </span>
   )
 }
-
-/** The same live numbers, always visible, for the footer. */
-export function NetworkMetrics() {
-  const { reading, tone, gweiText, title } = useMetrics()
-
-  return (
-    <span className="mono flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums" title={title}>
-      <span className="flex items-center gap-2">
-        <span className="live-dot size-2 shrink-0 rounded-full" style={{ background: tone }} />
-        {NETWORK_NAME}
-      </span>
-      {reading ? (
-        <>
-          <span>Block #{reading.block.toLocaleString()}</span>
-          <span style={{ color: tone }}>Latency {reading.ms} ms</span>
-          <span>Gas {gweiText ?? '--'}</span>
-        </>
-      ) : (
-        <span style={{ color: 'var(--danger)' }}>Not responding</span>
-      )}
-    </span>
-  )
-}

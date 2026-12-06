@@ -39,7 +39,7 @@ export function Breadcrumbs() {
                 <button
                   type="button"
                   onClick={() => navigate(c.to!, { dir: -1 })}
-                  className="rounded-md px-1 py-0.5 transition-colors hover:bg-slate-900/5 hover:text-slate-900"
+                  className="rounded-md px-1 py-0.5 transition-colors hover:bg-white/10 hover:text-white"
                   style={{ color: 'var(--muted)' }}
                 >
                   {c.label}
@@ -69,7 +69,7 @@ export function PageHeader({ actions, title, subtitle }: Props) {
   return (
     <>
       {/* Direct child of the page container so it stays pinned under the top bar while the page scrolls. */}
-      <div className="blur-surface sticky top-16 z-20 -mx-1 flex flex-wrap items-center gap-x-4 gap-y-3 px-1 py-2" style={{ background: '#f8fafc' }}>
+      <div className="blur-surface sticky top-16 z-20 -mx-1 flex flex-wrap items-center gap-x-4 gap-y-3 px-1 py-2" style={{ background: '#05070c' }}>
         <BackButton onClick={() => goBack(def ? parentPath(def) : '/')} label={toDashboard ? 'Back to Dashboard' : 'Back'} />
         <Breadcrumbs />
       </div>

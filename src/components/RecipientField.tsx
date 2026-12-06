@@ -68,7 +68,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
             aria-label="Saved contacts"
             title="Saved contacts"
             className="ghost-btn flex size-10 shrink-0 items-center justify-center rounded-xl border"
-            style={{ borderColor: open ? 'var(--border-hot)' : 'var(--border)', color: open ? '#1d4ed8' : 'var(--muted)' }}
+            style={{ borderColor: open ? 'var(--border-hot)' : 'var(--border)', color: open ? '#22d3ee' : 'var(--muted)' }}
           >
             <BookUser className="size-4" />
           </button>
@@ -102,7 +102,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
                       onChange(c.address)
                       setOpen(false)
                     }}
-                    className="flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-left transition-colors duration-150 hover:bg-slate-900/5"
+                    className="flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-left transition-colors duration-150 hover:bg-white/10"
                   >
                     <span className="truncate text-sm font-medium">{c.name}</span>
                     <span className="mono shrink-0 text-xs" style={{ color: 'var(--muted)' }}>

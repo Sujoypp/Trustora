@@ -16,7 +16,7 @@ export function MultisigGuard({ guard, onChange, disabled, triggered }: Props) {
   return (
     <div className="rounded-2xl border px-4 py-3" style={{ borderColor: guard.enabled ? 'rgba(244,114,182,0.45)' : 'var(--border)', background: 'rgba(244,114,182,0.04)' }}>
       <div className="flex items-center gap-3">
-        <ShieldCheck className="size-5 shrink-0" style={{ color: '#be185d' }} />
+        <ShieldCheck className="size-5 shrink-0" style={{ color: '#f472b6' }} />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             Multisig 2-of-2 Security Guard
@@ -36,7 +36,7 @@ export function MultisigGuard({ guard, onChange, disabled, triggered }: Props) {
           disabled={disabled}
           onClick={() => onChange({ enabled: !guard.enabled })}
           className="relative h-7 w-12 shrink-0 rounded-full transition-colors"
-          style={{ background: guard.enabled ? '#1d4ed8' : 'rgba(15,23,42,0.12)' }}
+          style={{ background: guard.enabled ? '#22d3ee' : 'rgba(255,255,255,0.12)' }}
         >
           <span className="absolute left-0.5 top-0.5 size-6 rounded-full bg-white transition-transform" style={{ transform: guard.enabled ? 'translateX(20px)' : 'none' }} />
         </button>

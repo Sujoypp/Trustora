@@ -31,10 +31,10 @@ export function AppFooter() {
             onClick={() => void copy()}
             title={`Copy ${ROUTER_ADDRESS}`}
             aria-label={`Copy contract address ${ROUTER_ADDRESS}`}
-            className="group flex min-h-8 w-fit items-center gap-2 rounded-md text-left transition-colors duration-150 hover:text-slate-900"
+            className="group flex min-h-8 w-fit items-center gap-2 rounded-md text-left transition-colors duration-150 hover:text-white"
           >
             <span>{verified ? 'Verified Contract' : 'Contract'}</span>
-            <code className="mono rounded px-1.5 py-0.5" style={{ background: 'rgba(15,23,42,0.05)', color: 'var(--ink)' }}>
+            <code className="mono rounded px-1.5 py-0.5" style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--ink)' }}>
               {shortAddress(ROUTER_ADDRESS)}
             </code>
             {copied ? <Check className="size-3.5" style={{ color: 'var(--emerald)' }} aria-hidden="true" /> : <Copy className="size-3.5 opacity-70 group-hover:opacity-100" aria-hidden="true" />}

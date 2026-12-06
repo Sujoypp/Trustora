@@ -30,7 +30,7 @@ export function SecurityPrefs() {
               onClick={() => setPrefs({ warnAbove: v })}
               className="min-h-10 flex-1 rounded-xl px-3 text-sm font-medium tabular-nums transition-colors"
               style={{
-                background: prefs.warnAbove === v ? 'rgba(29,78,216,0.28)' : 'transparent',
+                background: prefs.warnAbove === v ? 'rgba(34,211,238,0.28)' : 'transparent',
                 color: prefs.warnAbove === v ? 'var(--ink)' : 'var(--muted)',
               }}
             >

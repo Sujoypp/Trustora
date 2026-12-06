@@ -27,7 +27,7 @@ export function AddressBadge({ address, short = false }: Props) {
   return (
     <span
       className="inline-flex max-w-full flex-col overflow-hidden rounded-lg border sm:flex-row sm:items-stretch"
-      style={{ borderColor: 'var(--border)', background: 'rgba(15,23,42,0.04)' }}
+      style={{ borderColor: 'var(--border)', background: 'rgba(255,255,255,0.04)' }}
     >
       <code className="mono min-w-0 break-all px-3 py-2 text-xs sm:text-[13px]" style={{ color: 'var(--ink)' }}>
         {short ? shortAddress(address) : address}
@@ -37,7 +37,7 @@ export function AddressBadge({ address, short = false }: Props) {
         onClick={() => void copy()}
         aria-label={copied ? 'Address copied' : 'Copy address'}
         className="ghost-btn flex shrink-0 items-center justify-center gap-1.5 border-t px-3 py-2 text-xs font-semibold sm:border-l sm:border-t-0"
-        style={{ borderColor: 'var(--border)', color: copied ? 'var(--emerald)' : '#1d4ed8' }}
+        style={{ borderColor: 'var(--border)', color: copied ? 'var(--emerald)' : '#22d3ee' }}
       >
         {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
         <span aria-live="polite">{copied ? 'Copied!' : 'Copy Address'}</span>

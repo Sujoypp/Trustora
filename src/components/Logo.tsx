@@ -12,15 +12,15 @@ export function BrandMark({ className = 'size-10', ring = false }: MarkProps) {
     <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true" focusable="false">
       {ring && (
         <g className="logo-ring" style={{ transformOrigin: '24px 24px' }}>
-          <circle cx="24" cy="24" r="22.5" stroke="#1d4ed8" strokeOpacity="0.2" strokeWidth="1" />
-          <circle cx="24" cy="24" r="22.5" stroke="#1d4ed8" strokeWidth="1.6" strokeLinecap="round" pathLength="1" strokeDasharray="0.2 0.8" />
-          <circle cx="24" cy="24" r="22.5" stroke="#059669" strokeWidth="1.6" strokeLinecap="round" pathLength="1" strokeDasharray="0.06 0.94" strokeDashoffset="-0.5" />
+          <circle cx="24" cy="24" r="22.5" stroke="#22d3ee" strokeOpacity="0.18" strokeWidth="1" />
+          <circle cx="24" cy="24" r="22.5" stroke="#2775ca" strokeWidth="1.8" strokeLinecap="round" pathLength="1" strokeDasharray="0.22 0.78" />
+          <circle cx="24" cy="24" r="22.5" stroke="#22d3ee" strokeWidth="1.8" strokeLinecap="round" pathLength="1" strokeDasharray="0.06 0.94" strokeDashoffset="-0.5" />
         </g>
       )}
-      <rect x="10.5" y="10.5" width="27" height="27" rx="5" stroke="#cbd5e1" strokeWidth="1" />
-      <rect x="15.5" y="16" width="17" height="4" rx="0.8" fill="#0f172a" />
-      <rect x="22" y="20" width="4" height="13" rx="0.8" fill="#0f172a" />
-      <rect x="15.5" y="30.5" width="6" height="2.5" rx="0.8" fill="#1d4ed8" />
+      <rect x="10.5" y="10.5" width="27" height="27" rx="5" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+      <rect x="15.5" y="16" width="17" height="4" rx="0.8" fill="#f8fafc" />
+      <rect x="22" y="20" width="4" height="13" rx="0.8" fill="#f8fafc" />
+      <rect x="15.5" y="30.5" width="6" height="2.5" rx="0.8" fill="#22d3ee" />
     </svg>
   )
 }

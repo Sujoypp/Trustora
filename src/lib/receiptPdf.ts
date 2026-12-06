@@ -76,7 +76,7 @@ export function buildReceiptPdfBytes(receipt: ReceiptData, options: ReceiptPdfOp
   row('From', receipt.sender, true)
   row('To', receipt.recipient, true)
   row('Date', utc(receipt.timestamp))
-  row('Block', receipt.blockNumber.toString())
+  row('Block', receipt.blockNumber === 0n ? 'n/a' : receipt.blockNumber.toString())
   if (receipt.note) row('Note', receipt.note.slice(0, 90))
   row('Transaction', receipt.txHash, true)
 

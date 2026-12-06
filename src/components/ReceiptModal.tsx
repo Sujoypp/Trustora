@@ -45,7 +45,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
     if (!receipt) return
     setPdfBusy(true)
     try {
-      const explorerUrl = buildTxExplorerUrl(CHAIN_ID, receipt.txHash)
+      const explorerUrl = receipt.explorerUrl ?? buildTxExplorerUrl(CHAIN_ID, receipt.txHash)
       const verifyUrl = explorerUrl
       const qr = await qrMatrix(verifyUrl)
       downloadBlob(buildReceiptPdf(receipt, { network: NETWORK_NAME, chainId: CHAIN_ID, verifyUrl, explorerUrl, qr }), `trustora-receipt-${receipt.txHash.slice(2, 10)}.pdf`)
@@ -68,10 +68,10 @@ export function ReceiptModal({ receipt, onClose }: Props) {
       `To:          ${receipt.recipient}`,
       `Note:        ${receipt.note || '-'}`,
       `Network fee: ${receipt.feeUsdc !== undefined ? `${formatUsdc(receipt.feeUsdc, 6)} USDC` : '-'}`,
-      `Block:       ${receipt.blockNumber.toString()}`,
+      `Block:       ${receipt.blockNumber === 0n ? 'n/a' : receipt.blockNumber.toString()}`,
       `Time:        ${fullDate(receipt.timestamp)}`,
       `Tx hash:     ${receipt.txHash}`,
-      `Explorer:    ${buildTxExplorerUrl(CHAIN_ID, receipt.txHash)}`,
+      `Explorer:    ${receipt.explorerUrl ?? buildTxExplorerUrl(CHAIN_ID, receipt.txHash)}`,
     ]
     const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }))
     const a = document.createElement('a')
@@ -120,10 +120,11 @@ export function ReceiptModal({ receipt, onClose }: Props) {
 
           <dl className="glass-inner mt-4 space-y-2.5 p-4 text-sm">
             <Row label="Status" value={<span style={{ color: 'var(--emerald)' }}>Confirmed</span>} />
+            {receipt.label && <Row label="Type" value={<span className="text-right">{receipt.label}</span>} />}
             <Row label="To" value={<span className="mono">{shortAddress(receipt.recipient)}</span>} />
             <Row label="From" value={<span className="mono">{shortAddress(receipt.sender)}</span>} />
             <Row label="Network" value={NETWORK_NAME} />
-            {ROUTER_ADDRESS && (
+            {ROUTER_ADDRESS && !receipt.label && (
               <Row
                 label="Contract"
                 value={
@@ -135,7 +136,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
             )}
             {receipt.note && <Row label="Note" value={<span className="line-clamp-2 text-right">{receipt.note}</span>} />}
             {receipt.feeUsdc !== undefined && <Row label="Network fee" value={`${formatUsdc(receipt.feeUsdc, 4)} USDC`} />}
-            <Row label="Block" value={receipt.blockNumber.toString()} />
+            {receipt.blockNumber !== 0n && <Row label="Block" value={receipt.blockNumber.toString()} />}
             <Row label="Time" value={fullDate(receipt.timestamp)} />
           </dl>
 
@@ -179,7 +180,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
               Text
             </button>
             <a
-              href={buildTxExplorerUrl(CHAIN_ID, receipt.txHash)}
+              href={receipt.explorerUrl ?? buildTxExplorerUrl(CHAIN_ID, receipt.txHash)}
               target="_blank"
               rel="noopener noreferrer"
               className="cta flex min-h-10 items-center justify-center gap-2 text-sm font-semibold"

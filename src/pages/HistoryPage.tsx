@@ -31,6 +31,7 @@ export function HistoryPage() {
   let received = 0n
   let sent = 0n
   for (const p of history.payments) {
+    if (p.label) continue
     if (p.direction === 'received') received += p.amountRaw
     else if (p.direction === 'sent') sent += p.amountRaw
   }

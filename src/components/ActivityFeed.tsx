@@ -67,8 +67,8 @@ export const PaymentRow = memo(function PaymentRow({ payment: p }: { payment: Pa
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">
-            {p.direction === 'self' ? 'To yourself' : `${incoming ? 'From' : 'To'} `}
-            {p.direction !== 'self' && <span className="mono text-[13px]">{shortAddress(counterparty)}</span>}
+            {p.label ? p.label : p.direction === 'self' ? 'To yourself' : `${incoming ? 'From' : 'To'} `}
+            {!p.label && p.direction !== 'self' && <span className="mono text-[13px]">{shortAddress(counterparty)}</span>}
             {p.note && <span style={{ color: 'var(--muted)' }}> · {p.note}</span>}
           </span>
           <span className="block text-xs" style={{ color: 'var(--subtle)' }} title={fullDate(p.timestamp)}>
@@ -85,7 +85,7 @@ export const PaymentRow = memo(function PaymentRow({ payment: p }: { payment: Pa
         <div className="flex items-center gap-1.5">
           <StatusPill status={p.status} />
           <a
-            href={buildTxExplorerUrl(CHAIN_ID, p.txHash)}
+            href={p.explorerUrl ?? buildTxExplorerUrl(CHAIN_ID, p.txHash)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View transaction on the block explorer"

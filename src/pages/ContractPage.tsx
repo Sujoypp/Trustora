@@ -32,7 +32,7 @@ export function ContractPage() {
   })
   const code = useBytecode({ address: ROUTER_ADDRESS, chainId: CHAIN_ID, query: { enabled: Boolean(ROUTER_ADDRESS) } })
   const codeBytes = code.data && code.data !== '0x' ? (code.data.length - 2) / 2 : null
-  const mine = history.payments.filter((p) => p.direction !== 'received').slice(0, 8)
+  const mine = history.payments.filter((p) => !p.label && p.direction !== 'received').slice(0, 8)
 
   const tone = status === 'verified' || status === 'live' ? 'var(--emerald)' : status === 'checking' ? 'var(--muted)' : 'var(--amber)'
   const label =

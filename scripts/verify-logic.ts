@@ -6,6 +6,8 @@
 import assert from 'node:assert/strict'
 import type { Address } from 'viem'
 import { buildReceiptPdfBytes, qrMatrix } from '../src/lib/receiptPdf'
+import { gatewayEntryToPayment, parseGatewayLog } from '../src/lib/gatewayLog'
+import { paymentToReceipt } from '../src/lib/receipt'
 import type { ReceiptData } from '../src/lib/trustora'
 
 const ME = '0x1111111111111111111111111111111111111111' as Address
@@ -61,6 +63,25 @@ await test('receipt PDF: non-ASCII text cannot break the file', () => {
   assert.equal(/[^\x00-\x7f]/.test(pdf), false)
   const length = Number(/\/Length (\d+)/.exec(pdf)?.[1])
   assert.equal(pdf.slice(pdf.indexOf('stream\n') + 7, pdf.indexOf('\nendstream')).length, length)
+})
+
+await test('gateway log: only well-formed entries load, and they become history rows with receipts', () => {
+  const good = { hash: `0x${'ab'.repeat(32)}`, kind: 'settle', amount: '12.5', chain: 'Base', to: ME, at: 1_700_000_000, url: 'https://example.invalid/tx' }
+  const bad = [{ hash: '0x123', kind: 'settle', amount: '1', chain: 'Base', at: 1 }, { hash: good.hash, kind: 'other', amount: '1', chain: 'Base', at: 1 }, null, 'text']
+  assert.deepEqual(parseGatewayLog(JSON.stringify([good, ...bad])), [good])
+  assert.deepEqual(parseGatewayLog('not json'), [])
+  const p = gatewayEntryToPayment(good as never, ME)
+  assert.equal(p.amountRaw, 12_500_000n)
+  assert.equal(p.direction, 'received')
+  assert.equal(p.label, 'Gateway settlement from Base to Arc')
+  assert.equal(p.status, 'confirmed')
+  const dep = gatewayEntryToPayment({ ...good, kind: 'deposit' } as never, ME)
+  assert.equal(dep.direction, 'sent')
+  assert.equal(dep.label, 'Gateway deposit from Base')
+  const r = paymentToReceipt(p)
+  assert.equal(r.label, p.label)
+  assert.equal(r.explorerUrl, 'https://example.invalid/tx')
+  assert.equal(r.txHash, good.hash)
 })
 
 console.log(process.exitCode ? `\n${passed} passed, some failed` : `\nALL ${passed} CHECKS PASSED`)

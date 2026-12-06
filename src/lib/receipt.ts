@@ -11,5 +11,7 @@ export function paymentToReceipt(p: Payment): ReceiptData {
     amountRaw: p.amountRaw,
     note: p.note,
     timestamp: p.timestamp,
+    label: p.label,
+    explorerUrl: p.explorerUrl,
   }
 }

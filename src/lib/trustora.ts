@@ -52,6 +52,10 @@ export interface Payment {
   /** Unix seconds. */
   timestamp: number
   status: 'confirmed' | 'pending'
+  /** Set for actions that are not payment-contract transfers, such as Circle Gateway deposits and settlements. */
+  label?: string
+  /** Explorer link when the transaction is not on the app's own chain. */
+  explorerUrl?: string
 }
 
 export interface ReceiptData {
@@ -66,4 +70,6 @@ export interface ReceiptData {
   feeUsdc?: bigint
   /** Position of the PaymentSent event in its block, so the payment can be shown in history before the next scan. */
   logIndex?: number
+  label?: string
+  explorerUrl?: string
 }

@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useAccount } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
 import { ConnectKitButton } from 'connectkit'
-import { isAddress, parseUnits } from 'viem'
+import { formatUnits, isAddress, parseUnits } from 'viem'
 import { Check, ExternalLink, Info, Loader2, RefreshCw, TriangleAlert } from 'lucide-react'
 import { DynamicFeeNote } from '@/components/DynamicFeeNote'
 import { FailureNotice } from '@/components/FailureNotice'
 import { useChainUsdc } from '@/hooks/useChainBalances'
 import { useGatewayBalances } from '@/hooks/useGatewayBalances'
+import { useGatewayLog } from '@/lib/gatewayLog'
 import { BRIDGE_CHAINS, createWalletAdapter, getKit, type BridgeChainName } from '@/lib/circleKit'
 import { notifyError, type ErrorInfo } from '@/lib/errors'
 import { shortAddress } from '@/lib/format'
@@ -39,6 +40,7 @@ export function GatewayPanel() {
   const { address, connector, isConnected } = useAccount()
   const queryClient = useQueryClient()
   const balances = useGatewayBalances(address)
+  const gatewayLog = useGatewayLog(address)
   const [mode, setMode] = useState<'settle' | 'deposit'>('settle')
   const [depChain, setDepChain] = useState<BridgeChainName>('Ethereum')
   const [depAmount, setDepAmount] = useState('')
@@ -54,7 +56,10 @@ export function GatewayPanel() {
   const locked = useRef(false)
 
   const rows = balances.data?.rows ?? []
-  const src = rows.find((r) => r.chain === srcChain) ?? rows[0]
+  const CORE = ['Arc', 'Ethereum', 'Base', 'Arbitrum']
+  const listed = [...CORE.map((c) => ({ chain: c, amount: rows.find((r) => r.chain === c)?.amount ?? '0' })), ...rows.filter((r) => !CORE.includes(r.chain))]
+  const settleRows = rows.filter((r) => r.chain !== 'Arc')
+  const src = settleRows.find((r) => r.chain === srcChain) ?? settleRows[0]
   const srcName = src?.chain ?? ''
   const srcBalance = src ? parseUnits(src.amount, 6) : 0n
   const target = (custom ? recipient.trim() : address)
@@ -119,6 +124,7 @@ export function GatewayPanel() {
         const adapter = await createWalletAdapter(connector, dep.chain)
         setStage('wallet')
         const res = await kit.unifiedBalance.deposit({ from: { adapter, chain: depChain }, amount: depAmount })
+        gatewayLog.add({ hash: String(res.txHash), kind: 'deposit', amount: depAmount, chain: labelOf(depChain), at: Math.floor(Date.now() / 1000), url: res.explorerUrl })
         setDone({ kind, hash: res.txHash, url: res.explorerUrl, detail: `${depAmount} USDC deposited from ${labelOf(depChain)} into your Gateway balance.` })
         setDepAmount('')
       } else {
@@ -130,6 +136,7 @@ export function GatewayPanel() {
           amount,
         })
         setStage('settling')
+        gatewayLog.add({ hash: String(res.txHash), kind: 'settle', amount, chain: labelOf(srcName), to: target, at: Math.floor(Date.now() / 1000), url: res.explorerUrl })
         setDone({ kind, hash: res.txHash, url: res.explorerUrl, detail: `${amount} USDC settled on ${NETWORK_NAME} for ${shortAddress(target as string)}.` })
         setAmount('')
         setQuote(null)
@@ -181,21 +188,42 @@ export function GatewayPanel() {
         ) : (
           <>
             <p className="display mt-2 text-3xl font-medium tabular-nums">{formatDecimalString(balances.data.total, 6)} <span className="text-base" style={{ color: 'var(--muted)' }}>USDC</span></p>
-            {rows.length === 0 ? (
-              <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>Nothing deposited yet. Use Deposit to add USDC from any supported chain.</p>
-            ) : (
-              <ul className="mt-3 space-y-2">
-                {rows.map((r) => (
-                  <li key={r.chain} className="flex items-center justify-between gap-3 text-sm">
-                    <span className="flex items-center gap-2" style={{ color: r.chain === 'Arc' ? 'var(--ink)' : 'var(--muted)' }}>
-                      {labelOf(r.chain)}
-                      {r.chain === 'Arc' && <span className="chip chip-ok">Ready on Arc</span>}
-                    </span>
-                    <span className="font-medium tabular-nums">{formatDecimalString(r.amount, 6)} USDC</span>
+            <p className="eyebrow mt-4">By chain</p>
+            <ul className="mt-2 space-y-1.5">
+              {listed.map((r) => {
+                const total = Number(balances.data.total) || 0
+                const share = total > 0 ? Math.min(100, (Number(r.amount) / total) * 100) : 0
+                const selectable = r.chain !== 'Arc' && Number(r.amount) > 0
+                return (
+                  <li key={r.chain}>
+                    <button
+                      type="button"
+                      disabled={!selectable || busy}
+                      onClick={() => {
+                        setSrcChain(r.chain)
+                        setMode('settle')
+                        setQuote(null)
+                      }}
+                      className="w-full rounded-lg px-2 py-1.5 text-left transition-colors duration-150 enabled:hover:bg-white/10 disabled:cursor-default"
+                      aria-label={selectable ? `Settle from ${labelOf(r.chain)}` : undefined}
+                    >
+                      <span className="flex items-center justify-between gap-3 text-sm">
+                        <span className="flex items-center gap-2" style={{ color: r.chain === 'Arc' || srcName === r.chain ? 'var(--ink)' : 'var(--muted)' }}>
+                          {labelOf(r.chain)}
+                          {r.chain === 'Arc' && <span className="chip chip-ok">Destination</span>}
+                          {mode === 'settle' && selectable && srcName === r.chain && <span className="chip chip-info">Selected</span>}
+                        </span>
+                        <span className="font-medium tabular-nums">{formatDecimalString(r.amount, 6)} USDC</span>
+                      </span>
+                      <span className="mt-1.5 block h-1 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
+                        <span className="block h-full rounded-full" style={{ width: `${share}%`, background: r.chain === 'Arc' ? 'var(--emerald)' : 'var(--cyan)' }} />
+                      </span>
+                    </button>
                   </li>
-                ))}
-              </ul>
-            )}
+                )
+              })}
+            </ul>
+            {rows.length === 0 && <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>Nothing deposited yet. Use Deposit to add USDC from a supported chain.</p>}
           </>
         )}
       </div>
@@ -253,11 +281,11 @@ export function GatewayPanel() {
         <div className="space-y-4">
           <div className="glass-inner p-4">
             <label className="eyebrow" htmlFor="gw-src">Settle from</label>
-            {rows.length === 0 ? (
-              <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>Deposit USDC first. Chains where you hold a Gateway balance appear here.</p>
+            {settleRows.length === 0 ? (
+              <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>Deposit USDC on another chain first. Chains where you hold a Gateway balance appear here.</p>
             ) : (
               <select id="gw-src" value={srcName} disabled={busy} onChange={(e) => { setSrcChain(e.target.value); setQuote(null) }} className="mt-2 w-full bg-transparent text-base font-medium outline-none">
-                {rows.map((r) => (
+                {settleRows.map((r) => (
                   <option key={r.chain} value={r.chain} className="bg-[#0c101b]">{labelOf(r.chain)} · {formatDecimalString(r.amount, 6)} USDC</option>
                 ))}
               </select>
@@ -266,13 +294,13 @@ export function GatewayPanel() {
           <div className="glass-inner p-4">
             <label className="eyebrow" htmlFor="gw-amount">Amount to settle on {NETWORK_NAME}</label>
             <div className="mt-2 flex items-center gap-3">
-              <input id="gw-amount" inputMode="decimal" placeholder="0.00" value={amount} disabled={busy || rows.length === 0} onChange={(e) => AMOUNT_RE.test(e.target.value) && setAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20" />
+              <input id="gw-amount" inputMode="decimal" placeholder="0.00" value={amount} disabled={busy || settleRows.length === 0} onChange={(e) => AMOUNT_RE.test(e.target.value) && setAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20" />
               <span className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>USDC</span>
             </div>
             {src && (
               <div className="mt-2 flex flex-wrap gap-2">
-                {['10', '50', '100', 'MAX'].map((p) => (
-                  <button key={p} type="button" disabled={busy} onClick={() => setAmount(p === 'MAX' ? src.amount : p)} className="ghost-btn min-h-8 border px-3 text-xs font-semibold" style={{ borderColor: 'var(--border)' }}>
+                {(['25%', '50%', 'MAX'] as const).map((p) => (
+                  <button key={p} type="button" disabled={busy} onClick={() => setAmount(p === 'MAX' ? src.amount : formatUnits((srcBalance * BigInt(parseInt(p, 10))) / 100n, 6))} className="ghost-btn min-h-8 border px-3 text-xs font-semibold" style={{ borderColor: 'var(--border)' }}>
                     {p}
                   </button>
                 ))}
@@ -295,7 +323,7 @@ export function GatewayPanel() {
 
           <dl className="space-y-2 text-sm" aria-live="polite">
             <div className="flex justify-between gap-3"><dt style={{ color: 'var(--muted)' }}>Settles on</dt><dd className="font-medium">{NETWORK_NAME}</dd></div>
-            <div className="flex justify-between gap-3"><dt style={{ color: 'var(--muted)' }}>Amount received</dt><dd className="font-medium tabular-nums">{amountOk ? `${formatDecimalString(amount, 6)} USDC` : '--'}</dd></div>
+            <div className="flex justify-between gap-3"><dt style={{ color: 'var(--muted)' }}>Net received on Arc</dt><dd className="font-medium tabular-nums">{amountOk ? `${formatDecimalString(amount, 6)} USDC` : '--'}</dd></div>
             {current?.fees?.map((f) => (
               <div key={f.label} className="flex justify-between gap-3"><dt style={{ color: 'var(--muted)' }}>{f.label}</dt><dd className="tabular-nums">{f.value}</dd></div>
             ))}
@@ -332,7 +360,7 @@ export function GatewayPanel() {
         </button>
       ) : (
         <button type="button" onClick={() => void run('settle')} disabled={!canSettle} className="cta min-h-12 w-full text-base font-semibold">
-          {busy ? <span className="inline-flex items-center justify-center gap-2"><Loader2 className="size-5 animate-spin" aria-hidden="true" />Confirming...</span> : canSettle ? `Settle ${amount} USDC on ${NETWORK_NAME}` : rows.length === 0 ? 'Deposit USDC first' : 'Enter an amount'}
+          {busy ? <span className="inline-flex items-center justify-center gap-2"><Loader2 className="size-5 animate-spin" aria-hidden="true" />Confirming...</span> : canSettle ? `Settle ${amount} USDC on ${NETWORK_NAME}` : settleRows.length === 0 ? 'Deposit USDC first' : 'Enter an amount'}
         </button>
       )}
       {busy && (

@@ -26,6 +26,7 @@ import {
   loadSwap,
   prefetchAllRoutes,
 } from '@/lib/prefetch'
+import { useGatewayLog } from '@/lib/gatewayLog'
 import { navigate, useRoute } from '@/lib/router'
 import { matchRoute } from '@/lib/routes'
 import { CHAIN_ID, ROUTER_ADDRESS, type ReceiptData } from '@/lib/trustora'
@@ -63,7 +64,9 @@ const PAGES: Record<string, () => ReactElement> = {
 export default function App() {
   const { address, isConnected, status } = useAccount()
   const { balance, isLoading: balanceLoading, refetch } = useUsdcBalance(address)
-  const history = usePaymentHistory(address)
+  const scan = usePaymentHistory(address)
+  const gatewayLog = useGatewayLog(address)
+  const history = useMemo(() => ({ ...scan, payments: [...scan.payments, ...gatewayLog.payments].sort((a, b) => b.timestamp - a.timestamp) }), [scan, gatewayLog.payments])
   const [prefs, setPrefs] = usePrefs()
   const { data: gasPrice } = useGasPrice({ chainId: CHAIN_ID, query: { refetchInterval: 30_000 } })
   const [receipt, setReceipt] = useState<ReceiptData | null>(null)
@@ -139,13 +142,14 @@ export default function App() {
       return false
     }
   })
-  const enter = useCallback(() => {
+  const enter = useCallback((to?: string) => {
     try {
       localStorage.setItem('trustora:entered', '1')
     } catch {
       // Private mode: the choice only lasts for this visit.
     }
     setEntered(true)
+    if (to) navigate(to)
   }, [])
   const showLanding = route.path === '/' && !route.search && status === 'disconnected' && !entered
 

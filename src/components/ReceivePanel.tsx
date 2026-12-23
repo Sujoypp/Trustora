@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { Check, Copy, Link2, Lock, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { getShareBase } from '@/lib/share'
@@ -136,7 +136,7 @@ export function ReceivePanel({ address }: { address?: string }) {
               onClick={() => setQrMode(m)}
               className="min-h-9 rounded-full px-4 text-xs font-semibold capitalize transition-colors"
               style={{
-                background: qrMode === m ? 'rgba(34,211,238,0.25)' : 'transparent',
+                background: qrMode === m ? 'rgba(45,212,191,0.25)' : 'transparent',
                 color: qrMode === m ? 'var(--ink)' : 'var(--muted)',
               }}
             >

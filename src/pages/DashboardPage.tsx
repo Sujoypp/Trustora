@@ -31,13 +31,13 @@ const CCTP_LABEL: Record<CctpState, string> = {
 
 const muted = { color: 'var(--muted)' } as const
 const strong = { color: 'var(--ink)' } as const
-const linkStyle = { color: '#22d3ee' } as const
+const linkStyle = { color: '#2dd4bf' } as const
 
 function Chip({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium"
-      style={{ background: ok ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.12)', color: ok ? 'var(--emerald)' : 'var(--amber)' }}
+      style={{ background: ok ? 'rgba(45,212,191,0.12)' : 'rgba(245,158,11,0.12)', color: ok ? 'var(--emerald)' : 'var(--amber)' }}
     >
       {children}
     </span>
@@ -56,14 +56,14 @@ export function DashboardPage() {
   const { data: noteLimit } = useReadContract({ address: ROUTER_ADDRESS, abi: trustoraAbi, functionName: 'MAX_NOTE_BYTES', chainId: CHAIN_ID, query: { enabled: Boolean(ROUTER_ADDRESS) } })
 
   return (
-    <div className="mx-auto max-w-4xl space-y-12">
+    <div className="mx-auto max-w-4xl space-y-14 sm:space-y-16">
       <div className="rise" style={{ '--i': 0 } as React.CSSProperties}>
         <PortfolioStrip connected={app.isConnected} balanceRaw={balanceRaw} loading={app.balanceLoading} hideBalance={hide} payments={payments} />
       </div>
 
       <section aria-label="Modules" className="rise" style={{ '--i': 1 } as React.CSSProperties}>
         <p className="eyebrow mb-3">Modules</p>
-        <div className="grid gap-4">
+        <div className="grid gap-5">
           <FeatureCard index="01" title="Circle Gateway" description="One USDC balance across chains. Deposit once, then settle it onto Arc Mainnet in a single step." to="/gateway" order={1}>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Chip ok>
@@ -116,7 +116,7 @@ export function DashboardPage() {
             <div className="grid gap-8 lg:grid-cols-2">
               <div>
             <div className="space-y-3">
-              <span className="flex items-center gap-1.5 font-medium" style={{ color: contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
+              <span className="flex items-center gap-1.5 font-medium" style={{ color: contract === 'verified' ? 'var(--gold)' : contractOk ? 'var(--emerald)' : 'var(--amber)' }}>
                 {contractOk && <BadgeCheck className="size-4" aria-hidden="true" />}
                 {CONTRACT_LABEL[contract]}
               </span>
@@ -160,7 +160,14 @@ export function DashboardPage() {
               <div>
                 <p className="eyebrow mb-1">Recent payments</p>
             {recent.length === 0 ? (
-              <span style={muted}>No payments yet</span>
+              app.history.isLoading ? (
+                <span className="block space-y-2" aria-hidden="true">
+                  <span className="shimmer block h-8 rounded-lg" />
+                  <span className="shimmer block h-8 rounded-lg" />
+                </span>
+              ) : (
+                <span style={muted}>No payments yet</span>
+              )
             ) : (
               <ul>
                 {recent.map((p) => {

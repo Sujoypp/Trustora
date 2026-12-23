@@ -27,7 +27,7 @@ export const FeatureCard = memo(function FeatureCard({ index, title, description
         aria-label={`Open ${title}`}
         className="absolute inset-0 z-[1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200"
       />
-      <div className="pointer-events-none relative grid gap-x-8 gap-y-5 px-3 py-8 sm:px-5 md:grid-cols-12">
+      <div className="pointer-events-none relative grid gap-x-8 gap-y-5 px-4 py-9 sm:px-7 md:grid-cols-12">
         <span className="display text-sm tabular-nums md:col-span-1" style={{ color: 'var(--sand)' }}>
           {index}
         </span>

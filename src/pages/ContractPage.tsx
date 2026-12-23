@@ -34,7 +34,7 @@ export function ContractPage() {
   const codeBytes = code.data && code.data !== '0x' ? (code.data.length - 2) / 2 : null
   const mine = history.payments.filter((p) => !p.label && p.direction !== 'received').slice(0, 8)
 
-  const tone = status === 'verified' || status === 'live' ? 'var(--emerald)' : status === 'checking' ? 'var(--muted)' : 'var(--amber)'
+  const tone = status === 'verified' ? 'var(--gold)' : status === 'live' ? 'var(--emerald)' : status === 'checking' ? 'var(--muted)' : 'var(--amber)'
   const label =
     status === 'verified' ? 'Live and verified' : status === 'live' ? 'Live on Arc Mainnet' : status === 'checking' ? 'Checking...' : status === 'missing' ? 'No code at this address' : 'Not configured yet'
 
@@ -94,7 +94,7 @@ export function ContractPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2"
-                  style={{ color: '#22d3ee' }}
+                  style={{ color: '#2dd4bf' }}
                 >
                   View on Arc Etherscan
                   <ExternalLink className="size-3" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function ContractPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2"
-                  style={{ color: '#22d3ee' }}
+                  style={{ color: '#2dd4bf' }}
                 >
                   View on Arc Explorer
                   <ExternalLink className="size-3" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function ContractPage() {
           <ul className="space-y-3">
             {FUNCTIONS.map((f) => (
               <li key={f.sig}>
-                <p className="mono break-all text-xs" style={{ color: '#22d3ee' }}>
+                <p className="mono break-all text-xs" style={{ color: '#2dd4bf' }}>
                   {f.sig}
                 </p>
                 <p className="mt-0.5 text-sm" style={{ color: 'var(--muted)' }}>
@@ -163,7 +163,7 @@ export function ContractPage() {
               {mine.map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 text-sm">
                   <span className="min-w-0">
-                    <span className="mono text-xs" style={{ color: '#22d3ee' }}>
+                    <span className="mono text-xs" style={{ color: '#2dd4bf' }}>
                       {p.rail === 'native' ? 'sendNative' : 'sendToken'}
                     </span>{' '}
                     <span style={{ color: 'var(--muted)' }}>

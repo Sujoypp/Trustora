@@ -4,6 +4,7 @@ type Loader = () => Promise<{ default: ComponentType }>
 
 // One loader per screen. The app lazy-loads with these same functions, so a prefetch fills the
 // module cache and opening the screen later is instant.
+export const loadReceipt = () => import('@/components/ReceiptModal').then((m) => ({ default: m.ReceiptModal }))
 export const loadExchange: Loader = () => import('@/pages/ExchangePage').then((m) => ({ default: m.ExchangePage }))
 export const loadGateway: Loader = () => import('@/pages/GatewayPage').then((m) => ({ default: m.GatewayPage }))
 export const loadSwap: Loader = () => import('@/pages/SwapPage').then((m) => ({ default: m.SwapPage }))
@@ -32,6 +33,7 @@ export function prefetchRoute(path: string): void {
 export function prefetchAllRoutes(): void {
   const run = () => {
     for (const path of Object.keys(ROUTE_LOADERS)) prefetchRoute(path)
+    void loadReceipt().catch(() => undefined)
   }
   if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2500 })
   else setTimeout(run, 800)

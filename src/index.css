@@ -2,27 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* TRUSTORA design system: Midnight Carbon canvas, #0C101B cards, Circle sapphire and cyan accents. */
+/* TRUSTORA design system: Midnight Carbon canvas, #0d1320 cards, Circle sapphire and cyan accents. */
 :root {
   --bg: #05070c;
-  --card: #0c101b;
+  --card: #0d1320;
   --header: #05070c;
-  --line: rgba(255, 255, 255, 0.08);
+  --line: #1e2a40;
   --ink: #f8fafc;
   --ink-2: #cbd5e1;
   --muted: #94a3b8;
   --subtle: #64748b;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hot: rgba(34, 211, 238, 0.4);
-  --accent: #2775ca;
-  --accent-hover: #3b8ae0;
-  --sapphire: #2775ca;
-  --sand: #22d3ee;
-  --glacier: #22d3ee;
+  --border: #1e2a40;
+  --border-hot: rgba(45, 212, 191, 0.55);
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --sapphire: #3b82f6;
+  --sand: #2dd4bf;
+  --glacier: #2dd4bf;
   --violet: #64748b;
-  --gold: #f5b544;
-  --cyan: #22d3ee;
-  --emerald: #34d399;
+  --gold: #e8c47a;
+  --cyan: #2dd4bf;
+  --emerald: #2dd4bf;
   --danger: #fb7185;
   --amber: #f5b544;
   --radius: 16px;
@@ -52,8 +52,9 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-variant-numeric: tabular-nums;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -69,7 +70,7 @@ h1,
 h2,
 h3,
 .display {
-  font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -91,7 +92,7 @@ p {
 }
 
 ::selection {
-  background: rgba(34,211,238, 0.4);
+  background: rgba(45,212,191, 0.4);
 }
 
 /* Matte slate surface with a hairline border. No blur, no glow. */
@@ -128,7 +129,7 @@ p {
 
 
 .glass-inner:focus-within {
-  border-color: rgba(34,211,238, 0.6);
+  border-color: rgba(45,212,191, 0.6);
   box-shadow: none;
 }
 
@@ -137,18 +138,19 @@ p {
   background-color: var(--bg);
 }
 
-/* Primary action: a flat champagne button with dark text */
+/* Primary action: a flat blue button with white text */
 .cta {
   position: relative;
-  background-image: linear-gradient(135deg, #2775ca 0%, #22d3ee 100%);
-  color: #04101f;
-  font-weight: 700;
-  border-radius: 10px;
+  background-color: #3b82f6;
+  background-image: none;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
   transition: filter 0.15s ease-out, opacity 0.15s ease-out, transform 0.15s ease-out;
 }
 
 .cta:hover:not(:disabled) {
-  filter: brightness(1.1);
+  background-color: #60a5fa;
 }
 
 .cta:active:not(:disabled) {
@@ -193,7 +195,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgba(34,211,238, 0.95);
+  outline: 2px solid rgba(45,212,191, 0.95);
   outline-offset: 2px;
 }
 
@@ -220,9 +222,10 @@ select:focus-visible {
   border: 1px solid transparent;
 }
 
-.chip-ok { color: var(--emerald); background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.28); }
+.chip-ok { color: var(--emerald); background: rgba(45,212,191, 0.1); border-color: rgba(45,212,191, 0.28); }
 .chip-warn { color: var(--amber); background: rgba(245, 181, 68, 0.1); border-color: rgba(245, 181, 68, 0.28); }
-.chip-info { color: #22d3ee; background: rgba(34,211,238, 0.12); border-color: rgba(34,211,238, 0.3); }
+.chip-info { color: #2dd4bf; background: rgba(45,212,191, 0.12); border-color: rgba(45,212,191, 0.3); }
+.chip-verified { color: var(--gold); background: rgba(232,196,122, 0.1); border-color: rgba(232,196,122, 0.3); }
 .chip-mute { color: var(--muted); background: rgba(255,255,255, 0.05); border-color: rgba(255,255,255, 0.08); }
 
 /* Gradient hairline border (static) */
@@ -237,7 +240,7 @@ select:focus-visible {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(34,211,238, 0.55), rgba(34,211,238, 0.35) 55%, rgba(139, 92, 246, 0.3));
+  background: linear-gradient(135deg, rgba(45,212,191, 0.55), rgba(45,212,191, 0.35) 55%, rgba(139, 92, 246, 0.3));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -262,23 +265,6 @@ select:focus-visible {
 }
 
 
-
-/* Brand wordmark: crisp pure white */
-.brand-title {
-  color: var(--ink);
-  line-height: 1;
-}
-
-/* Logo: a slow dual-tone orbital ring around the shield */
-.logo-ring {
-  animation: spin 8s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-ring {
-    animation: none;
-  }
-}
 
 
 /* Receipt slide-over and dialog entrances */
@@ -367,7 +353,7 @@ select:focus-visible {
 
 .module:hover,
 .module:focus-within {
-  border-color: rgba(34,211,238, 0.45);
+  border-color: rgba(45,212,191, 0.45);
   transform: translateY(-2px);
 }
 
@@ -399,23 +385,22 @@ select:focus-visible {
 
 /* Toasts follow the palette */
 [data-sonner-toaster] {
-  --normal-bg: #0c101b;
+  --normal-bg: #0d1320;
   --normal-text: #f8fafc;
   --normal-border: rgba(255,255,255,0.08);
-  --success-bg: #0c101b;
-  --success-text: #34d399;
+  --success-bg: #0d1320;
+  --success-text: #2dd4bf;
   --success-border: rgba(5, 150, 105, 0.35);
-  --error-bg: #0c101b;
+  --error-bg: #0d1320;
   --error-text: #fb7185;
   --error-border: rgba(220, 38, 38, 0.35);
-  --info-bg: #0c101b;
-  --info-text: #22d3ee;
-  --info-border: rgba(34,211,238, 0.35);
+  --info-bg: #0d1320;
+  --info-text: #2dd4bf;
+  --info-border: rgba(45,212,191, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-ring, .orbit, .orbit-spinner, .live-dot::after, .brand-title, .bg-spin, .bg-drift, .arc-pulse, .particle, .logo-ring,
-  .float-slow, .slide-in, .shimmer::after, .rise, .anim-enter, .pop-in, .chart-reveal, .gradient-border::before, .success-ring {
+  .pulse-ring, .orbit, .orbit-spinner, .live-dot::after, .bg-spin, .bg-drift, .arc-pulse, .particle,   .float-slow, .slide-in, .shimmer::after, .rise, .anim-enter, .pop-in, .chart-reveal, .gradient-border::before, .success-ring {
     animation: none;
   }
   .check-draw path {

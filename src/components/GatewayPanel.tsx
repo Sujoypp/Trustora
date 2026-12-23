@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAccount } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { formatUnits, isAddress, parseUnits } from 'viem'
 import { Check, ExternalLink, Info, Loader2, RefreshCw, TriangleAlert } from 'lucide-react'
 import { DynamicFeeNote } from '@/components/DynamicFeeNote'
@@ -230,14 +230,14 @@ export function GatewayPanel() {
 
       <div role="tablist" aria-label="Gateway action" className="glass-inner grid grid-cols-2 rounded-full p-1">
         {(['settle', 'deposit'] as const).map((id) => (
-          <button key={id} role="tab" aria-selected={mode === id} type="button" disabled={busy} onClick={() => setMode(id)} className="min-h-10 rounded-full text-sm font-semibold transition-colors duration-150" style={{ background: mode === id ? 'rgba(34,211,238,0.16)' : 'transparent', color: mode === id ? 'var(--ink)' : 'var(--muted)' }}>
+          <button key={id} role="tab" aria-selected={mode === id} type="button" disabled={busy} onClick={() => setMode(id)} className="min-h-10 rounded-full text-sm font-semibold transition-colors duration-150" style={{ background: mode === id ? 'rgba(45,212,191,0.16)' : 'transparent', color: mode === id ? 'var(--ink)' : 'var(--muted)' }}>
             {id === 'settle' ? `Settle on ${NETWORK_NAME}` : 'Deposit'}
           </button>
         ))}
       </div>
 
       {done && (
-        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(52,211,153,0.3)', background: 'rgba(16,185,129,0.08)' }} role="status">
+        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(45,212,191,0.3)', background: 'rgba(45,212,191,0.08)' }} role="status">
           <p className="flex items-center gap-2 font-semibold" style={{ color: 'var(--emerald)' }}>
             <Check className="size-4" aria-hidden="true" />
             {done.kind === 'deposit' ? 'Deposit confirmed' : 'Settlement submitted'}
@@ -257,7 +257,7 @@ export function GatewayPanel() {
             <label className="eyebrow" htmlFor="gw-dep-chain">Deposit from</label>
             <select id="gw-dep-chain" value={depChain} disabled={busy} onChange={(e) => setDepChain(e.target.value as BridgeChainName)} className="mt-2 w-full bg-transparent text-base font-medium outline-none">
               {BRIDGE_CHAINS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#0c101b]">{c.label}</option>
+                <option key={c.kit} value={c.kit} className="bg-[#0d1320]">{c.label}</option>
               ))}
             </select>
             <p className="mt-1 text-xs tabular-nums" style={{ color: 'var(--muted)' }}>
@@ -286,7 +286,7 @@ export function GatewayPanel() {
             ) : (
               <select id="gw-src" value={srcName} disabled={busy} onChange={(e) => { setSrcChain(e.target.value); setQuote(null) }} className="mt-2 w-full bg-transparent text-base font-medium outline-none">
                 {settleRows.map((r) => (
-                  <option key={r.chain} value={r.chain} className="bg-[#0c101b]">{labelOf(r.chain)} · {formatDecimalString(r.amount, 6)} USDC</option>
+                  <option key={r.chain} value={r.chain} className="bg-[#0d1320]">{labelOf(r.chain)} · {formatDecimalString(r.amount, 6)} USDC</option>
                 ))}
               </select>
             )}

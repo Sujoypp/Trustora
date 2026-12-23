@@ -51,12 +51,12 @@ function SideLink({ item, active }: { item: Item; active: boolean }) {
       title={item.label}
       className="group relative flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 lg:px-3.5"
       style={{
-        background: active ? 'linear-gradient(90deg, rgba(34,211,238,0.1), rgba(34,211,238,0.03))' : undefined,
+        background: active ? 'linear-gradient(90deg, rgba(45,212,191,0.1), rgba(45,212,191,0.03))' : undefined,
         color: active ? 'var(--ink)' : 'var(--muted)',
       }}
     >
-      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full" style={{ background: 'linear-gradient(#22d3ee, #22d3ee)' }} aria-hidden="true" />}
-      <Icon className="size-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110" style={{ color: active ? '#2775ca' : undefined }} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
+      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full" style={{ background: 'linear-gradient(#2dd4bf, #2dd4bf)' }} aria-hidden="true" />}
+      <Icon className="size-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110" style={{ color: active ? '#3b82f6' : undefined }} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
       <span className="hidden truncate lg:block">{item.label}</span>
     </button>
   )
@@ -73,7 +73,7 @@ function TabButton({ item, active }: { item: Item; active: boolean }) {
       className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150 active:scale-95"
       style={{ color: active ? 'var(--ink)' : 'var(--muted)' }}
     >
-      <span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150" style={{ background: active ? 'rgba(34,211,238,0.22)' : undefined }}>
+      <span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150" style={{ background: active ? 'rgba(45,212,191,0.22)' : undefined }}>
         <Icon className="size-5" strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
       </span>
       {item.label.split(' ')[0]}
@@ -128,7 +128,7 @@ export function Sidebar() {
           <TabButton key={t.id} item={t} active={isActive(current, t)} />
         ))}
         <button type="button" onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={more} className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150 active:scale-95" style={{ color: !inTabs && !more ? '#ffffff' : 'var(--muted)' }}>
-          <span className="flex h-7 w-12 items-center justify-center rounded-full" style={{ background: !inTabs ? 'rgba(34,211,238,0.22)' : undefined }}>
+          <span className="flex h-7 w-12 items-center justify-center rounded-full" style={{ background: !inTabs ? 'rgba(45,212,191,0.22)' : undefined }}>
             <MoreHorizontal className="size-5" aria-hidden="true" />
           </span>
           More
@@ -155,7 +155,7 @@ export function Sidebar() {
                       const active = isActive(current, item)
                       return (
                         <button key={item.id} type="button" onClick={() => navigate(item.to)} aria-current={active ? 'page' : undefined} className="glass-inner flex min-h-[76px] flex-col items-center justify-center gap-1.5 px-1 text-center text-[11px] font-semibold leading-tight transition-transform duration-150 active:scale-95" style={{ borderColor: active ? 'var(--border-hot)' : undefined, color: active ? 'var(--ink)' : 'var(--ink-2)' }}>
-                          <Icon className="size-5" style={{ color: active ? '#2775ca' : 'var(--muted)' }} aria-hidden="true" />
+                          <Icon className="size-5" style={{ color: active ? '#3b82f6' : 'var(--muted)' }} aria-hidden="true" />
                           {item.label}
                         </button>
                       )

@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { AnimatePresence } from '@/lib/motion'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { CalendarClock, Download, FileSpreadsheet, FileText } from 'lucide-react'
 import { PaymentFilterBar } from '@/components/PaymentFilterBar'
 import { usePaymentFilters } from '@/hooks/usePaymentFilters'
@@ -8,6 +8,7 @@ import { applyFilters, topTags } from '@/lib/paymentFilters'
 import { PageHeader } from '@/components/PageHeader'
 import { ReportsModal } from '@/components/ReportsModal'
 import { Empty, PaymentRow, SyncNotice, mergePayments } from '@/components/ActivityFeed'
+import { ErrorState } from '@/components/states'
 import { useApp } from '@/lib/appContext'
 import { downloadBlob } from '@/lib/download'
 import { buildRows, statementCsv, statementPdf } from '@/lib/statement'
@@ -87,7 +88,7 @@ export function HistoryPage() {
       <div className="mb-5 grid grid-cols-3 gap-3">
         <Stat label="Received" value={`+${money(received)}`} color="var(--emerald)" />
         <Stat label="Sent" value={`-${money(sent)}`} color="var(--accent)" />
-        <Stat label="Payments" value={String(history.payments.length)} color="var(--gold)" />
+        <Stat label="Payments" value={String(history.payments.length)} color="var(--ink)" />
       </div>
 
       <section className="glass rounded-xl p-5 sm:p-6" aria-label="Payment history">
@@ -109,7 +110,9 @@ export function HistoryPage() {
         ) : !ROUTER_ADDRESS ? (
           <Empty title="Contract not deployed yet" text="Payments made through Trustora will show up here once the contract is live." />
         ) : shown.length === 0 ? (
-          history.isLoading && all.length === 0 ? (
+          history.error && all.length === 0 ? (
+            <ErrorState title="Could not load your history" description="The Arc Mainnet node did not answer. Your payments are safe on the chain. Try again in a moment." onRetry={() => void history.refresh()} />
+          ) : history.isLoading && all.length === 0 ? (
             <div className="space-y-2">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="shimmer h-[72px] rounded-2xl" />

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAccount, useDisconnect, useSwitchChain } from 'wagmi'
-import { ConnectKitButton, useModal } from 'connectkit'
+import { ConnectKitButton, useModal } from '@/lib/connectModal'
 import { Check, ChevronDown, Copy, ExternalLink, LogOut, Repeat, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { Popover } from '@/components/Popover'

@@ -67,3 +67,9 @@ Copy `.env.example` to `.env` and fill in what you have deployed. Restart the de
 ## Notes on data and privacy
 
 - Saved contacts are kept in this browser only, one list per connected wallet.
+
+## Performance and tests
+
+- The wallet window (ConnectKit) loads on demand and is warmed when the browser is idle, and every tool screen loads as its own chunk, so the first load is about half of what it was.
+- Reads are cached for 15 seconds by default, and static assets are served with long-lived cache headers (`vercel.json`).
+- `bun run test:ui` clicks every button, checks navigation, and runs the Send flow and the forms against a local test node. It does not touch Arc Mainnet. It needs `anvil` and compiled contracts (`forge build`).

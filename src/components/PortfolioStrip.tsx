@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { ChevronDown, Layers, Link2, QrCode, Send, TrendingDown, TrendingUp } from 'lucide-react'
 import { useAccount } from 'wagmi'
 import { ChainBreakdown } from '@/components/ChainBreakdown'
@@ -73,7 +73,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
                   onClick={() => setCurrency(c.code)}
                   title={unavailable ? (fx.failed ? 'Exchange rates could not be loaded' : 'Loading exchange rates') : undefined}
                   className="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: active ? 'rgba(34,211,238,0.25)' : 'transparent', color: active ? '#f8fafc' : 'var(--muted)' }}
+                  style={{ background: active ? 'rgba(45,212,191,0.25)' : 'transparent', color: active ? '#f8fafc' : 'var(--muted)' }}
                 >
                   {c.symbol} {c.code}
                 </button>
@@ -116,7 +116,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
               style={
                 net === 0n
                   ? { background: 'rgba(255,255,255,0.05)', color: 'var(--muted)' }
-                  : { background: up ? 'rgba(16,185,129,0.12)' : 'rgba(244,63,94,0.12)', color: up ? 'var(--emerald)' : 'var(--danger)' }
+                  : { background: up ? 'rgba(45,212,191,0.12)' : 'rgba(244,63,94,0.12)', color: up ? 'var(--emerald)' : 'var(--danger)' }
               }
             >
               {net !== 0n && (up ? <TrendingUp className="size-3.5" aria-hidden="true" /> : <TrendingDown className="size-3.5" aria-hidden="true" />)}
@@ -139,7 +139,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
               aria-expanded={showChains}
               aria-controls="chain-breakdown"
               className="ghost-btn flex min-h-9 items-center gap-1.5 border px-3 text-xs font-semibold"
-              style={{ borderColor: 'var(--border)', color: showChains ? '#22d3ee' : 'var(--muted)' }}
+              style={{ borderColor: 'var(--border)', color: showChains ? '#2dd4bf' : 'var(--muted)' }}
             >
               <Layers className="size-3.5" aria-hidden="true" />
               USDC by chain
@@ -166,7 +166,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         {!connected && (
           <ConnectKitButton.Custom>
             {({ show }) => (
-              <button type="button" onClick={show} className="ghost-btn min-h-12 border px-5 text-sm font-semibold" style={{ borderColor: 'rgba(34,211,238,0.45)', color: '#22d3ee' }}>
+              <button type="button" onClick={show} className="ghost-btn min-h-12 border px-5 text-sm font-semibold" style={{ borderColor: 'rgba(45,212,191,0.45)', color: '#2dd4bf' }}>
                 Connect Wallet
               </button>
             )}

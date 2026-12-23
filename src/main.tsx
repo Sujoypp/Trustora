@@ -16,15 +16,15 @@ import './console-capture'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { WagmiProvider } from 'wagmi'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ConnectKitProvider } from 'connectkit'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { config } from './config'
 import App from './App'
-import { installShareSync } from './lib/share'
 import './index.css'
+import { installShareSync } from './lib/share'
+import { queryClient } from './lib/queryClient'
+import { warmConnectModal } from './lib/connectModal'
 
-const queryClient = new QueryClient()
 
 // Studio logo SVG
 const StudioLogo = () => (
@@ -68,38 +68,16 @@ const StudioWatermark = () => (
 )
 
 installShareSync()
+warmConnectModal()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <ConnectKitProvider
-          mode="dark"
-          customTheme={{
-            '--ck-font-family': "'DM Sans', system-ui, sans-serif",
-            '--ck-overlay-background': 'rgba(2, 4, 8, 0.78)',
-            '--ck-body-background': '#0C101B',
-            '--ck-body-background-secondary': '#05070C',
-            '--ck-body-background-tertiary': '#0C101B',
-            '--ck-body-color': '#F8FAFC',
-            '--ck-body-color-muted': '#94A3B8',
-            '--ck-body-color-muted-hover': '#F8FAFC',
-            '--ck-body-color-danger': '#FB7185',
-            '--ck-body-color-valid': '#34D399',
-            '--ck-body-divider': 'rgba(255, 255, 255, 0.1)',
-            '--ck-primary-button-background': '#2775CA',
-            '--ck-primary-button-color': '#FFFFFF',
-            '--ck-secondary-button-background': '#0C101B',
-            '--ck-secondary-button-color': '#F8FAFC',
-            '--ck-focus-color': '#22D3EE',
-          }}
-        >
-          <App />
-          <StudioWatermark />
-          <Toaster position="top-center" theme="dark" />
-        </ConnectKitProvider>
+        <App />
+        <StudioWatermark />
+        <Toaster position="top-center" theme="dark" />
       </QueryClientProvider>
     </WagmiProvider>
   </StrictMode>,
 )
-

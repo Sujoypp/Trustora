@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAccount, useSwitchChain } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { ArrowDownUp, Check, Info, Loader2, TriangleAlert } from 'lucide-react'
 import type { SwapEstimate } from '@circle-fin/app-kit'
 import { DynamicFeeNote } from '@/components/DynamicFeeNote'
@@ -141,7 +141,7 @@ export function SwapPanel() {
       </div>
 
       {done && (
-        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(52,211,153,0.3)', background: 'rgba(16,185,129,0.08)' }} role="status">
+        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(45,212,191,0.3)', background: 'rgba(45,212,191,0.08)' }} role="status">
           <p className="flex items-center gap-2 font-semibold" style={{ color: 'var(--emerald)' }}>
             <Check className="size-4" aria-hidden="true" />
             Swap submitted{done.out ? `: received ${done.out} ${label(done.token)}` : ''}
@@ -161,7 +161,7 @@ export function SwapPanel() {
           </label>
           <select aria-label="Token to pay with" value={from} onChange={(e) => pick('from', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">
             {TOKENS.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[#0c101b]">
+              <option key={t.id} value={t.id} className="bg-[#0d1320]">
                 {t.label}
               </option>
             ))}
@@ -217,7 +217,7 @@ export function SwapPanel() {
           <span className="eyebrow">You receive (estimate)</span>
           <select aria-label="Token to receive" value={to} onChange={(e) => pick('to', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">
             {TOKENS.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[#0c101b]">
+              <option key={t.id} value={t.id} className="bg-[#0d1320]">
                 {t.label}
               </option>
             ))}
@@ -239,7 +239,7 @@ export function SwapPanel() {
             onClick={() => setSlippage(s.bps)}
             aria-pressed={slippage === s.bps}
             className="rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150"
-            style={{ borderColor: slippage === s.bps ? 'rgba(34,211,238,0.6)' : 'var(--border)', background: slippage === s.bps ? 'rgba(34,211,238,0.18)' : 'transparent', color: slippage === s.bps ? '#fff' : 'var(--muted)' }}
+            style={{ borderColor: slippage === s.bps ? 'rgba(45,212,191,0.6)' : 'var(--border)', background: slippage === s.bps ? 'rgba(45,212,191,0.18)' : 'transparent', color: slippage === s.bps ? '#fff' : 'var(--muted)' }}
           >
             {s.label}
           </button>
@@ -288,7 +288,7 @@ export function SwapPanel() {
       )}
 
       {est && valid && (
-        <div className="rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(34,211,238,0.3)', background: 'rgba(34,211,238,0.06)' }} aria-label="Cost preview">
+        <div className="rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(45,212,191,0.3)', background: 'rgba(45,212,191,0.06)' }} aria-label="Cost preview">
           <p className="eyebrow mb-2">Cost preview</p>
           <dl className="space-y-1.5">
             <div className="flex items-center justify-between gap-3">

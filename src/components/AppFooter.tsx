@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { toast } from 'sonner'
+import { Logo } from '@/components/Logo'
 import { useContractStatus } from '@/lib/contractStatus'
 import { shortAddress } from '@/lib/format'
 import { NETWORK_NAME, ROUTER_ADDRESS } from '@/lib/trustora'
@@ -25,6 +26,7 @@ export function AppFooter() {
   return (
     <footer className="mt-10 border-t pt-4 text-xs" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
       <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+        <Logo size="xs" interactive={false} />
         {ROUTER_ADDRESS ? (
           <button
             type="button"

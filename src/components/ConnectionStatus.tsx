@@ -1,6 +1,6 @@
 import { useState, useSyncExternalStore } from 'react'
 import { useAccount, useAccountEffect } from 'wagmi'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { Loader2, PlugZap, RefreshCw, WifiOff, X } from 'lucide-react'
 import { probeNetworkNow, useNetworkStatus } from '@/lib/networkReading'
 import { NETWORK_NAME } from '@/lib/trustora'
@@ -21,7 +21,7 @@ function Notice({ tone, icon, title, detail, children }: { tone: 'warn' | 'info'
     <div
       role={warn ? 'alert' : 'status'}
       className="rise flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-3.5 py-3 text-sm"
-      style={{ borderColor: warn ? 'rgba(245,158,11,0.4)' : 'rgba(34,211,238,0.35)', background: warn ? 'rgba(245,158,11,0.07)' : 'rgba(34,211,238,0.06)' }}
+      style={{ borderColor: warn ? 'rgba(245,158,11,0.4)' : 'rgba(45,212,191,0.35)', background: warn ? 'rgba(245,158,11,0.07)' : 'rgba(45,212,191,0.06)' }}
     >
       <span className="shrink-0" style={{ color: warn ? 'var(--amber)' : 'var(--cyan)' }} aria-hidden="true">
         {icon}

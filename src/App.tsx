@@ -5,9 +5,8 @@ import { AppFooter } from '@/components/AppFooter'
 import { ConnectionStatus } from '@/components/ConnectionStatus'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Header } from '@/components/Header'
-import { BrandMark } from '@/components/Logo'
 import { Sidebar } from '@/components/Sidebar'
-import { ReceiptModal } from '@/components/ReceiptModal'
+import { PageSkeleton } from '@/components/states'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { LandingPage } from '@/pages/LandingPage'
 import { useUsdcBalance } from '@/hooks/useUsdcBalance'
@@ -22,6 +21,7 @@ import {
   loadExchange,
   loadGateway,
   loadHistory,
+  loadReceipt,
   loadSettings,
   loadSwap,
   prefetchAllRoutes,
@@ -33,21 +33,13 @@ import { CHAIN_ID, ROUTER_ADDRESS, type ReceiptData } from '@/lib/trustora'
 
 // Only the Dashboard ships in the first bundle; every other screen is preloaded while the browser is idle.
 const ExchangePage = lazy(loadExchange)
+const ReceiptModal = lazy(loadReceipt)
 const ContractPage = lazy(loadContract)
 const SwapPage = lazy(loadSwap)
 const GatewayPage = lazy(loadGateway)
 const BridgePage = lazy(loadBridge)
 const HistoryPage = lazy(loadHistory)
 const SettingsPage = lazy(loadSettings)
-
-function PageFallback() {
-  return (
-    <div className="flex min-h-[40vh] items-center justify-center" role="status" aria-live="polite">
-      <BrandMark className="size-16" />
-      <span className="sr-only">Loading</span>
-    </div>
-  )
-}
 
 const PAGES: Record<string, () => ReactElement> = {
   '/': () => <DashboardPage />,
@@ -202,13 +194,17 @@ export default function App() {
           <ConnectionStatus />
           <ErrorBoundary resetKey={pageKey}>
             <div key={pageKey} className="anim-enter">
-              <Suspense fallback={<PageFallback />}>{page}</Suspense>
+              <Suspense fallback={<PageSkeleton />}>{page}</Suspense>
             </div>
           </ErrorBoundary>
           <AppFooter />
         </main>
 
-        <ReceiptModal receipt={receipt} onClose={() => setReceipt(null)} />
+        {receipt && (
+          <Suspense fallback={null}>
+            <ReceiptModal receipt={receipt} onClose={() => setReceipt(null)} />
+          </Suspense>
+        )}
         </div>
       </div>
       )}

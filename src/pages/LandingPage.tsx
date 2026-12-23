@@ -1,76 +1,73 @@
-import { ArrowLeftRight, ArrowRight, ExternalLink, FileCode2, History, Layers, Network, Repeat, ShieldCheck, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ExternalLink, type LucideIcon, ArrowLeftRight, FileCode2, History, Layers, Network, Repeat } from 'lucide-react'
 import { AddressBadge } from '@/components/AddressBadge'
-import { BrandMark, Logo } from '@/components/Logo'
+import { Logo } from '@/components/Logo'
 import { NetworkPill } from '@/components/NetworkPill'
 import { WalletMenu } from '@/components/WalletMenu'
 import { useContractStatus } from '@/lib/contractStatus'
 import { CHAIN, CHAIN_ID, NETWORK_NAME, ROUTER_ADDRESS } from '@/lib/trustora'
 import { buildAddressExplorerUrl } from '@/onchain-facts'
 
-interface Feature {
+interface Item {
   icon: LucideIcon
   title: string
   text: string
   to: string
 }
 
-const FEATURES: Feature[] = [
-  { icon: Layers, title: 'Circle Gateway', to: '/gateway', text: 'One USDC balance across chains. Deposit once, then settle it onto Arc Mainnet in a single step, with fees shown first.' },
-  { icon: ArrowLeftRight, title: 'Send & Receive', to: '/send', text: 'Send USDC with quick amounts, saved contacts and a full cost preview. Receive with a QR code or a payment request.' },
-  { icon: Repeat, title: 'Circle Swap', to: '/swap', text: 'Swap USDC, EURC and cirBTC on Arc Mainnet with a live rate, slippage control and a clear fee preview.' },
-  { icon: Network, title: 'CCTP Bridge', to: '/bridge', text: 'Move native USDC between Arc Mainnet and other chains: Initiate, Attestation, Complete.' },
-  { icon: FileCode2, title: 'Contract & History', to: '/contract', text: 'Inspect the payment contract and open any payment as a digital receipt with its transaction hash.' },
-]
+interface Group {
+  name: string
+  blurb: string
+  items: Item[]
+}
 
 const STEPS = [
-  { n: '01', title: 'Connect your wallet', text: 'Use the wallet you already have. TRUSTORA never holds your keys or your funds.' },
-  { n: '02', title: 'Choose a module', text: 'Use Gateway, send, swap or bridge USDC on Arc Mainnet, with fees shown in USDC first.' },
-  { n: '03', title: 'Confirm and keep the receipt', text: 'You sign every action. Each result comes with a receipt and an explorer link anyone can check.' },
+  { title: 'Connect', text: 'Use the wallet you already have. Your keys never leave it.' },
+  { title: 'Choose', text: 'Pick a tool: send, swap, bridge or move USDC through Gateway.' },
+  { title: 'Review', text: 'See the amount, the fee in USDC and the total before anything is sent.' },
+  { title: 'Sign', text: 'Confirm in your wallet. TRUSTORA cannot move funds without you.' },
+  { title: 'Confirm', text: 'Open the receipt and check the transaction on the Arc Explorer.' },
 ]
 
-const ORBIT: { icon: LucideIcon; angle: number }[] = [
-  { icon: ArrowLeftRight, angle: 0 },
-  { icon: Repeat, angle: 72 },
-  { icon: Network, angle: 144 },
-  { icon: FileCode2, angle: 216 },
-  { icon: History, angle: 288 },
+const GROUPS: Group[] = [
+  {
+    name: 'Payments',
+    blurb: 'Everyday USDC on Arc Mainnet.',
+    items: [
+      { icon: ArrowLeftRight, title: 'Send & Receive', text: 'Quick amounts, saved contacts, a full cost preview, a QR code and shareable payment requests.', to: '/send' },
+      { icon: Repeat, title: 'Circle Swap', text: 'Swap USDC, EURC and cirBTC with a live rate and a clear fee preview.', to: '/swap' },
+    ],
+  },
+  {
+    name: 'Cross-chain USDC',
+    blurb: 'Move native USDC to and from Arc.',
+    items: [
+      { icon: Layers, title: 'Circle Gateway', text: 'One USDC balance across chains. Deposit once, then settle it onto Arc Mainnet.', to: '/gateway' },
+      { icon: Network, title: 'CCTP Bridge', text: 'Initiate, Attestation, Complete: a clear three-step transfer with Circle CCTP.', to: '/bridge' },
+    ],
+  },
+  {
+    name: 'Receipts & contract',
+    blurb: 'Everything checkable afterwards.',
+    items: [
+      { icon: History, title: 'Transaction History', text: 'Every payment opens as a digital receipt with its hash, as a PDF if you need one.', to: '/history' },
+      { icon: FileCode2, title: 'Contract inspector', text: 'Read the payment contract, copy its address and open it on the Arc Explorer.', to: '/contract' },
+    ],
+  },
 ]
-
-function HeroEmblem() {
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[440px]" aria-hidden="true">
-      <div className="absolute inset-[8%] rounded-full" style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.12), rgba(34,211,238,0.04) 55%, transparent 72%)' }} />
-      <div className="absolute inset-[6%] rounded-full border" style={{ borderColor: 'rgba(255,255,255,0.18)' }} />
-      <div className="absolute inset-[22%] rounded-full border border-dashed" style={{ borderColor: 'rgba(34,211,238,0.22)' }} />
-      <div>
-        {ORBIT.map(({ icon: Icon, angle }) => (
-          <div key={angle} className="absolute left-1/2 top-1/2 size-0" style={{ transform: `rotate(${angle}deg) translateY(-min(38vw, 176px)) rotate(${-angle}deg)` }}>
-            <span className="glass flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl sm:size-12" style={{ color: '#94a3b8' }}>
-              <Icon className="size-5" />
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="absolute inset-[30%] flex items-center justify-center">
-        <BrandMark className="size-full" />
-      </div>
-    </div>
-  )
-}
 
 /** Public landing page shown to visitors who have not connected a wallet. */
 export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
   const contract = useContractStatus()
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  const contractLabel = contract === 'verified' ? 'Verified Contract' : 'Payment Contract'
+  const verified = contract === 'verified'
 
   return (
     <div className="min-h-dvh">
       <div className="relative z-10">
-        <header className="blur-surface sticky top-0 z-50 border-b" style={{ background: '#05070c', borderColor: 'var(--border)' }}>
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+        <header className="sticky top-0 z-50 border-b" style={{ background: 'var(--bg)', borderColor: 'var(--border)' }}>
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
             <Logo interactive={false} />
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <NetworkPill />
               <button type="button" onClick={() => onEnter()} className="ghost-btn hidden min-h-10 border px-4 text-sm font-semibold md:block">
                 Launch App
@@ -81,102 +78,100 @@ export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
         </header>
 
         <main>
-          <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
-            <div className="rise space-y-6">
-              <span className="chip chip-info">
-                <span className="live-dot size-1.5 rounded-full" style={{ background: 'var(--emerald)' }} />
-                Live on {NETWORK_NAME} · Chain {CHAIN_ID}
-              </span>
-              <h1 className="display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-                Unified USDC Payments &amp; Instant Cross-Chain Liquidity on{' '}
-                <span style={{ backgroundImage: 'linear-gradient(90deg, #2775ca, #22d3ee)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Arc</span>
-              </h1>
-              <p className="max-w-xl text-base sm:text-lg" style={{ color: 'var(--muted)' }}>
-                Send, receive, swap and bridge native USDC from your own wallet, built on Circle infrastructure. TRUSTORA is non-custodial: you sign every action, and it never holds your funds.
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <button type="button" onClick={() => onEnter()} className="cta flex min-h-12 items-center justify-center gap-2 px-7 text-base">
-                  Open Payment Workspace
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => onEnter('/contract')} className="ghost-btn flex min-h-12 items-center justify-center gap-2 border px-7 text-base font-semibold">
-                  Inspect Smart Contract
-                </button>
-              </div>
-            </div>
-            <div className="rise" style={{ '--i': 2 } as React.CSSProperties}>
-              <HeroEmblem />
+          <section className="mx-auto max-w-4xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pb-28 sm:pt-32">
+            <span className="chip chip-info">
+              {NETWORK_NAME} · Chain {CHAIN_ID}
+            </span>
+            <h1 className="display mt-8 text-balance text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl lg:text-[5.25rem]">USDC payments you can verify.</h1>
+            <p className="mx-auto mt-7 max-w-xl text-pretty text-base leading-relaxed sm:text-lg" style={{ color: 'var(--muted)' }}>
+              Send, swap and bridge native USDC on {NETWORK_NAME} from your own wallet. TRUSTORA is non-custodial: you sign every action, and every result comes with a receipt and an explorer link.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <button type="button" onClick={() => onEnter()} className="cta flex min-h-12 items-center justify-center gap-2 px-8 text-base">
+                Launch App
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => scrollTo('how')} className="ghost-btn min-h-12 border px-8 text-base font-semibold">
+                How it works
+              </button>
             </div>
           </section>
 
-          <section aria-label="Protocol metrics" className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-            <div className="grid gap-3 md:grid-cols-3">
-              <div className="glass rise p-5">
-                <p className="flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="size-5" style={{ color: 'var(--emerald)' }} aria-hidden="true" />100% Non-Custodial</p>
-                <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>Your wallet signs every action. TRUSTORA never holds your funds.</p>
-              </div>
-              <div className="glass rise p-5" style={{ '--i': 1 } as React.CSSProperties}>
-                <p className="flex items-center gap-2 text-lg font-semibold"><Zap className="size-5" style={{ color: 'var(--cyan)' }} aria-hidden="true" />Sub-Second Arc Settlement</p>
-                <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>Arc is built for sub-second finality, with USDC as the gas token.</p>
-              </div>
-              <div className="glass rise p-5" style={{ '--i': 2 } as React.CSSProperties}>
-                <p className="eyebrow">{contractLabel}</p>
-                {ROUTER_ADDRESS ? (
-                  <div className="mt-2 space-y-2">
-                    <AddressBadge address={ROUTER_ADDRESS} short />
-                    <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium underline underline-offset-2" style={{ color: 'var(--cyan)' }}>
-                      View on Arc Explorer <ExternalLink className="size-3" aria-hidden="true" />
-                    </a>
-                  </div>
-                ) : (
-                  <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>No payment contract is configured for this deployment.</p>
-                )}
-              </div>
-            </div>
-          </section>
-
-          <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6">
-            <p className="eyebrow">Core modules</p>
-            <h2 className="display mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">Five tools for moving USDC</h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map(({ icon: Icon, title, text, to }, i) => (
-                <button key={title} type="button" onClick={() => onEnter(to)} className="glass rise group flex flex-col items-start p-6 text-left transition-transform duration-200 ease-out hover:-translate-y-1" style={{ '--i': i } as React.CSSProperties}>
-                  <span className="flex size-11 items-center justify-center rounded-xl" style={{ background: 'rgba(34,211,238,0.14)', color: '#22d3ee' }}>
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="display mt-4 text-lg font-semibold">{title}</span>
-                  <span className="mt-1.5 text-sm" style={{ color: 'var(--muted)' }}>{text}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium" style={{ color: 'var(--cyan)' }}>
-                    Open
-                    <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6">
+          <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
             <p className="eyebrow">How it works</p>
-            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">Three steps from wallet to receipt</h2>
-            <ol className="mt-8 grid gap-4 md:grid-cols-3">
-              {STEPS.map((s) => (
-                <li key={s.n} className="glass p-6">
-                  <span className="display text-3xl font-bold" style={{ color: 'rgba(34,211,238,0.55)' }}>{s.n}</span>
-                  <h3 className="display mt-3 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-1.5 text-sm" style={{ color: 'var(--muted)' }}>{s.text}</p>
+            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">From wallet to receipt in five steps</h2>
+            <ol className="relative mt-10 space-y-8 md:grid md:grid-cols-5 md:gap-6 md:space-y-0">
+              <span className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-px md:left-[10%] md:right-[10%] md:top-[19px] md:h-px md:w-auto" style={{ background: 'var(--border)' }} aria-hidden="true" />
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="relative flex gap-4 md:flex-col md:items-center md:gap-3 md:text-center">
+                  <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-semibold tabular-nums" style={{ background: 'var(--card)', borderColor: 'rgba(59,130,246,0.5)', color: '#3b82f6' }}>
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="display text-base font-semibold">{s.title}</h3>
+                    <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>{s.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
           </section>
+
+          <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+            <p className="eyebrow">What you can do</p>
+            <h2 className="display mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">Three groups of tools, one wallet</h2>
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {GROUPS.map((g) => (
+                <article key={g.name} className="glass flex flex-col p-6">
+                  <h3 className="display text-xl font-semibold">{g.name}</h3>
+                  <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>{g.blurb}</p>
+                  <ul className="mt-5 space-y-2">
+                    {g.items.map(({ icon: Icon, title, text, to }) => (
+                      <li key={title}>
+                        <button type="button" onClick={() => onEnter(to)} className="group flex w-full gap-3 rounded-xl border p-3.5 text-left transition-colors duration-150 hover:bg-white/5" style={{ borderColor: 'var(--border)' }}>
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg" style={{ background: 'rgba(59,130,246,0.12)', color: '#3b82f6' }}>
+                            <Icon className="size-4" aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="flex items-center gap-1.5 text-sm font-semibold">
+                              {title}
+                              <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" style={{ color: 'var(--muted)' }} aria-hidden="true" />
+                            </span>
+                            <span className="mt-0.5 block text-xs" style={{ color: 'var(--muted)' }}>{text}</span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {ROUTER_ADDRESS && (
+            <section className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6 sm:pb-28" aria-label="Payment contract">
+              <div className="glass flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="eyebrow" style={verified ? { color: 'var(--gold)' } : undefined}>{verified ? 'Verified contract' : 'Payment contract'}</p>
+                  <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>The payment contract has no owner and takes no fees. Inspect it yourself.</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <AddressBadge address={ROUTER_ADDRESS} short />
+                  <a href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium underline underline-offset-2" style={{ color: 'var(--cyan)' }}>
+                    Arc Explorer <ExternalLink className="size-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </section>
+          )}
         </main>
 
-        <footer className="mt-8 border-t" style={{ borderColor: 'var(--border)' }}>
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs sm:flex-row sm:px-6" style={{ color: 'var(--subtle)' }}>
-            <span>TRUSTORA · Unified Trust · {NETWORK_NAME}. Payments are real and irreversible.</span>
-            <span className="flex items-center gap-4">
-              <button type="button" onClick={() => scrollTo('features')} className="underline-offset-2 hover:underline">Modules</button>
-              <a href={CHAIN.explorerBase} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Block explorer</a>
+        <footer className="border-t" style={{ borderColor: 'var(--border)' }}>
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-xs sm:flex-row sm:px-6" style={{ color: 'var(--subtle)' }}>
+            <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <Logo size="xs" interactive={false} />
+              <span>{NETWORK_NAME}. Payments are real and irreversible.</span>
             </span>
+            <a href={CHAIN.explorerBase} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Block explorer</a>
           </div>
         </footer>
       </div>

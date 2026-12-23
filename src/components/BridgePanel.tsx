@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAccount } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
-import { ConnectKitButton } from 'connectkit'
+import { ConnectKitButton } from '@/lib/connectModal'
 import { ArrowRight, ArrowRightLeft, Check, ExternalLink, Info, Loader2, TriangleAlert } from 'lucide-react'
 import type { BridgeResult } from '@circle-fin/app-kit'
 import { BridgeSteps, type BridgeStage } from '@/components/BridgeSteps'
@@ -163,7 +163,7 @@ export function BridgePanel() {
           {into ? (
             <select aria-label="Source chain" value={other} onChange={(e) => setOther(e.target.value as Exclude<BridgeChainName, 'Arc'>)} className="w-full rounded-lg bg-transparent py-1 text-sm font-semibold">
               {OTHERS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#0c101b]">
+                <option key={c.kit} value={c.kit} className="bg-[#0d1320]">
                   {c.label}
                 </option>
               ))}
@@ -182,7 +182,7 @@ export function BridgePanel() {
           ) : (
             <select aria-label="Destination chain" value={other} onChange={(e) => setOther(e.target.value as Exclude<BridgeChainName, 'Arc'>)} className="w-full rounded-lg bg-transparent py-1 text-right text-sm font-semibold">
               {OTHERS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#0c101b]">
+                <option key={c.kit} value={c.kit} className="bg-[#0d1320]">
                   {c.label}
                 </option>
               ))}
@@ -264,7 +264,7 @@ export function BridgePanel() {
       )}
 
       {result && (
-        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: result.state === 'success' ? 'rgba(52,211,153,0.3)' : 'rgba(245,158,11,0.4)' }} role="status">
+        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: result.state === 'success' ? 'rgba(45,212,191,0.3)' : 'rgba(245,158,11,0.4)' }} role="status">
           <p className="flex items-center gap-2 font-semibold" style={{ color: result.state === 'success' ? 'var(--emerald)' : 'var(--amber)' }}>
             {result.state === 'success' ? <Check className="size-4" aria-hidden="true" /> : <TriangleAlert className="size-4" aria-hidden="true" />}
             {result.state === 'success' ? `Bridge complete: ${result.amount} USDC` : `Bridge stopped${failed ? ` at the ${failed.name} step` : ''}`}
@@ -276,7 +276,7 @@ export function BridgePanel() {
                 <span className="flex items-center gap-2">
                   <span style={{ color: s.state === 'success' ? 'var(--emerald)' : s.state === 'error' ? 'var(--danger)' : 'var(--muted)' }}>{s.state}</span>
                   {s.explorerUrl && (
-                    <a href={s.explorerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#22d3ee' }}>
+                    <a href={s.explorerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#2dd4bf' }}>
                       View <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   )}

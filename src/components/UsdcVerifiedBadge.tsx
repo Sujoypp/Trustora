@@ -6,7 +6,7 @@ import { NETWORK_NAME, USDC_ADDRESS } from '@/lib/trustora'
 export function UsdcVerifiedBadge() {
   const state = useUsdcVerified()
   const ok = state === 'verified'
-  const color = ok ? 'var(--emerald)' : state === 'checking' ? 'var(--muted)' : 'var(--amber)'
+  const color = ok ? 'var(--gold)' : state === 'checking' ? 'var(--muted)' : 'var(--amber)'
   const Icon = ok ? BadgeCheck : state === 'checking' ? Loader2 : CircleAlert
 
   return (

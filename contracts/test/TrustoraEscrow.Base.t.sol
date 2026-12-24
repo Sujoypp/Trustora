@@ -4,98 +4,73 @@ pragma solidity ^0.8.20;
 import {Test} from "forge-std/Test.sol";
 import {TrustoraEscrow} from "../TrustoraEscrow.sol";
 
-interface ITok {
-    function mint(address, uint256) external;
-    function approve(address, uint256) external returns (bool);
-    function balanceOf(address) external view returns (uint256);
-}
-
-interface IHook {
-    function onTokenHook(address who, uint256 amount) external;
-}
-
-/// @dev Standard 6-decimal ERC-20 that also tracks per-address totals sent / received.
-contract MockToken {
+/// @dev Standard 6-decimal ERC-20 mock (returns bool). Base class for the variants.
+contract MockERC20 {
+    string public name = "Mock USDC";
+    string public symbol = "mUSDC";
     uint8 public constant decimals = 6;
     uint256 public totalSupply;
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;
-    mapping(address => uint256) public sent;
-    mapping(address => uint256) public received;
 
-    function mint(address to, uint256 a) public virtual {
-        balanceOf[to] += a;
-        totalSupply += a;
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    function mint(address to, uint256 amount) external {
+        balanceOf[to] += amount;
+        totalSupply += amount;
+        emit Transfer(address(0), to, amount);
     }
 
-    function approve(address s, uint256 a) public virtual returns (bool) {
-        allowance[msg.sender][s] = a;
+    function approve(address spender, uint256 amount) external returns (bool) {
+        allowance[msg.sender][spender] = amount;
+        emit Approval(msg.sender, spender, amount);
         return true;
     }
 
-    function transfer(address to, uint256 a) public virtual returns (bool) {
-        _move(msg.sender, to, a);
+    function transfer(address to, uint256 amount) external virtual returns (bool) {
+        _move(msg.sender, to, amount);
         return true;
     }
 
-    function transferFrom(address f, address t, uint256 a) public virtual returns (bool) {
-        _spendAllowance(f, a);
-        _move(f, t, a);
+    function transferFrom(address from, address to, uint256 amount) external virtual returns (bool) {
+        _spend(from, amount);
+        _move(from, to, amount);
         return true;
     }
 
-    function _spendAllowance(address f, uint256 a) internal {
-        uint256 al = allowance[f][msg.sender];
-        if (al != type(uint256).max) {
-            require(al >= a, "allowance");
-            allowance[f][msg.sender] = al - a;
+    function _spend(address from, uint256 amount) internal {
+        uint256 a = allowance[from][msg.sender];
+        if (a != type(uint256).max) {
+            require(a >= amount, "allowance");
+            allowance[from][msg.sender] = a - amount;
         }
     }
 
-    function _move(address f, address t, uint256 a) internal virtual {
-        require(balanceOf[f] >= a, "balance");
-        balanceOf[f] -= a;
-        balanceOf[t] += a;
-        sent[f] += a;
-        received[t] += a;
+    function _move(address from, address to, uint256 amount) internal virtual {
+        require(balanceOf[from] >= amount, "balance");
+        balanceOf[from] -= amount;
+        balanceOf[to] += amount;
+        emit Transfer(from, to, amount);
     }
 }
 
-/// @dev USDT-style token: transfer / transferFrom return no data at all.
-contract NoReturnToken {
-    uint8 public constant decimals = 6;
-    mapping(address => uint256) public balanceOf;
-    mapping(address => mapping(address => uint256)) public allowance;
-
-    function mint(address to, uint256 a) external {
-        balanceOf[to] += a;
+/// @dev transfer / transferFrom return NO data (USDT style).
+contract NoReturnERC20 is MockERC20 {
+    function transfer(address to, uint256 amount) external override returns (bool) {
+        _move(msg.sender, to, amount);
+        assembly { return(0, 0) }
     }
 
-    function approve(address s, uint256 a) external returns (bool) {
-        allowance[msg.sender][s] = a;
-        return true;
-    }
-
-    function transfer(address to, uint256 a) external {
-        require(balanceOf[msg.sender] >= a, "balance");
-        balanceOf[msg.sender] -= a;
-        balanceOf[to] += a;
-    }
-
-    function transferFrom(address f, address t, uint256 a) external {
-        uint256 al = allowance[f][msg.sender];
-        if (al != type(uint256).max) {
-            require(al >= a, "allowance");
-            allowance[f][msg.sender] = al - a;
-        }
-        require(balanceOf[f] >= a, "balance");
-        balanceOf[f] -= a;
-        balanceOf[t] += a;
+    function transferFrom(address from, address to, uint256 amount) external override returns (bool) {
+        _spend(from, amount);
+        _move(from, to, amount);
+        assembly { return(0, 0) }
     }
 }
 
-/// @dev Returns false (without moving funds) when the matching flag is set.
-contract ReturnFalseToken is MockToken {
+/// @dev transfer / transferFrom return false (without reverting or moving funds) when the flag is set.
+contract FalseERC20 is MockERC20 {
     bool public failTransfer;
     bool public failTransferFrom;
 
@@ -104,234 +79,247 @@ contract ReturnFalseToken is MockToken {
         failTransferFrom = tf;
     }
 
-    function transfer(address to, uint256 a) public override returns (bool) {
+    function transfer(address to, uint256 amount) external override returns (bool) {
         if (failTransfer) return false;
-        return super.transfer(to, a);
+        _move(msg.sender, to, amount);
+        return true;
     }
 
-    function transferFrom(address f, address t, uint256 a) public override returns (bool) {
+    function transferFrom(address from, address to, uint256 amount) external override returns (bool) {
         if (failTransferFrom) return false;
-        return super.transferFrom(f, t, a);
-    }
-}
-
-/// @dev Burns 1% of every transferFrom, so the recipient receives less than requested.
-contract FeeToken is MockToken {
-    function transferFrom(address f, address t, uint256 a) public override returns (bool) {
-        _spendAllowance(f, a);
-        uint256 fee = a / 100;
-        _move(f, t, a - fee);
-        balanceOf[f] -= fee;
-        totalSupply -= fee;
+        _spend(from, amount);
+        _move(from, to, amount);
         return true;
     }
 }
 
-/// @dev Blocklist on recipients + global pause. Both make transfers revert.
-contract BlocklistToken is MockToken {
+/// @dev Returns a configurable word from transfer (e.g. 2 -> not canonical true).
+contract WeirdReturnERC20 is MockERC20 {
+    uint256 public word = 2;
+
+    function setWord(uint256 w) external {
+        word = w;
+    }
+
+    function transfer(address to, uint256 amount) external override returns (bool) {
+        _move(msg.sender, to, amount);
+        uint256 w = word;
+        assembly { mstore(0, w) return(0, 32) }
+    }
+
+    function transferFrom(address from, address to, uint256 amount) external override returns (bool) {
+        _spend(from, amount);
+        _move(from, to, amount);
+        uint256 w = word;
+        assembly { mstore(0, w) return(0, 32) }
+    }
+}
+
+/// @dev Burns feeBps of every transfer (recipient receives less than requested).
+contract FeeERC20 is MockERC20 {
+    uint256 public feeBps = 100;
+
+    function setFee(uint256 bps) external {
+        feeBps = bps;
+    }
+
+    function _move(address from, address to, uint256 amount) internal override {
+        require(balanceOf[from] >= amount, "balance");
+        uint256 fee = (amount * feeBps) / 10_000;
+        balanceOf[from] -= amount;
+        balanceOf[to] += amount - fee;
+        totalSupply -= fee;
+        emit Transfer(from, to, amount - fee);
+    }
+}
+
+/// @dev Per-address blocklist (blocked sender or receiver reverts) and a global pause.
+contract BlocklistERC20 is MockERC20 {
     mapping(address => bool) public blocked;
     bool public paused;
 
-    function setBlocked(address a, bool b) external {
-        blocked[a] = b;
+    function setBlocked(address who, bool b) external {
+        blocked[who] = b;
     }
 
     function setPaused(bool p) external {
         paused = p;
     }
 
-    function _move(address f, address t, uint256 a) internal override {
+    function _move(address from, address to, uint256 amount) internal virtual override {
         require(!paused, "paused");
-        require(!blocked[t], "blocked");
-        super._move(f, t, a);
+        require(!blocked[from] && !blocked[to], "blocked");
+        super._move(from, to, amount);
     }
 }
 
-/// @dev Calls IHook(who).onTokenHook after transfers when `who` is a contract (ERC-777 style).
-contract ReentrantToken is MockToken {
-    bool public hooksOn;
-    mapping(address => bool) public blocked;
+/// @dev Blocklist token that, once armed, makes ONE low-level call into a target from inside
+/// transfer/transferFrom (before moving funds). It also can act as an arbitrary caller via exec(),
+/// so the token itself can be a buyer or seller and attempt a genuine reentrancy.
+contract ReentrantERC20 is BlocklistERC20 {
+    bool public armed;
+    bool public fired;
+    bool public lastOk;
+    bytes public lastRet;
+    address public hookTarget;
+    bytes public hookPayload;
 
-    function setHooks(bool b) external {
-        hooksOn = b;
+    function arm(address target, bytes calldata payload) external {
+        armed = true;
+        fired = false;
+        hookTarget = target;
+        hookPayload = payload;
     }
 
-    function setBlocked(address a, bool b) external {
-        blocked[a] = b;
+    function disarm() external {
+        armed = false;
     }
 
-    function transfer(address to, uint256 a) public override returns (bool) {
-        require(!blocked[to], "blocked");
-        bool ok = super.transfer(to, a);
-        _hook(to, a);
-        return ok;
+    function forceApprove(address owner, address spender, uint256 amount) external {
+        allowance[owner][spender] = amount;
     }
 
-    function transferFrom(address f, address t, uint256 a) public override returns (bool) {
-        bool ok = super.transferFrom(f, t, a);
-        _hook(f, a);
-        return ok;
+    function exec(address target, bytes calldata data) external returns (bool ok, bytes memory ret) {
+        (ok, ret) = target.call(data);
     }
 
-    function _hook(address who, uint256 a) internal {
-        if (hooksOn && who.code.length > 0) IHook(who).onTokenHook(who, a);
-    }
-}
-
-/// @dev Contract counterparty: performs arbitrary calls and re-enters once from the token hook.
-contract Attacker is IHook {
-    address public target;
-    bytes public payload;
-    bool public attempted;
-    bool public ok;
-    bytes public ret;
-
-    function arm(address t, bytes calldata p) external {
-        target = t;
-        payload = p;
-        attempted = false;
-        ok = false;
-        delete ret;
-    }
-
-    function exec(address t, bytes calldata d) external returns (bool s, bytes memory r) {
-        (s, r) = t.call(d);
-    }
-
-    function onTokenHook(address, uint256) external override {
-        if (target == address(0) || attempted) return;
-        attempted = true;
-        (ok, ret) = target.call(payload);
-    }
-
-    function retSelector() external view returns (bytes4 s) {
-        bytes memory r = ret;
-        if (r.length < 4) return bytes4(0);
-        assembly {
-            s := mload(add(r, 32))
+    function lastSelector() external view returns (bytes4 s) {
+        bytes memory r = lastRet;
+        if (r.length >= 4) {
+            assembly { s := mload(add(r, 32)) }
         }
     }
+
+    function _hook() internal {
+        if (armed) {
+            armed = false;
+            fired = true;
+            (lastOk, lastRet) = hookTarget.call(hookPayload);
+        }
+    }
+
+    function transfer(address to, uint256 amount) external override returns (bool) {
+        _hook();
+        _move(msg.sender, to, amount);
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 amount) external override returns (bool) {
+        _hook();
+        _spend(from, amount);
+        _move(from, to, amount);
+        return true;
+    }
 }
 
-abstract contract TrustoraEscrowTestBase is Test {
-    uint256 internal constant AMT = 100e6;
-    uint256 internal constant DUE = 10 days;
-    uint256 internal constant T0 = 1_700_000_000;
-    uint256 internal constant REVIEW = 7 days;
-    uint256 internal constant GRACE = 7 days;
-    uint256 internal constant TIMEOUT = 30 days;
-    string internal constant TITLE = "Website build";
+/// @dev Plain contract used as a (legitimate) contract seller.
+contract DummyContract {}
 
+abstract contract EscrowBase is Test {
     TrustoraEscrow internal escrow;
-    MockToken internal usdc; // only valid for tests using the default token
-    address internal tokenAddr;
+    MockERC20 internal token;
 
-    address internal payer = makeAddr("payer");
-    address internal payee = makeAddr("payee");
-    address internal arbiter = makeAddr("arbiter");
-    address internal other = makeAddr("other");
+    address internal buyer = makeAddr("buyer");
+    address internal seller = makeAddr("seller");
     address internal stranger = makeAddr("stranger");
-    address[] internal actors;
+    address internal other = makeAddr("other");
+
+    uint256 internal constant T0 = 1_700_000_000;
+    uint256 internal constant GRACE = 7 days;
+    uint128 internal constant AMT = 100e6;
 
     function setUp() public virtual {
         vm.warp(T0);
-        usdc = new MockToken();
-        _use(address(usdc));
+        token = new MockERC20();
+        escrow = new TrustoraEscrow(address(token));
+        _fund(token, escrow, buyer, 1_000_000e6);
     }
 
-    /// @dev Deploys a fresh escrow against `tok` and funds / approves the payer.
-    function _use(address tok) internal {
-        tokenAddr = tok;
-        escrow = new TrustoraEscrow(tok);
-        ITok(tok).mint(payer, 1_000_000e6);
-        vm.prank(payer);
-        ITok(tok).approve(address(escrow), type(uint256).max);
-        delete actors;
-        actors.push(payer);
-        actors.push(payee);
-        actors.push(arbiter);
-        actors.push(other);
-        actors.push(stranger);
+    // ---------------------------------------------------------------- fixtures
+
+    function _fund(MockERC20 t, TrustoraEscrow e, address who, uint256 amt) internal {
+        t.mint(who, amt);
+        vm.prank(who);
+        t.approve(address(e), type(uint256).max);
     }
 
-    // ---------------------------------------------------------------- builders
+    function _amt(uint256 i) internal pure returns (uint128) {
+        return uint128(AMT * (i + 1));
+    }
 
-    function _amts(uint256 n, uint128 amt) internal pure returns (uint128[] memory a) {
+    function _due(uint256 i) internal pure returns (uint64) {
+        return uint64(T0 + 10 days * (i + 1));
+    }
+
+    function _total(uint256 n) internal pure returns (uint256 t) {
+        for (uint256 i; i < n; ++i) t += _amt(i);
+    }
+
+    function _arrays(uint256 n) internal pure returns (string[] memory d, uint128[] memory a, uint64[] memory t) {
+        d = new string[](n);
         a = new uint128[](n);
-        for (uint256 i; i < n; ++i) a[i] = amt;
-    }
-
-    function _build(uint128[] memory amts, uint64 due) internal pure returns (string[] memory d, uint64[] memory t) {
-        d = new string[](amts.length);
-        t = new uint64[](amts.length);
-        for (uint256 i; i < amts.length; ++i) {
-            d[i] = "Milestone";
-            t[i] = due;
+        t = new uint64[](n);
+        for (uint256 i; i < n; ++i) {
+            d[i] = "milestone";
+            a[i] = _amt(i);
+            t[i] = _due(i);
         }
     }
 
-    function _createFull(address from, address to, address arb, uint128[] memory amts) internal returns (uint256 id) {
-        (string[] memory d, uint64[] memory t) = _build(amts, uint64(block.timestamp + DUE));
+    function _str(uint256 n) internal pure returns (string memory) {
+        return string(new bytes(n) /* zero bytes: length is what matters */);
+    }
+
+    function _createOn(TrustoraEscrow e, address from, address to, uint256 n) internal returns (uint256 id) {
+        (string[] memory d, uint128[] memory a, uint64[] memory t) = _arrays(n);
         vm.prank(from);
-        id = escrow.create(to, arb, TITLE, d, amts, t);
+        id = e.createDeal(to, "Deal", d, a, t);
     }
 
-    function _create(address arb, uint256 n) internal returns (uint256) {
-        return _createFull(payer, payee, arb, _amts(n, uint128(AMT)));
+    function _create(uint256 n) internal returns (uint256) {
+        return _createOn(escrow, buyer, seller, n);
     }
 
-    function _createAccepted(address arb, uint256 n) internal returns (uint256 id) {
-        id = _create(arb, n);
+    function _createAccepted(uint256 n) internal returns (uint256 id) {
+        id = _create(n);
         _accept(id);
     }
 
-    /// @dev Two-milestone accepted agreement with milestone 0 submitted.
-    function _toSubmitted(address arb) internal returns (uint256 id) {
-        id = _createAccepted(arb, 2);
-        _submit(id, 0);
-    }
-
-    /// @dev Two-milestone accepted agreement with milestone 0 disputed by the payer.
-    function _toDisputed(address arb) internal returns (uint256 id) {
-        id = _toSubmitted(arb);
-        _disputeBy(payer, id, 0);
-    }
-
-    // ----------------------------------------------------------------- actions
+    // ------------------------------------------------------------ actor calls
 
     function _accept(uint256 id) internal {
-        vm.prank(payee);
-        escrow.accept(id);
+        vm.prank(seller);
+        escrow.acceptDeal(id);
     }
 
-    function _submit(uint256 id, uint256 i) internal {
-        vm.prank(payee);
-        escrow.submit(id, i, "ipfs://deliverable", keccak256("deliverable"));
+    function _deliver(uint256 id, uint256 i) internal {
+        vm.prank(seller);
+        escrow.markDelivered(id, i, "ipfs://work");
     }
 
-    function _approve(uint256 id, uint256 i) internal {
-        vm.prank(payer);
-        escrow.approve(id, i);
+    function _release(uint256 id, uint256 i) internal {
+        vm.prank(buyer);
+        escrow.releasePayment(id, i);
     }
 
-    function _changes(uint256 id, uint256 i) internal {
-        vm.prank(payer);
-        escrow.requestChanges(id, i, "please fix");
+    function _request(uint256 id, uint256 i) internal {
+        vm.prank(buyer);
+        escrow.requestRefund(id, i, "not good");
     }
 
-    function _disputeBy(address who, uint256 id, uint256 i) internal {
-        vm.prank(who);
-        escrow.dispute(id, i);
+    function _approveRefund(uint256 id, uint256 i) internal {
+        vm.prank(seller);
+        escrow.approveRefund(id, i);
     }
 
-    function _refundBy(address who, uint256 id, uint256 i) internal {
-        vm.prank(who);
-        escrow.refund(id, i);
+    function _reclaim(uint256 id, uint256 i) internal {
+        vm.prank(buyer);
+        escrow.reclaimOverdue(id, i);
     }
 
-    // ------------------------------------------------------------------- views
+    // ---------------------------------------------------------------- readers
 
-    function _m(uint256 id, uint256 i) internal view returns (TrustoraEscrow.Milestone memory) {
+    function _ms(uint256 id, uint256 i) internal view returns (TrustoraEscrow.Milestone memory) {
         return escrow.getMilestones(id)[i];
     }
 
@@ -339,28 +327,11 @@ abstract contract TrustoraEscrowTestBase is Test {
         return escrow.getMilestones(id)[i].status;
     }
 
-    function _bal(address a) internal view returns (uint256) {
-        return ITok(tokenAddr).balanceOf(a);
+    function _bal(address who) internal view returns (uint256) {
+        return token.balanceOf(who);
     }
 
-    function _outstanding() internal view returns (uint256 s) {
-        for (uint256 id = 1; id < escrow.nextId(); ++id) {
-            TrustoraEscrow.Milestone[] memory ms = escrow.getMilestones(id);
-            for (uint256 i; i < ms.length; ++i) {
-                TrustoraEscrow.Status st = ms[i].status;
-                if (
-                    st == TrustoraEscrow.Status.Funded || st == TrustoraEscrow.Status.Submitted
-                        || st == TrustoraEscrow.Status.Disputed
-                ) s += ms[i].amount;
-            }
-        }
-    }
-
-    function _claimableSum() internal view returns (uint256 s) {
-        for (uint256 i; i < actors.length; ++i) s += escrow.claimable(actors[i]);
-    }
-
-    function _assertSolvent() internal view {
-        assertEq(_bal(address(escrow)), _outstanding() + _claimableSum(), "escrow balance != liabilities");
+    function _revertSel(bytes4 sel) internal {
+        vm.expectRevert(sel);
     }
 }

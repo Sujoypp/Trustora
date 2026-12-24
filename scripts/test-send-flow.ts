@@ -78,7 +78,7 @@ const after1 = await nat(ACCT1)
 check(after1 - before1 === parseUnits('2.5', 18), 'native payment: recipient received exactly 2.5 USDC (native view) onchain')
 check(/Confirmed|confirmed/i.test(text()) && /0x[0-9a-f]{8}/i.test(text()), 'receipt opens with Confirmed and a transaction hash')
 click(btn('Back')); await wait(500)
-navigate('/history', { replace: true }); await wait(1500)
+navigate('/activity', { replace: true }); await wait(1500)
 check(text().includes('2.50') || text().includes('2.5'), 'history lists the new payment right away')
 
 // ---- ERC-20 rail send (approve + send)

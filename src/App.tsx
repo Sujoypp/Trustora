@@ -7,7 +7,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Header } from '@/components/Header'
 import { Sidebar } from '@/components/Sidebar'
 import { PageSkeleton } from '@/components/states'
-import { DashboardPage } from '@/pages/DashboardPage'
+import { OverviewPage } from '@/pages/OverviewPage'
 import { LandingPage } from '@/pages/LandingPage'
 import { useUsdcBalance } from '@/hooks/useUsdcBalance'
 import { usePaymentHistory } from '@/hooks/usePaymentHistory'
@@ -18,12 +18,16 @@ import { usePrefs } from '@/lib/prefs'
 import {
   loadBridge,
   loadContract,
+  loadDeals,
+  loadEscrow,
   loadExchange,
-  loadGateway,
   loadHistory,
+  loadPassport,
   loadReceipt,
   loadSettings,
   loadSwap,
+  loadTrustScore,
+  loadWallet,
   prefetchAllRoutes,
 } from '@/lib/prefetch'
 import { useGatewayLog } from '@/lib/gatewayLog'
@@ -31,25 +35,33 @@ import { navigate, useRoute } from '@/lib/router'
 import { matchRoute } from '@/lib/routes'
 import { CHAIN_ID, ROUTER_ADDRESS, type ReceiptData } from '@/lib/trustora'
 
-// Only the Dashboard ships in the first bundle; every other screen is preloaded while the browser is idle.
+// Only the Overview ships in the first bundle; every other screen is preloaded while the browser is idle.
 const ExchangePage = lazy(loadExchange)
 const ReceiptModal = lazy(loadReceipt)
 const ContractPage = lazy(loadContract)
 const SwapPage = lazy(loadSwap)
-const GatewayPage = lazy(loadGateway)
+const WalletPage = lazy(loadWallet)
+const EscrowPage = lazy(loadEscrow)
+const DealsPage = lazy(loadDeals)
+const TrustScorePage = lazy(loadTrustScore)
+const PassportPage = lazy(loadPassport)
 const BridgePage = lazy(loadBridge)
 const HistoryPage = lazy(loadHistory)
 const SettingsPage = lazy(loadSettings)
 
 const PAGES: Record<string, () => ReactElement> = {
-  '/': () => <DashboardPage />,
+  '/': () => <OverviewPage />,
+  '/wallet': () => <WalletPage />,
+  '/escrow': () => <EscrowPage />,
+  '/deals': () => <DealsPage />,
+  '/trust-score': () => <TrustScorePage />,
+  '/passport': () => <PassportPage />,
   '/send': () => <ExchangePage />,
   '/receive': () => <ExchangePage />,
-  '/gateway': () => <GatewayPage />,
   '/swap': () => <SwapPage />,
   '/bridge': () => <BridgePage />,
   '/contract': () => <ContractPage />,
-  '/history': () => <HistoryPage />,
+  '/activity': () => <HistoryPage />,
   '/settings': () => <SettingsPage />,
 }
 
@@ -190,7 +202,7 @@ export default function App() {
         <Header />
         <Sidebar />
 
-        <main className="mx-auto max-w-[1240px] px-4 pb-28 pt-[88px] sm:px-6 md:pb-12 md:pl-[96px] lg:pl-[272px]">
+        <main className="mx-auto max-w-[1240px] px-5 pb-28 pt-[96px] sm:px-8 md:pb-16 md:pl-[96px] lg:pl-[272px]">
           <ConnectionStatus />
           <ErrorBoundary resetKey={pageKey}>
             <div key={pageKey} className="anim-enter">

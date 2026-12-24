@@ -1,42 +1,49 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeftRight, FileCode2, Layers, History, LayoutGrid, MoreHorizontal, Network, Repeat, Settings, X, type LucideIcon } from 'lucide-react'
+import { Activity, Fingerprint, Handshake, LayoutGrid, ListChecks, MoreHorizontal, Settings, ShieldCheck, Wallet, X, type LucideIcon } from 'lucide-react'
 import { BrandMark } from '@/components/Logo'
 import { prefetchRoute } from '@/lib/prefetch'
 import { navigate, useRoute } from '@/lib/router'
-import { matchRoute, type NavId } from '@/lib/routes'
+import { matchRoute, menuItemFor, type NavId } from '@/lib/routes'
 
 interface Item {
   id: NavId
   label: string
+  /** One short word for the phone tab bar. */
+  short: string
   to: string
   icon: LucideIcon
 }
 
 const GROUPS: { title: string; items: Item[] }[] = [
-  { title: 'Overview', items: [{ id: 'dashboard', label: 'Dashboard', to: '/', icon: LayoutGrid }] },
   {
-    title: 'Pay',
+    title: 'Home',
     items: [
-      { id: 'gateway', label: 'Circle Gateway', to: '/gateway', icon: Layers },
-      { id: 'send', label: 'Send & Receive', to: '/send', icon: ArrowLeftRight },
-      { id: 'swap', label: 'Circle Swap', to: '/swap', icon: Repeat },
-      { id: 'bridge', label: 'CCTP Bridge', to: '/bridge', icon: Network },
+      { id: 'overview', label: 'Overview', short: 'Overview', to: '/', icon: LayoutGrid },
+      { id: 'wallet', label: 'Wallet', short: 'Wallet', to: '/wallet', icon: Wallet },
     ],
   },
   {
-    title: 'Records',
+    title: 'Escrow',
     items: [
-      { id: 'contract', label: 'Smart Contract', to: '/contract', icon: FileCode2 },
-      { id: 'history', label: 'Transaction History', to: '/history', icon: History },
+      { id: 'escrow', label: 'Escrow', short: 'Escrow', to: '/escrow', icon: Handshake },
+      { id: 'deals', label: 'My Deals', short: 'Deals', to: '/deals', icon: ListChecks },
     ],
   },
+  {
+    title: 'Reputation',
+    items: [
+      { id: 'trustScore', label: 'Trust Score', short: 'Score', to: '/trust-score', icon: ShieldCheck },
+      { id: 'passport', label: 'Trust Passport', short: 'Passport', to: '/passport', icon: Fingerprint },
+    ],
+  },
+  { title: 'Records', items: [{ id: 'activity', label: 'Activity', short: 'Activity', to: '/activity', icon: Activity }] },
 ]
 
-const SETTINGS: Item = { id: 'settings', label: 'Settings', to: '/settings', icon: Settings }
+const SETTINGS: Item = { id: 'settings', label: 'Settings', short: 'Settings', to: '/settings', icon: Settings }
 const ALL = [...GROUPS.flatMap((g) => g.items), SETTINGS]
 const TABS: Item[] = [ALL[0], ALL[1], ALL[2], ALL[3]]
 
-const isActive = (current: NavId | undefined, item: Item) => current === item.id || (item.id === 'send' && current === 'receive')
+const isActive = (current: NavId | undefined, item: Item) => menuItemFor(current) === item.id
 
 function SideLink({ item, active }: { item: Item; active: boolean }) {
   const Icon = item.icon
@@ -49,9 +56,9 @@ function SideLink({ item, active }: { item: Item; active: boolean }) {
       aria-label={item.label}
       aria-current={active ? 'page' : undefined}
       title={item.label}
-      className="group relative flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 lg:px-3.5"
+      className="group relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 hover:bg-white/5 lg:px-3.5"
       style={{
-        background: active ? 'linear-gradient(90deg, rgba(45,212,191,0.1), rgba(45,212,191,0.03))' : undefined,
+        background: active ? 'rgba(59, 130, 246, 0.14)' : undefined,
         color: active ? 'var(--ink)' : 'var(--muted)',
       }}
     >
@@ -76,7 +83,7 @@ function TabButton({ item, active }: { item: Item; active: boolean }) {
       <span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150" style={{ background: active ? 'rgba(45,212,191,0.22)' : undefined }}>
         <Icon className="size-5" strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
       </span>
-      {item.label.split(' ')[0]}
+      {item.short}
     </button>
   )
 }
@@ -107,7 +114,7 @@ export function Sidebar() {
       <nav
         aria-label="Main"
         className="thin-scroll fixed bottom-0 left-0 top-16 z-30 hidden w-[72px] flex-col gap-4 overflow-y-auto border-r px-2.5 py-4 md:flex lg:w-[248px] lg:px-3"
-        style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
+        style={{ borderColor: 'var(--border)', background: '#070b14' }}
       >
         {GROUPS.map((g) => (
           <div key={g.title} className="space-y-1">
@@ -137,7 +144,7 @@ export function Sidebar() {
 
       {more && (
         <div className="anim-enter fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="All screens">
-          <button type="button" className="blur-surface absolute inset-0 cursor-default" style={{ background: 'rgba(255,255,255, 0.75)' }} onClick={() => setMore(false)} aria-label="Close menu" tabIndex={-1} />
+          <button type="button" className="blur-surface absolute inset-0 cursor-default" style={{ background: 'rgba(2, 4, 8, 0.72)' }} onClick={() => setMore(false)} aria-label="Close menu" tabIndex={-1} />
           <div className="sheet-in glass absolute inset-x-0 bottom-0 max-h-[82dvh] overflow-y-auto rounded-b-none p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" style={{ borderRadius: '24px 24px 0 0' }}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="display flex items-center gap-2.5 text-lg font-semibold"><BrandMark className="size-8" />All screens</h2>

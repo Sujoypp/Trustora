@@ -154,7 +154,7 @@ export function SwapPanel() {
         </div>
       )}
 
-      <div className="glass-inner p-4">
+      <div className="glass-inner p-5">
         <div className="flex items-center justify-between gap-3">
           <label htmlFor="swap-amount" className="eyebrow">
             You pay
@@ -212,7 +212,7 @@ export function SwapPanel() {
         </button>
       </div>
 
-      <div className="glass-inner p-4">
+      <div className="glass-inner p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="eyebrow">You receive (estimate)</span>
           <select aria-label="Token to receive" value={to} onChange={(e) => pick('to', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">

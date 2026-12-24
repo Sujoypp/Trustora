@@ -210,7 +210,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
           </p>
         </div>
 
-        <div className="glass-inner rounded-2xl p-4">
+        <div className="glass-inner rounded-2xl p-5">
           <div className="flex items-center gap-3">
             <input
               inputMode="decimal"

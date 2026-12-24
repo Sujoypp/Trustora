@@ -64,16 +64,17 @@ interface Props {
 export function PageHeader({ actions, title, subtitle }: Props) {
   const route = useRoute()
   const def = matchRoute(route.path)
-  // Say "Dashboard" only when Back really lands there.
-  const toDashboard = route.from === '/' || (route.idx === 0 && def !== undefined && parentPath(def) === '/')
+  // Name the screen Back really lands on, and say plain "Back" when it returns to wherever you came from.
+  const parent = def ? [...def.crumbs].reverse().find((c) => c.to) : undefined
+  const backLabel = parent && (route.from === parent.to || (route.idx === 0 && def !== undefined && parentPath(def) === parent.to)) ? `Back to ${parent.label}` : 'Back'
   return (
     <>
       {/* Direct child of the page container so it stays pinned under the top bar while the page scrolls. */}
       <div className="blur-surface sticky top-16 z-20 -mx-1 flex flex-wrap items-center gap-x-4 gap-y-3 px-1 py-2" style={{ background: '#05070c' }}>
-        <BackButton onClick={() => goBack(def ? parentPath(def) : '/')} label={toDashboard ? 'Back to Dashboard' : 'Back'} />
+        <BackButton onClick={() => goBack(def ? parentPath(def) : '/')} label={backLabel} />
         <Breadcrumbs />
       </div>
-      <div className="mb-6 mt-3 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-8 mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="display text-balance text-2xl font-semibold sm:text-[1.75rem]">{title ?? def?.title}</h1>
           <p className="mt-1 max-w-xl text-pretty text-sm" style={{ color: 'var(--muted)' }}>

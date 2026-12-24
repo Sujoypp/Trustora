@@ -191,7 +191,7 @@ export function BridgePanel() {
         </div>
       </div>
 
-      <div className="glass-inner p-4">
+      <div className="glass-inner p-5">
         <label htmlFor="bridge-amount" className="eyebrow">
           Amount (USDC)
         </label>

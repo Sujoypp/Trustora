@@ -1,5 +1,6 @@
-import { ArrowRight, ExternalLink, type LucideIcon, ArrowLeftRight, FileCode2, History, Layers, Network, Repeat } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, ExternalLink, Fingerprint, Handshake, Layers, ListChecks, ShieldCheck, Wallet, type LucideIcon } from 'lucide-react'
 import { AddressBadge } from '@/components/AddressBadge'
+import { ComingSoon } from '@/components/ComingSoon'
 import { Logo } from '@/components/Logo'
 import { NetworkPill } from '@/components/NetworkPill'
 import { WalletMenu } from '@/components/WalletMenu'
@@ -22,35 +23,35 @@ interface Group {
 
 const STEPS = [
   { title: 'Connect', text: 'Use the wallet you already have. Your keys never leave it.' },
-  { title: 'Choose', text: 'Pick a tool: send, swap, bridge or move USDC through Gateway.' },
-  { title: 'Review', text: 'See the amount, the fee in USDC and the total before anything is sent.' },
-  { title: 'Sign', text: 'Confirm in your wallet. TRUSTORA cannot move funds without you.' },
-  { title: 'Confirm', text: 'Open the receipt and check the transaction on the Arc Explorer.' },
+  { title: 'Create', text: 'Set the milestones, the amounts and the deadlines. The USDC is locked in escrow.' },
+  { title: 'Deliver', text: 'The seller accepts, does the work and adds a link to each delivery.' },
+  { title: 'Release', text: 'Only the buyer releases payment. A refund can be requested at any time.' },
+  { title: 'Build trust', text: 'Completed deals add to a public Trust Score you can show anyone.' },
 ]
 
 const GROUPS: Group[] = [
   {
-    name: 'Payments',
-    blurb: 'Everyday USDC on Arc Mainnet.',
+    name: 'USDC wallet',
+    blurb: 'Hold, send and receive native USDC.',
     items: [
-      { icon: ArrowLeftRight, title: 'Send & Receive', text: 'Quick amounts, saved contacts, a full cost preview, a QR code and shareable payment requests.', to: '/send' },
-      { icon: Repeat, title: 'Circle Swap', text: 'Swap USDC, EURC and cirBTC with a live rate and a clear fee preview.', to: '/swap' },
+      { icon: Wallet, title: 'Wallet', text: 'Your balance, what is locked in escrow, and everything you can do with it.', to: '/wallet' },
+      { icon: ArrowLeftRight, title: 'Send & Receive', text: 'A full cost preview, a QR code and shareable payment requests.', to: '/send' },
     ],
   },
   {
-    name: 'Cross-chain USDC',
-    blurb: 'Move native USDC to and from Arc.',
+    name: 'Smart Escrow V1',
+    blurb: 'Lock USDC until work is delivered.',
     items: [
-      { icon: Layers, title: 'Circle Gateway', text: 'One USDC balance across chains. Deposit once, then settle it onto Arc Mainnet.', to: '/gateway' },
-      { icon: Network, title: 'CCTP Bridge', text: 'Initiate, Attestation, Complete: a clear three-step transfer with Circle CCTP.', to: '/bridge' },
+      { icon: Handshake, title: 'Escrow', text: 'Create a deal with milestones. The seller accepts, delivers and you release.', to: '/escrow' },
+      { icon: ListChecks, title: 'My Deals', text: 'Track every deal with its timeline and one clear next step.', to: '/deals' },
     ],
   },
   {
-    name: 'Receipts & contract',
-    blurb: 'Everything checkable afterwards.',
+    name: 'Reputation',
+    blurb: 'Calculated only from real onchain records.',
     items: [
-      { icon: History, title: 'Transaction History', text: 'Every payment opens as a digital receipt with its hash, as a PDF if you need one.', to: '/history' },
-      { icon: FileCode2, title: 'Contract inspector', text: 'Read the payment contract, copy its address and open it on the Arc Explorer.', to: '/contract' },
+      { icon: ShieldCheck, title: 'Trust Score', text: 'A score with a transparent breakdown and verified badges.', to: '/trust-score' },
+      { icon: Fingerprint, title: 'Trust Passport', text: 'A public, shareable profile with verifiable deal history.', to: '/passport' },
     ],
   },
 ]
@@ -82,9 +83,9 @@ export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
             <span className="chip chip-info">
               {NETWORK_NAME} · Chain {CHAIN_ID}
             </span>
-            <h1 className="display mt-8 text-balance text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl lg:text-[5.25rem]">USDC payments you can verify.</h1>
+            <h1 className="display mt-8 text-balance text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl lg:text-[5.25rem]">Trust Beyond Transactions.</h1>
             <p className="mx-auto mt-7 max-w-xl text-pretty text-base leading-relaxed sm:text-lg" style={{ color: 'var(--muted)' }}>
-              Send, swap and bridge native USDC on {NETWORK_NAME} from your own wallet. TRUSTORA is non-custodial: you sign every action, and every result comes with a receipt and an explorer link.
+              Hold USDC, lock payments in escrow until work is delivered, and build a public reputation from real onchain records on {NETWORK_NAME}. TRUSTORA is non-custodial: you sign every action.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <button type="button" onClick={() => onEnter()} className="cta flex min-h-12 items-center justify-center gap-2 px-8 text-base">
@@ -99,7 +100,7 @@ export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
 
           <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
             <p className="eyebrow">How it works</p>
-            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">From wallet to receipt in five steps</h2>
+            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">From a deal to a reputation in five steps</h2>
             <ol className="relative mt-10 space-y-8 md:grid md:grid-cols-5 md:gap-6 md:space-y-0">
               <span className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-px md:left-[10%] md:right-[10%] md:top-[19px] md:h-px md:w-auto" style={{ background: 'var(--border)' }} aria-hidden="true" />
               {STEPS.map((s, i) => (
@@ -117,8 +118,8 @@ export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
           </section>
 
           <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
-            <p className="eyebrow">What you can do</p>
-            <h2 className="display mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">Three groups of tools, one wallet</h2>
+            <p className="eyebrow">Live now</p>
+            <h2 className="display mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">Four live tools, one wallet</h2>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {GROUPS.map((g) => (
                 <article key={g.name} className="glass flex flex-col p-6">
@@ -144,6 +145,16 @@ export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
                   </ul>
                 </article>
               ))}
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24" aria-label="Coming soon">
+            <p className="eyebrow">Coming soon</p>
+            <h2 className="display mt-2 text-3xl font-bold sm:text-4xl">What is next</h2>
+            <p className="mt-2 max-w-xl text-sm" style={{ color: 'var(--muted)' }}>These are planned and are not available yet.</p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <ComingSoon icon={Handshake} title="Smart Escrow V2" description="Advanced milestone automation, improved dispute resolution and enhanced payment protection." />
+              <ComingSoon icon={Layers} title="Circle Gateway Integration" description="A unified USDC balance and cross-chain payment experiences, in one place." />
             </div>
           </section>
 

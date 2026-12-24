@@ -3,6 +3,9 @@ import { useAccount, useDisconnect, usePublicClient, useSwitchChain } from 'wagm
 import { formatGwei } from 'viem'
 import { toast } from 'sonner'
 import { SecurityPrefs } from '@/components/SecurityPrefs'
+import { useEscrowDeployment } from '@/hooks/useEscrow'
+import { ESCROW_ADDRESS } from '@/lib/escrow'
+import { navigate } from '@/lib/router'
 import { ExternalLink, LogOut, Network, ShieldCheck, Trash2, TriangleAlert } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Section } from '@/components/SettingsParts'
@@ -129,6 +132,10 @@ export function SettingsPage() {
           </div>
         </Section>
 
+        <Section icon={<ShieldCheck className="size-4" />} title="Escrow contract">
+          <EscrowStatus />
+        </Section>
+
         <Section icon={<ShieldCheck className="size-4" />} title="Security">
           <SecurityPrefs />
         </Section>
@@ -199,6 +206,31 @@ function Info({ label, value, mono }: { label: string; value: string; mono?: boo
         {label}
       </dt>
       <dd className={`mt-0.5 truncate font-medium tabular-nums ${mono ? 'mono text-xs sm:text-sm' : ''}`}>{value}</dd>
+    </div>
+  )
+}
+
+function EscrowStatus() {
+  const deployment = useEscrowDeployment()
+  const label = { unset: 'Not set up yet', invalid: 'The configured address is not valid', checking: 'Checking...', ready: 'Ready: every check passed', failed: 'Failed a check' }[deployment.state]
+  return (
+    <div className="space-y-3 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-semibold">Smart Escrow V1</p>
+          <p className="mono text-xs" style={{ color: 'var(--muted)' }}>{ESCROW_ADDRESS ? shortAddress(ESCROW_ADDRESS, 10, 8) : 'No contract configured'}</p>
+        </div>
+        <span className="rounded-full border px-3 py-1 text-xs font-semibold" style={{ borderColor: 'var(--border)', color: deployment.state === 'ready' ? 'var(--emerald)' : deployment.state === 'failed' || deployment.state === 'invalid' ? 'var(--danger)' : 'var(--amber)' }}>{label}</span>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => navigate('/escrow')} className="ghost-btn min-h-10 border px-4 text-xs font-semibold">Open Escrow</button>
+        <button type="button" onClick={() => navigate('/contract')} className="ghost-btn min-h-10 border px-4 text-xs font-semibold">Inspect the payment contract</button>
+        {ESCROW_ADDRESS && (
+          <a href={buildAddressExplorerUrl(CHAIN_ID, ESCROW_ADDRESS)} target="_blank" rel="noopener noreferrer" className="ghost-btn flex min-h-10 items-center gap-2 border px-4 text-xs font-semibold">
+            <ExternalLink className="size-3.5" aria-hidden="true" /> Arc Explorer
+          </a>
+        )}
+      </div>
     </div>
   )
 }

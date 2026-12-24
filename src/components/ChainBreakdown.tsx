@@ -14,7 +14,7 @@ export function ChainBreakdown({ owner, hideBalance }: { owner: Address | undefi
   const elsewhere = rows.some((r) => r.id !== 5042 && r.raw !== null && r.raw > 0n)
 
   return (
-    <div className="glass-inner space-y-3 p-4" aria-live="polite">
+    <div className="glass-inner space-y-3 p-5" aria-live="polite">
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow">USDC by chain</p>
         {known.length > 0 && (

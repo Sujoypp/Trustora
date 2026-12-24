@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
             {loadFailure
               ? 'The connection dropped while loading. Check your internet and try again.'
-              : 'Your funds and saved data are safe. You can try again or go back to the Dashboard.'}
+              : 'Your funds and saved data are safe. You can try again or go back to the Overview.'}
           </p>
           <div className="mt-5 grid grid-cols-2 gap-2">
             <button
@@ -66,7 +66,7 @@ export class ErrorBoundary extends Component<Props, State> {
               className="ghost-btn min-h-10 border text-sm font-medium"
               style={{ borderColor: 'var(--border)' }}
             >
-              Back to Dashboard
+              Back to Overview
             </button>
           </div>
         </div>

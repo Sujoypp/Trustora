@@ -147,7 +147,7 @@ export function HistoryPage() {
 
 function Stat({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className="glass rounded-2xl p-4">
+    <div className="glass rounded-2xl p-5">
       <p className="eyebrow">{label}</p>
       <p className="display mt-1 truncate text-xl font-bold tabular-nums sm:text-2xl" style={{ color }}>
         {value}

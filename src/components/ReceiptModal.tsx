@@ -118,7 +118,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
             ))}
           </ol>
 
-          <dl className="glass-inner mt-4 space-y-2.5 p-4 text-sm">
+          <dl className="glass-inner mt-4 space-y-2.5 p-5 text-sm">
             <Row label="Status" value={<span style={{ color: 'var(--emerald)' }}>Confirmed</span>} />
             {receipt.label && <Row label="Type" value={<span className="text-right">{receipt.label}</span>} />}
             <Row label="To" value={<span className="mono">{shortAddress(receipt.recipient)}</span>} />

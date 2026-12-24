@@ -9,6 +9,8 @@ import { buildReceiptPdfBytes, qrMatrix } from '../src/lib/receiptPdf'
 import { gatewayEntryToPayment, parseGatewayLog } from '../src/lib/gatewayLog'
 import { paymentToReceipt } from '../src/lib/receipt'
 import type { ReceiptData } from '../src/lib/trustora'
+import { dealState, lockedAmount, milestoneActions, nextStep, STATUS, type DealView, type MilestoneView } from '../src/lib/dealLogic'
+import { computeReputation } from '../src/lib/reputation'
 
 const ME = '0x1111111111111111111111111111111111111111' as Address
 const A = '0x2222222222222222222222222222222222222222' as Address
@@ -82,6 +84,88 @@ await test('gateway log: only well-formed entries load, and they become history 
   assert.equal(r.label, p.label)
   assert.equal(r.explorerUrl, 'https://example.invalid/tx')
   assert.equal(r.txHash, good.hash)
+})
+
+
+// ---- escrow deal logic and reputation (fixtures are test inputs, not app data)
+const BUYER = '0x1111111111111111111111111111111111111111' as Address
+const SELLER = '0x2222222222222222222222222222222222222222' as Address
+const ms = (over: Partial<MilestoneView> = {}): MilestoneView => ({ amount: 100_000_000n, dueAt: NOW + 86_400, deliveredAt: 0, stateAt: 0, status: STATUS.Funded, description: 'm', deliverableUri: '', refundReason: '', ...over })
+const deal = (milestones: MilestoneView[], over: Partial<DealView> = {}): DealView => ({ id: 1n, buyer: BUYER, seller: SELLER, accepted: true, cancelled: false, createdAt: NOW - 1000, createdBlock: 1n, milestoneCount: milestones.length, total: milestones.reduce((s, m) => s + m.amount, 0n), title: 'Test deal', milestones, ...over })
+
+await test('deal logic: locked amounts and deal state follow milestone status', () => {
+  const d = deal([ms(), ms({ status: STATUS.Released }), ms({ status: STATUS.RefundRequested }), ms({ status: STATUS.Refunded })])
+  assert.equal(lockedAmount(d), 200_000_000n)
+  assert.equal(dealState(d), 'active')
+  assert.equal(dealState(deal([ms({ status: STATUS.Released })])), 'completed')
+  assert.equal(dealState(deal([ms()], { accepted: false })), 'awaiting-acceptance')
+  assert.equal(lockedAmount(deal([ms()], { cancelled: true })), 0n)
+  assert.equal(dealState(deal([ms()], { cancelled: true })), 'cancelled')
+})
+
+await test('deal logic: the seller must accept before anything else, and the buyer may cancel', () => {
+  const d = deal([ms()], { accepted: false })
+  assert.equal(nextStep(d, SELLER, NOW).primary?.kind, 'accept')
+  assert.equal(nextStep(d, BUYER, NOW).primary?.kind, 'decline')
+  assert.equal(nextStep(d, '0x3333333333333333333333333333333333333333', NOW).primary, null)
+})
+
+await test('deal logic: one clear next step per role through delivery, release and refund requests', () => {
+  const funded = deal([ms()])
+  assert.equal(nextStep(funded, SELLER, NOW).primary?.kind, 'deliver')
+  assert.equal(nextStep(funded, BUYER, NOW).primary, null)
+  const delivered = deal([ms({ status: STATUS.Delivered, deliveredAt: NOW - 10 })])
+  assert.equal(nextStep(delivered, BUYER, NOW).primary?.kind, 'release')
+  assert.equal(nextStep(delivered, SELLER, NOW).primary, null)
+  const asked = deal([ms({ status: STATUS.RefundRequested, deliveredAt: NOW - 10, refundReason: 'late' })])
+  assert.equal(nextStep(asked, SELLER, NOW).primary?.kind, 'approveRefund')
+  assert.equal(nextStep(asked, BUYER, NOW).primary, null, 'the buyer waits for the seller to answer')
+  assert.ok(milestoneActions(asked, 0, BUYER, NOW).some((a) => a.kind === 'cancelRefund'))
+  assert.ok(milestoneActions(asked, 0, BUYER, NOW).some((a) => a.kind === 'release'), 'the buyer can still release instead')
+  assert.ok(milestoneActions(asked, 0, SELLER, NOW).some((a) => a.kind === 'rejectRefund'))
+})
+
+await test('deal logic: the buyer may reclaim only never-delivered work after deadline plus 7 days', () => {
+  const week = 7 * 86_400
+  const open = deal([ms({ dueAt: NOW - week + 100 })])
+  assert.ok(!milestoneActions(open, 0, BUYER, NOW).some((a) => a.kind === 'reclaim'), 'inside the grace period')
+  const late = deal([ms({ dueAt: NOW - week - 100 })])
+  assert.equal(nextStep(late, BUYER, NOW).primary?.kind, 'reclaim')
+  assert.ok(!milestoneActions(late, 0, SELLER, NOW).some((a) => a.kind === 'deliver'), 'seller cannot first-deliver after the window')
+  const deliveredLate = deal([ms({ status: STATUS.Delivered, deliveredAt: NOW - 5000, dueAt: NOW - week - 100 })])
+  assert.ok(!milestoneActions(deliveredLate, 0, BUYER, NOW).some((a) => a.kind === 'reclaim'), 'delivered work is never reclaimable')
+})
+
+await test('reputation: no records means a zero score, and records build it up transparently', () => {
+  const empty = computeReputation({ address: BUYER, deals: [], payments: [], nonce: 0 })
+  assert.equal(empty.score, 0)
+  assert.equal(empty.tier, 'New')
+  assert.equal(empty.hasHistory, false)
+  assert.ok(empty.badges.every((b) => !b.earned))
+  const done = (id: bigint) => deal([ms({ status: STATUS.Released }), ms({ status: STATUS.Released })], { id })
+  const rep = computeReputation({ address: BUYER, deals: [done(1n), done(2n), done(3n), done(4n), done(5n)], payments: [], nonce: 50 })
+  assert.equal(rep.stats.completedDeals, 5)
+  assert.equal(rep.stats.releasedMilestones, 10)
+  assert.equal(rep.stats.settledVolume, 1_000_000_000n)
+  assert.equal(rep.factors.find((f) => f.id === 'deals')?.points, 30)
+  assert.equal(rep.factors.find((f) => f.id === 'milestones')?.points, 20)
+  assert.equal(rep.factors.find((f) => f.id === 'volume')?.points, 15)
+  assert.equal(rep.factors.find((f) => f.id === 'reliability')?.points, 10)
+  assert.equal(rep.score, rep.factors.reduce((s, f) => s + f.points, 0))
+  assert.equal(rep.score, 85)
+  assert.equal(rep.tier, 'Trusted')
+  for (const id of ['first-deal', 'five-deals', 'volume', 'reliable']) assert.ok(rep.badges.find((b) => b.id === id)?.earned, id)
+  assert.ok(!rep.badges.find((b) => b.id === 'payer')?.earned)
+})
+
+await test('reputation: cancelled deals and refunds do not count as success', () => {
+  const refunded = deal([ms({ status: STATUS.Refunded }), ms({ status: STATUS.Refunded }), ms({ status: STATUS.Refunded })])
+  const rep = computeReputation({ address: BUYER, deals: [refunded, deal([ms()], { cancelled: true, id: 2n })], payments: [], nonce: 0 })
+  assert.equal(rep.stats.completedDeals, 0)
+  assert.equal(rep.stats.cancelledDeals, 1)
+  assert.equal(rep.stats.refundedMilestones, 3)
+  assert.equal(rep.factors.find((f) => f.id === 'reliability')?.points, 0)
+  assert.ok(!rep.badges.find((b) => b.id === 'first-deal')?.earned)
 })
 
 console.log(process.exitCode ? `\n${passed} passed, some failed` : `\nALL ${passed} CHECKS PASSED`)

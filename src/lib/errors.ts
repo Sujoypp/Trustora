@@ -40,6 +40,21 @@ const named = (ps: Piece[], ...names: string[]) => ps.some((p) => names.includes
 const coded = (ps: Piece[], ...codes: number[]) => ps.some((p) => p.code !== undefined && codes.includes(p.code))
 
 const CONTRACT_ERRORS: Record<string, string> = {
+  NotAccepted: 'The seller has not accepted this deal yet.',
+  AlreadyAccepted: 'This deal was already accepted, so it can no longer be cancelled.',
+  Cancelled: 'This deal was cancelled.',
+  DeadlineRequired: 'Every milestone needs a deadline in the future.',
+  DeliveryWindowClosed: 'The deadline plus the 7-day grace period has passed, so delivery can no longer be recorded.',
+  DescriptionTooLong: 'A milestone description is too long (140 bytes at most).',
+  InvalidAmount: 'Every milestone needs an amount greater than zero.',
+  InvalidArrays: 'Use between 1 and 10 milestones, each with a description, amount and deadline.',
+  InvalidReason: 'Add a short reason (140 bytes at most).',
+  InvalidTitle: 'The deal title is required and can be 80 bytes at most.',
+  InvalidUri: 'Add a link to the delivered work (200 bytes at most).',
+  NotOverdue: 'This milestone cannot be reclaimed yet. It must be undelivered and past its deadline plus 7 days.',
+  NothingToClaim: 'There is nothing to claim.',
+  InvalidAddress: 'An address is not valid for this action.',
+  BalanceQueryFailed: 'The USDC balance could not be read. Check that you are on Arc Mainnet.',
   Unauthorized: 'Your wallet is not allowed to do this here. Check that you are connected with the right account.',
   InvalidState: 'This item is not in a state that allows that action right now.',
   InvalidStatus: 'This item is no longer open, so that action is not possible.',

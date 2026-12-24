@@ -98,8 +98,6 @@ navigate('/bridge', { replace: true }); await wait(1200)
 const bIn = document.querySelector('input[inputmode="decimal"]') as HTMLInputElement | null
 if (bIn) setValue(bIn, '5'); await wait(2500)
 check(/more than your USDC|balance on|Initiate|Attestation|Complete/i.test(text()), 'bridge shows its three steps and checks the amount against the source-chain balance')
-navigate('/gateway', { replace: true }); await wait(1500)
-check(/Unified USDC balance/.test(text()), 'gateway screen renders for a connected wallet')
 navigate('/contract', { replace: true }); await wait(1500)
 check(/0x2cfE/i.test(text()), 'contract screen shows the contract address')
 console.log('\nconsole.error entries:', errors.length, errors.slice(0, 6))

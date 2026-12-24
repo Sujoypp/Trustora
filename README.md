@@ -6,6 +6,28 @@ TRUSTORA is a payment app built for **Arc Mainnet** (chain ID 5042) and the **Ci
 
 Built with [Arc Studio](https://studio.arc.io)
 
+## What is live and what is coming
+
+**Live**
+- **Wallet:** USDC balance, available and locked-in-escrow amounts, Send, Receive with QR codes and payment requests, Circle Swap and the CCTP Bridge.
+- **Smart Escrow V1** (needs the escrow contract deployed, see below): create a milestone deal, seller accepts and delivers, the buyer releases payment, refund requests and an overdue reclaim for undelivered work.
+- **My Deals:** every deal with its milestone timeline and one clear next step.
+- **Trust Score and Trust Passport:** a reputation calculated only from real onchain records, with a public profile for any wallet.
+- **Activity:** a searchable payment history with digital receipts, PDF receipts and exports.
+
+**Coming Soon** (labeled in the app and not available): Smart Escrow V2 (advanced milestone automation, improved dispute resolution, enhanced payment protection) and the Circle Gateway integration. The Gateway code is kept in the repository but is not routed.
+
+## Smart Escrow V1 setup
+
+The escrow contract is `contracts/TrustoraEscrow.sol`. Nothing is deployed for you.
+
+1. `forge build` and `forge test` (168 escrow tests).
+2. Deploy `TrustoraEscrow` from your own wallet, for example in Remix. The only constructor argument is the Arc Mainnet USDC address `0x3600000000000000000000000000000000000000`.
+3. Set `VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET` to the new address (in `.env` and in your hosting provider), then restart and redeploy.
+4. The app checks the network (chain 5042), the contract code and the USDC address before it enables Escrow. Settings shows the result.
+
+Version 1 has no arbiter and no automatic release: delivered work stays locked until the buyer releases it or the seller approves a refund. The reviews so far are automated and AI-assisted, not an independent audit. Get an audit before holding meaningful funds.
+
 ## Live application and contract
 
 - **Live app:** [trustora.site](https://trustora.site)
@@ -56,11 +78,13 @@ Copy `.env.example` to `.env` and fill in what you have deployed. Restart the de
 
 - `VITE_TRUSTORA_PAY_ADDRESS_MAINNET`: your TrustoraPay contract on Arc Mainnet. Sending and history stay paused until it is set.
 - `VITE_TRUSTORA_PAY_DEPLOY_BLOCK_MAINNET`: the block it was deployed at. History scans start here.
+- `VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET`: your Smart Escrow V1 contract on Arc Mainnet. Escrow, My Deals, locked balance, Trust Score deals and Trust Passport history stay empty until it is set and passes the app's checks.
 - `RPC_PROXY_BASE_URL`, `RPC_PROXY_TOKEN`, `RPC_PROXY_CHAINS`: provisioned by Arc Studio. Optional outside Arc Studio.
 
 ## Scripts
 
-- `bun run test:logic`: checks the PDF receipt writer (structure, offsets, content, links, QR and hostile text).
+- `bun run test:logic`: checks the PDF receipt writer, the deal next-step rules and the reputation score.
+- `bun run test:ui`: clicks every button, checks navigation, and runs the Send flow, the forms and the full escrow flow through the app on a local test node with a test token (needs `anvil` and `forge build`; it never touches Arc Mainnet).
 - `bun run test:chain`: read-only checks against the real Arc Mainnet (chain id, Circle USDC, Multicall3, the payment router, cross-chain USDC reads, the history scan and the index file).
 - `bun run index:router`: rebuilds `public/router-index.json`, every payment the router has emitted so far. The app loads it first and scans only the blocks since. Arc Mainnet's public RPC rejects log ranges above 10,000 blocks and allows about 3 requests per second, so run this before each deploy to keep first loads fast.
 

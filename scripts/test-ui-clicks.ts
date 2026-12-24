@@ -19,7 +19,7 @@ const root = createRoot(document.getElementById('root')!)
 root.render(React.createElement(WagmiProvider, { config }, React.createElement(QueryClientProvider, { client: queryClient }, React.createElement(App))))
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 await wait(1500)
-const routes = ['/', '/gateway', '/send', '/receive', '/swap', '/bridge', '/contract', '/history', '/settings']
+const routes = ['/', '/wallet', '/send', '/receive', '/swap', '/bridge', '/escrow', '/deals', '/trust-score', '/passport', '/activity', '/contract', '/settings']
 const label = (b: Element) => (b.getAttribute('aria-label') || b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 48) || '(icon button)'
 let clicked = 0
 const problems: string[] = []

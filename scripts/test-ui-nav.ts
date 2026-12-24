@@ -25,28 +25,33 @@ document.body.innerHTML = '<div id="root"></div>'
 const root = createRoot(document.getElementById('root')!)
 root.render(React.createElement(WagmiProvider, { config }, React.createElement(QueryClientProvider, { client: queryClient }, React.createElement(App))))
 await wait(1800)
-check(text().includes('USDC payments you can verify.'), 'landing shows the hero')
+check(text().includes('Trust Beyond Transactions.'), 'landing shows the hero')
+check((text().match(/Coming Soon/g) ?? []).length >= 2, 'landing labels Smart Escrow V2 and Circle Gateway as Coming Soon')
 byText('button', 'Inspect')?.click()
-byText('button', 'Contract inspector')?.click()
+byText('button', 'Trust Passport')?.click()
 await wait(500)
-check(path() === '/contract' || text().includes('Smart Contract'), 'landing contract-inspector button enters the app on /contract')
+check(path() === '/passport', 'landing Trust Passport button enters the app on /passport')
 navigate('/', { replace: true }); await wait(500)
 
-// dashboard module rows -> routes
-const rows: [string, string][] = [['Circle Gateway', '/gateway'], ['Send & Receive', '/send'], ['Circle Swap', '/swap'], ['CCTP Bridge', '/bridge'], ['Verified Contract & History', '/contract']]
+// overview quick actions -> routes
+const rows: [string, string][] = [['Send USDC', '/send'], ['Receive with QR', '/receive'], ['Create an escrow deal', '/escrow'], ['Open your Trust Passport', '/passport']]
 for (const [title, to] of rows) {
   navigate('/', { replace: true }); await wait(400)
-  const btn = Array.from(document.querySelectorAll('button')).find((b) => (b.getAttribute('aria-label') ?? '').includes(title)) as HTMLElement | undefined
+  const btn = Array.from(document.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(title)) as HTMLElement | undefined
   if (!btn) console.log('  (no button found for', title, ')')
   btn?.click(); await wait(500)
-  check(path() === to, `dashboard module "${title}" opens ${to}`)
+  check(path() === to, `overview action "${title}" opens ${to}`)
 }
 // back button
-navigate('/swap', { replace: true }); await wait(900)
+navigate('/wallet', { replace: true }); await wait(900)
+navigate('/swap'); await wait(900)
+check(path() === '/swap', 'Swap opens from Wallet')
 byText('button', 'Back')?.click(); await wait(600)
-check(path() === '/' , 'Back to Dashboard returns to the dashboard from /swap')
+check(path() === '/wallet', 'Back from Swap returns to Wallet')
+byText('button', 'Back')?.click(); await wait(600)
+check(path() === '/', 'Back from Wallet returns to Overview')
 // sidebar items
-const nav: [string, string][] = [['Circle Gateway', '/gateway'], ['Send & Receive', '/send'], ['Circle Swap', '/swap'], ['CCTP Bridge', '/bridge'], ['Smart Contract', '/contract'], ['Transaction History', '/history'], ['Settings', '/settings']]
+const nav: [string, string][] = [['Wallet', '/wallet'], ['Escrow', '/escrow'], ['My Deals', '/deals'], ['Trust Score', '/trust-score'], ['Trust Passport', '/passport'], ['Activity', '/activity'], ['Settings', '/settings']]
 for (const [label, to] of nav) {
   navigate('/', { replace: true }); await wait(300)
   const a = Array.from(document.querySelectorAll('nav button, nav a, aside button, aside a')).find((e) => (e.textContent ?? '').trim().startsWith(label) || e.getAttribute('aria-label') === label) as HTMLElement | undefined

@@ -171,7 +171,7 @@ export function GatewayPanel() {
         </p>
       </div>
 
-      <div className="glass-inner p-4">
+      <div className="glass-inner p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="eyebrow">Gateway balance</p>
           <button type="button" onClick={() => void balances.refetch()} disabled={!isConnected || balances.isFetching} className="ghost-btn flex min-h-8 items-center gap-1.5 border px-2.5 text-xs font-medium" style={{ borderColor: 'var(--border)' }}>
@@ -253,7 +253,7 @@ export function GatewayPanel() {
 
       {mode === 'deposit' ? (
         <div className="space-y-4">
-          <div className="glass-inner p-4">
+          <div className="glass-inner p-5">
             <label className="eyebrow" htmlFor="gw-dep-chain">Deposit from</label>
             <select id="gw-dep-chain" value={depChain} disabled={busy} onChange={(e) => setDepChain(e.target.value as BridgeChainName)} className="mt-2 w-full bg-transparent text-base font-medium outline-none">
               {BRIDGE_CHAINS.map((c) => (
@@ -264,7 +264,7 @@ export function GatewayPanel() {
               In your wallet: {isConnected ? (walletOnDep.data != null ? `${formatDecimalString(String(Number(walletOnDep.data) / 1e6), 6)} USDC` : 'checking...') : 'connect a wallet'}
             </p>
           </div>
-          <div className="glass-inner p-4">
+          <div className="glass-inner p-5">
             <label className="eyebrow" htmlFor="gw-dep-amount">Amount</label>
             <div className="mt-2 flex items-center gap-3">
               <input id="gw-dep-amount" inputMode="decimal" placeholder="0.00" value={depAmount} disabled={busy} onChange={(e) => AMOUNT_RE.test(e.target.value) && setDepAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20" />
@@ -279,7 +279,7 @@ export function GatewayPanel() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="glass-inner p-4">
+          <div className="glass-inner p-5">
             <label className="eyebrow" htmlFor="gw-src">Settle from</label>
             {settleRows.length === 0 ? (
               <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>Deposit USDC on another chain first. Chains where you hold a Gateway balance appear here.</p>
@@ -291,7 +291,7 @@ export function GatewayPanel() {
               </select>
             )}
           </div>
-          <div className="glass-inner p-4">
+          <div className="glass-inner p-5">
             <label className="eyebrow" htmlFor="gw-amount">Amount to settle on {NETWORK_NAME}</label>
             <div className="mt-2 flex items-center gap-3">
               <input id="gw-amount" inputMode="decimal" placeholder="0.00" value={amount} disabled={busy || settleRows.length === 0} onChange={(e) => AMOUNT_RE.test(e.target.value) && setAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20" />
@@ -307,7 +307,7 @@ export function GatewayPanel() {
               </div>
             )}
           </div>
-          <div className="glass-inner p-4 text-sm">
+          <div className="glass-inner p-5 text-sm">
             <div className="flex items-center justify-between gap-3">
               <span style={{ color: 'var(--muted)' }}>Deliver to</span>
               <button type="button" disabled={busy} onClick={() => setCustom((v) => !v)} className="text-xs font-medium underline underline-offset-2" style={{ color: 'var(--cyan)' }}>

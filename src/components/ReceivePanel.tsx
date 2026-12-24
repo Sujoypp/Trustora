@@ -93,7 +93,7 @@ export function ReceivePanel({ address }: { address?: string }) {
         <strong style={{ color: 'var(--ink)' }}>Create Payment Request.</strong> Set an amount and a memo, then share the link, QR code or message. Whoever opens it gets a payment form filled in for you, on Arc Mainnet.
       </p>
 
-      <div className="glass-inner rounded-2xl p-4">
+      <div className="glass-inner rounded-2xl p-5">
         <div className="flex items-center gap-3">
           <input
             inputMode="decimal"

@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-/// @title TrustoraEscrow
-/// @notice Milestone USDC escrow for Arc Testnet. Every milestone has a deadline;
-/// there is no admin. On an accepted agreement, the payer alone can only reclaim
-/// never-submitted work after its deadline plus seven days. Submitted work is only
-/// paid out by payer approval, arbiter resolution, the 30-day 50/50 dispute fallback,
-/// or the payee's own refund. Either party can dispute stalled revisions after seven
-/// days, even without an arbiter. Failed payments are credited to a claimable
-/// balance that the recipient can claim to another address.
-/// @dev For testnet use only until independently audited. No owner, pause, upgrades,
+/// @title TrustoraEscrow — Smart Escrow V1
+/// @notice V1 has no arbiter and no dispute process. Funds move only by the rules
+/// below: only the buyer can release payment; the seller can always refund an
+/// unsettled milestone. After acceptance, the buyer can only reclaim work that
+/// was never delivered, after its deadline plus a seven-day grace period.
+/// Before acceptance, either party may decline and refund outstanding funding.
+/// A blocklisted recipient cannot lock a payout: failed payments become credits
+/// claimable by that recipient to another address.
+/// @dev Limitation: a delivered milestone stays locked until the buyer releases
+/// it or the seller approves a refund. Later versions address this limitation
+/// with automation and dispute resolution. No owner, admin, pause, upgrades,
 /// native-currency receiver, or discretionary withdrawal mechanism exists.
 contract TrustoraEscrow {
     uint256 public constant MAX_MILESTONES = 10;
@@ -17,33 +19,28 @@ contract TrustoraEscrow {
     uint256 public constant MAX_DESCRIPTION_BYTES = 140;
     uint256 public constant MAX_URI_BYTES = 200;
     uint256 public constant MAX_REASON_BYTES = 140;
-    uint256 public constant REVIEW_WINDOW = 7 days;
     uint256 public constant GRACE_PERIOD = 7 days;
-    uint256 public constant DISPUTE_TIMEOUT = 30 days;
 
     address public immutable usdc;
     uint256 public nextId = 1;
     uint256 private _status = 1;
 
-    enum Status { Funded, Submitted, Disputed, Released, Refunded }
+    enum Status { Funded, Delivered, RefundRequested, Released, Refunded }
 
     struct Milestone {
         uint128 amount;
         uint64 dueAt;
-        uint64 submittedAt;
+        uint64 deliveredAt;
         uint64 stateAt;
         Status status;
-        bytes32 deliverableHash;
         string description;
         string deliverableUri;
-        /// @dev Set on first submission and never cleared, including when changes are requested.
-        bool everSubmitted;
+        string refundReason;
     }
 
-    struct Agreement {
-        address payer;
-        address payee;
-        address arbiter;
+    struct Deal {
+        address buyer;
+        address seller;
         bool accepted;
         bool cancelled;
         uint64 createdAt;
@@ -53,22 +50,20 @@ contract TrustoraEscrow {
         string title;
     }
 
-    mapping(uint256 => Agreement) private _agreements;
+    mapping(uint256 => Deal) private _deals;
     mapping(uint256 => mapping(uint256 => Milestone)) private _milestones;
     mapping(address => uint256[]) private _ids;
     mapping(address => uint256) public claimable;
 
     error Reentrancy();
     error InvalidAddress();
-    error InvalidArbiter();
     error InvalidArrays();
     error InvalidAmount();
-    error InvalidDeadline();
     error DeadlineRequired();
     error InvalidTitle();
     error DescriptionTooLong();
     error InvalidUri();
-    error ReasonTooLong();
+    error InvalidReason();
     error NotFound();
     error InvalidIndex();
     error Unauthorized();
@@ -76,32 +71,26 @@ contract TrustoraEscrow {
     error NotAccepted();
     error Cancelled();
     error InvalidStatus();
-    error NoArbiter();
-    error ReviewWindowOpen();
-    error DisputeTimeoutOpen();
-    error GracePeriodOpen();
-    error SubmissionWindowClosed();
+    error DeliveryWindowClosed();
+    error NotOverdue();
     error NothingToClaim();
     error TokenTransferFailed();
     error BalanceQueryFailed();
     error IncorrectDeposit();
 
-    event AgreementCreated(uint256 indexed id, address indexed payer, address indexed payee, address arbiter, uint256 total, uint256 milestoneCount, string title);
-    event AgreementAccepted(uint256 indexed id, address indexed payee);
-    /// @notice Reports cancellation and only the outstanding amount refunded by that call.
-    /// @param refunded Amount refunded by this cancellation, excluding earlier refunds; failed payouts are credited.
-    event AgreementCancelled(uint256 indexed id, address indexed by, uint256 refunded);
-    event WorkSubmitted(uint256 indexed id, uint256 indexed index, string uri, bytes32 deliverableHash);
-    event ChangesRequested(uint256 indexed id, uint256 indexed index, string reason);
-    event MilestoneDisputed(uint256 indexed id, uint256 indexed index, address indexed by);
-    event DisputeResolved(uint256 indexed id, uint256 indexed index, uint256 payeeAmount, uint256 payerAmount);
-    event MilestoneSettled(uint256 indexed id, uint256 indexed index, uint256 payeeAmount, uint256 payerAmount);
-    event MilestoneReleased(uint256 indexed id, uint256 indexed index, address indexed to, uint256 amount, uint8 reason);
+    event DealCreated(uint256 indexed id, address indexed buyer, address indexed seller, uint256 total, uint256 milestoneCount, string title);
+    event DealAccepted(uint256 indexed id, address indexed seller);
+    event DealCancelled(uint256 indexed id, address indexed by, uint256 refunded);
+    event MilestoneDelivered(uint256 indexed id, uint256 indexed index, string uri);
+    event PaymentReleased(uint256 indexed id, uint256 indexed index, address indexed to, uint256 amount);
+    event RefundRequested(uint256 indexed id, uint256 indexed index, string reason);
+    event RefundRequestCancelled(uint256 indexed id, uint256 indexed index);
+    event RefundRejected(uint256 indexed id, uint256 indexed index);
     event MilestoneRefunded(uint256 indexed id, uint256 indexed index, address indexed to, uint256 amount, uint8 reason);
     event PayoutCredited(address indexed to, uint256 amount);
     event Claimed(address indexed from, address indexed to, uint256 amount);
 
-    /// @dev Guards every state-changing external entry point against reentrancy.
+    /// @dev Guards every state-changing external function against reentrancy.
     modifier nonReentrant() {
         if (_status != 1) revert Reentrancy();
         _status = 2;
@@ -109,215 +98,174 @@ contract TrustoraEscrow {
         _status = 1;
     }
 
-    /// @notice Selects the non-zero USDC token address permanently.
+    /// @notice Permanently selects the non-zero USDC token address.
     constructor(address _usdc) {
         if (_usdc == address(0)) revert InvalidAddress();
         usdc = _usdc;
     }
 
-    /// @notice Creates an agreement and deposits the exact sum of its milestones.
-    /// @dev The payer must first approve this contract to spend the total USDC.
-    /// Every deadline must be strictly in the future, otherwise DeadlineRequired reverts.
-    function create(
-        address payee,
-        address arbiter,
+    /// @notice Creates a deal and funds all its milestones with an exact USDC deposit.
+    /// @dev The buyer must approve the total first. All deadlines must be future timestamps.
+    function createDeal(
+        address seller,
         string calldata title,
         string[] calldata descriptions,
         uint128[] calldata amounts,
         uint64[] calldata dueAts
     ) external nonReentrant returns (uint256 id) {
-        if (payee == address(0) || payee == msg.sender || payee == address(this)) revert InvalidAddress();
-        if (arbiter != address(0) && (arbiter == msg.sender || arbiter == payee || arbiter == address(this))) {
-            revert InvalidArbiter();
-        }
+        if (seller == address(0) || seller == msg.sender || seller == address(this)) revert InvalidAddress();
         if (bytes(title).length == 0 || bytes(title).length > MAX_TITLE_BYTES) revert InvalidTitle();
 
         id = nextId++;
-        Agreement storage a = _agreements[id];
-        a.payer = msg.sender;
-        a.payee = payee;
-        a.arbiter = arbiter;
-        a.createdAt = uint64(block.timestamp);
-        a.createdBlock = uint64(block.number);
-        a.title = title;
+        Deal storage d = _deals[id];
+        d.buyer = msg.sender;
+        d.seller = seller;
+        d.createdAt = uint64(block.timestamp);
+        d.createdBlock = uint64(block.number);
+        d.title = title;
         _initializeMilestones(id, descriptions, amounts, dueAts);
         _ids[msg.sender].push(id);
-        _ids[payee].push(id);
+        _ids[seller].push(id);
 
-        _deposit(a.total);
-        emit AgreementCreated(id, a.payer, a.payee, a.arbiter, a.total, a.milestoneCount, a.title);
+        _deposit(d.total);
+        emit DealCreated(id, d.buyer, d.seller, d.total, d.milestoneCount, d.title);
     }
 
-    /// @notice Allows only the payee to accept an uncancelled agreement once.
-    function accept(uint256 id) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        if (msg.sender != a.payee) revert Unauthorized();
-        if (a.cancelled) revert Cancelled();
-        if (a.accepted) revert AlreadyAccepted();
-        a.accepted = true;
-        emit AgreementAccepted(id, msg.sender);
+    /// @notice Allows only the seller to accept an uncancelled deal once.
+    function acceptDeal(uint256 id) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.seller) revert Unauthorized();
+        if (d.cancelled) revert Cancelled();
+        if (d.accepted) revert AlreadyAccepted();
+        d.accepted = true;
+        emit DealAccepted(id, msg.sender);
     }
 
-    /// @notice Cancels an unaccepted agreement and refunds all outstanding milestones.
-    /// @dev Already refunded milestones are not paid twice; the cancellation event
-    /// reports only the outstanding amount refunded by this call, excluding earlier refunds.
-    /// Failed payouts are credited to the payer's claimable balance.
-    function decline(uint256 id) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        _participant(a);
-        if (a.cancelled) revert Cancelled();
-        if (a.accepted) revert AlreadyAccepted();
-        a.cancelled = true;
-        uint256 outstanding;
-        // Complete every status update before the first external token interaction.
-        for (uint256 i; i < a.milestoneCount; ++i) {
+    /// @notice Lets either party cancel before acceptance and refund Funded milestones.
+    /// @dev Reports only amounts settled by this call, including credited payouts;
+    /// earlier voluntary refunds are excluded. All effects precede the payout.
+    function declineDeal(uint256 id) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.buyer && msg.sender != d.seller) revert Unauthorized();
+        if (d.cancelled) revert Cancelled();
+        if (d.accepted) revert AlreadyAccepted();
+        d.cancelled = true;
+        uint256 refundedAmount;
+        for (uint256 i; i < d.milestoneCount; ++i) {
             Milestone storage m = _milestones[id][i];
             if (m.status == Status.Funded) {
-                outstanding += m.amount;
+                refundedAmount += m.amount;
                 m.status = Status.Refunded;
                 m.stateAt = uint64(block.timestamp);
-                emit MilestoneRefunded(id, i, a.payer, m.amount, 3);
+                emit MilestoneRefunded(id, i, d.buyer, m.amount, 2);
             }
         }
-        emit AgreementCancelled(id, msg.sender, outstanding);
-        _pay(a.payer, outstanding);
+        _pay(d.buyer, refundedAmount);
+        emit DealCancelled(id, msg.sender, refundedAmount);
     }
 
-    /// @notice Submits work for a funded milestone of an accepted agreement.
-    /// @dev A first submission is allowed through dueAt + GRACE_PERIOD.
-    /// Resubmissions remain allowed while Funded, even after the seven-day changes grace period.
-    /// Submission history is permanent and is never cleared by a request for changes.
-    function submit(uint256 id, uint256 index, string calldata deliverableUri, bytes32 deliverableHash) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        if (msg.sender != a.payee) revert Unauthorized();
-        _active(a);
-        Milestone storage m = _milestone(id, index, a);
-        if (m.status != Status.Funded) revert InvalidStatus();
-        if (!m.everSubmitted && block.timestamp > uint256(m.dueAt) + GRACE_PERIOD) {
-            revert SubmissionWindowClosed();
+    /// @notice Lets the seller deliver or update the URI of Funded, Delivered, or
+    /// RefundRequested work on an accepted, uncancelled deal.
+    /// @dev First delivery is allowed through the deadline plus the grace period.
+    /// The first delivery timestamp is preserved on URI updates. Pending refund
+    /// requests remain pending, but delivery prevents overdue reclaim.
+    function markDelivered(uint256 id, uint256 index, string calldata uri) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.seller) revert Unauthorized();
+        _active(d);
+        Milestone storage m = _milestone(id, index, d);
+        _requireUnsettled(m);
+        if (bytes(uri).length == 0 || bytes(uri).length > MAX_URI_BYTES) revert InvalidUri();
+        if (m.deliveredAt == 0 && block.timestamp > uint256(m.dueAt) + GRACE_PERIOD) {
+            revert DeliveryWindowClosed();
         }
-        if (bytes(deliverableUri).length == 0 || bytes(deliverableUri).length > MAX_URI_BYTES) revert InvalidUri();
-        m.everSubmitted = true;
-        m.status = Status.Submitted;
-        m.submittedAt = uint64(block.timestamp);
+        if (m.status == Status.Funded) m.status = Status.Delivered;
+        if (m.deliveredAt == 0) m.deliveredAt = uint64(block.timestamp);
         m.stateAt = uint64(block.timestamp);
-        m.deliverableUri = deliverableUri;
-        m.deliverableHash = deliverableHash;
-        emit WorkSubmitted(id, index, deliverableUri, deliverableHash);
+        m.deliverableUri = uri;
+        emit MilestoneDelivered(id, index, uri);
     }
 
-    /// @notice Returns submitted work to Funded and clears the current submission data.
-    /// @dev Preserves everSubmitted and resets stateAt to start a seven-day resubmission
-    /// grace period, after which either party may dispute. The payer cannot unilaterally
-    /// refund this work. Resubmission remains allowed while Funded.
-    function requestChanges(uint256 id, uint256 index, string calldata reason) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        if (msg.sender != a.payer) revert Unauthorized();
-        Milestone storage m = _milestone(id, index, a);
-        if (m.status != Status.Submitted) revert InvalidStatus();
-        if (bytes(reason).length > MAX_REASON_BYTES) revert ReasonTooLong();
-        m.status = Status.Funded;
-        m.stateAt = uint64(block.timestamp);
-        m.submittedAt = 0;
-        m.deliverableHash = bytes32(0);
-        delete m.deliverableUri;
-        emit ChangesRequested(id, index, reason);
-    }
-
-    /// @notice Lets the payer approve submitted or disputed work for full payment.
-    function approve(uint256 id, uint256 index) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        if (msg.sender != a.payer) revert Unauthorized();
-        _active(a);
-        Milestone storage m = _milestone(id, index, a);
-        if (m.status != Status.Submitted && m.status != Status.Disputed) revert InvalidStatus();
+    /// @notice Lets only the buyer release an accepted milestone in full to the seller.
+    /// @dev Release is final, including when a refund request was pending.
+    function releasePayment(uint256 id, uint256 index) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.buyer) revert Unauthorized();
+        _active(d);
+        Milestone storage m = _milestone(id, index, d);
+        _requireUnsettled(m);
         m.status = Status.Released;
         m.stateAt = uint64(block.timestamp);
-        _pay(a.payee, m.amount);
-        emit MilestoneReleased(id, index, a.payee, m.amount, 0);
+        _pay(d.seller, m.amount);
+        emit PaymentReleased(id, index, d.seller, m.amount);
     }
 
-    /// @notice Opens a dispute over submitted work or a stalled revision, with or without an arbiter.
-    /// @dev For Submitted work, the payer may dispute any time; the payee must wait
-    /// until REVIEW_WINDOW ends. For Funded, everSubmitted work, either party may
-    /// dispute strictly after stateAt + GRACE_PERIOD following a request for changes.
-    /// Without an arbiter, approval, voluntary refund, or the 30-day fallback can settle it.
-    function dispute(uint256 id, uint256 index) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        _participant(a);
-        Milestone storage m = _milestone(id, index, a);
-        if (m.status == Status.Submitted) {
-            if (msg.sender == a.payee && block.timestamp < uint256(m.submittedAt) + REVIEW_WINDOW) revert ReviewWindowOpen();
-        } else if (m.status == Status.Funded && m.everSubmitted) {
-            if (block.timestamp <= uint256(m.stateAt) + GRACE_PERIOD) revert GracePeriodOpen();
-        } else {
-            revert InvalidStatus();
-        }
-        m.status = Status.Disputed;
+    /// @notice Lets the buyer request a refund for Funded or Delivered accepted work.
+    /// @dev A request alone does not transfer funds or erase delivery history.
+    function requestRefund(uint256 id, uint256 index, string calldata reason) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.buyer) revert Unauthorized();
+        _active(d);
+        Milestone storage m = _milestone(id, index, d);
+        if (m.status != Status.Funded && m.status != Status.Delivered) revert InvalidStatus();
+        if (bytes(reason).length == 0 || bytes(reason).length > MAX_REASON_BYTES) revert InvalidReason();
+        m.status = Status.RefundRequested;
         m.stateAt = uint64(block.timestamp);
-        emit MilestoneDisputed(id, index, msg.sender);
+        m.refundReason = reason;
+        emit RefundRequested(id, index, reason);
     }
 
-    /// @notice Lets only the designated non-zero arbiter split a disputed milestone.
-    /// @dev Agreements without an arbiter cannot use this function.
-    function resolve(uint256 id, uint256 index, uint256 payeeAmount) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        if (a.arbiter == address(0)) revert NoArbiter();
-        if (msg.sender != a.arbiter) revert Unauthorized();
-        Milestone storage m = _milestone(id, index, a);
-        if (m.status != Status.Disputed) revert InvalidStatus();
-        if (payeeAmount > m.amount) revert InvalidAmount();
-        uint256 payerAmount = uint256(m.amount) - payeeAmount;
-        m.status = payeeAmount == 0 ? Status.Refunded : Status.Released;
+    /// @notice Lets the buyer cancel a pending refund request and restore its prior state.
+    function cancelRefundRequest(uint256 id, uint256 index) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.buyer) revert Unauthorized();
+        Milestone storage m = _milestone(id, index, d);
+        _restoreAfterRefundRequest(m);
+        emit RefundRequestCancelled(id, index);
+    }
+
+    /// @notice Lets the seller reject a pending refund request and restore its prior state.
+    /// @dev The reason remains in the original RefundRequested event after storage is cleared;
+    /// RefundRejected identifies the corresponding deal and milestone.
+    function rejectRefund(uint256 id, uint256 index) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.seller) revert Unauthorized();
+        Milestone storage m = _milestone(id, index, d);
+        _restoreAfterRefundRequest(m);
+        emit RefundRejected(id, index);
+    }
+
+    /// @notice Lets the seller refund any unsettled milestone, even before acceptance.
+    /// @dev Reason code zero denotes a voluntary or requested seller-approved refund.
+    function approveRefund(uint256 id, uint256 index) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.seller) revert Unauthorized();
+        Milestone storage m = _milestone(id, index, d);
+        _requireUnsettled(m);
+        m.status = Status.Refunded;
         m.stateAt = uint64(block.timestamp);
-        _pay(a.payee, payeeAmount);
-        _pay(a.payer, payerAmount);
-        emit DisputeResolved(id, index, payeeAmount, payerAmount);
+        _pay(d.buyer, m.amount);
+        emit MilestoneRefunded(id, index, d.buyer, m.amount, 0);
     }
 
-    /// @notice Settles an expired dispute equally, assigning an odd unit to the payee.
-    /// @dev Either party may settle after DISPUTE_TIMEOUT, whether or not an arbiter exists.
-    function settleExpiredDispute(uint256 id, uint256 index) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        _participant(a);
-        Milestone storage m = _milestone(id, index, a);
-        if (m.status != Status.Disputed) revert InvalidStatus();
-        if (block.timestamp < uint256(m.stateAt) + DISPUTE_TIMEOUT) revert DisputeTimeoutOpen();
-        uint256 payerShare = uint256(m.amount) / 2;
-        uint256 payeeShare = uint256(m.amount) - payerShare;
-        m.status = Status.Released;
-        m.stateAt = uint64(block.timestamp);
-        _pay(a.payee, payeeShare);
-        _pay(a.payer, payerShare);
-        emit MilestoneSettled(id, index, payeeShare, payerShare);
-    }
-
-    /// @notice Allows voluntary payee refunds, or overdue never-submitted refunds by the payer.
-    /// @dev Payer refunds require an accepted, uncancelled agreement, Funded status,
-    /// no prior submission, and time strictly after dueAt + GRACE_PERIOD. Previously
-    /// submitted work cannot be refunded by the payer alone, including after changes.
-    /// The payee may voluntarily refund Funded, Submitted, or Disputed work.
-    function refund(uint256 id, uint256 index) external nonReentrant {
-        Agreement storage a = _agreement(id);
-        _participant(a);
-        Milestone storage m = _milestone(id, index, a);
-        uint8 reason;
-        if (msg.sender == a.payee) {
-            if (m.status != Status.Funded && m.status != Status.Submitted && m.status != Status.Disputed) revert InvalidStatus();
-        } else {
-            _active(a);
-            if (m.status != Status.Funded || m.everSubmitted) revert InvalidStatus();
-            if (block.timestamp <= uint256(m.dueAt) + GRACE_PERIOD) revert GracePeriodOpen();
-            reason = 1;
+    /// @notice Lets the buyer reclaim accepted, Funded work never delivered, strictly
+    /// after its deadline plus seven days. Previously delivered work is never eligible.
+    function reclaimOverdue(uint256 id, uint256 index) external nonReentrant {
+        Deal storage d = _deal(id);
+        if (msg.sender != d.buyer) revert Unauthorized();
+        _active(d);
+        Milestone storage m = _milestone(id, index, d);
+        if (m.status != Status.Funded || m.deliveredAt != 0 || block.timestamp <= uint256(m.dueAt) + GRACE_PERIOD) {
+            revert NotOverdue();
         }
         m.status = Status.Refunded;
         m.stateAt = uint64(block.timestamp);
-        _pay(a.payer, m.amount);
-        emit MilestoneRefunded(id, index, a.payer, m.amount, reason);
+        _pay(d.buyer, m.amount);
+        emit MilestoneRefunded(id, index, d.buyer, m.amount, 1);
     }
 
     /// @notice Withdraws the caller's entire credited payout to a valid destination.
-    /// @dev A failed transfer reverts and restores the caller's credit atomically.
+    /// @dev Clears credit before transfer; transfer failure reverts and restores the credit.
     function claim(address to) external nonReentrant {
         if (to == address(0) || to == address(this)) revert InvalidAddress();
         uint256 amount = claimable[msg.sender];
@@ -327,25 +275,24 @@ contract TrustoraEscrow {
         emit Claimed(msg.sender, to, amount);
     }
 
-    /// @notice Returns an existing agreement, reverting for an unknown ID.
-    function getAgreement(uint256 id) external view returns (Agreement memory) {
-        return _agreement(id);
+    /// @notice Returns a deal, reverting NotFound for an unknown ID.
+    function getDeal(uint256 id) external view returns (Deal memory) {
+        return _deal(id);
     }
 
-    /// @notice Returns all milestones in index order for an existing agreement.
+    /// @notice Returns all milestones of an existing deal in index order.
     function getMilestones(uint256 id) external view returns (Milestone[] memory result) {
-        Agreement storage a = _agreement(id);
-        result = new Milestone[](a.milestoneCount);
+        Deal storage d = _deal(id);
+        result = new Milestone[](d.milestoneCount);
         for (uint256 i; i < result.length; ++i) result[i] = _milestones[id][i];
     }
 
-    /// @notice Returns IDs in which the user is the payer or payee, in creation order.
-    function idsOf(address user) external view returns (uint256[] memory) {
+    /// @notice Returns the user's buyer and seller deal IDs in creation order.
+    function dealIdsOf(address user) external view returns (uint256[] memory) {
         return _ids[user];
     }
 
-    /// @dev Validates and stores the bounded milestone array and its checked total.
-    /// Each deadline must be strictly greater than block.timestamp; zero is invalid.
+    /// @dev Validates and stores the bounded milestone arrays and their checked total.
     function _initializeMilestones(uint256 id, string[] calldata descriptions, uint128[] calldata amounts, uint64[] calldata dueAts) internal {
         uint256 count = amounts.length;
         if (count == 0 || count > MAX_MILESTONES || descriptions.length != count || dueAts.length != count) revert InvalidArrays();
@@ -362,34 +309,44 @@ contract TrustoraEscrow {
             m.description = descriptions[i];
             total += amounts[i];
         }
-        _agreements[id].milestoneCount = uint32(count);
-        _agreements[id].total = total;
+        _deals[id].milestoneCount = uint32(count);
+        _deals[id].total = total;
     }
 
-    /// @dev Returns an existing agreement's storage reference.
-    function _agreement(uint256 id) internal view returns (Agreement storage a) {
-        a = _agreements[id];
-        if (a.payer == address(0)) revert NotFound();
+    /// @dev Returns an existing deal's storage reference or reverts NotFound.
+    function _deal(uint256 id) internal view returns (Deal storage d) {
+        d = _deals[id];
+        if (d.buyer == address(0)) revert NotFound();
     }
 
-    /// @dev Returns a milestone after checking its index against the agreement.
-    function _milestone(uint256 id, uint256 index, Agreement storage a) internal view returns (Milestone storage) {
-        if (index >= a.milestoneCount) revert InvalidIndex();
+    /// @dev Returns a milestone after checking its index against the existing deal.
+    function _milestone(uint256 id, uint256 index, Deal storage d) internal view returns (Milestone storage) {
+        if (index >= d.milestoneCount) revert InvalidIndex();
         return _milestones[id][index];
     }
 
-    /// @dev Requires the caller to be one of the agreement's two counterparties.
-    function _participant(Agreement storage a) internal view {
-        if (msg.sender != a.payer && msg.sender != a.payee) revert Unauthorized();
+    /// @dev Requires an accepted, uncancelled deal.
+    function _active(Deal storage d) internal view {
+        if (d.cancelled) revert Cancelled();
+        if (!d.accepted) revert NotAccepted();
     }
 
-    /// @dev Requires an accepted, uncancelled agreement.
-    function _active(Agreement storage a) internal view {
-        if (a.cancelled) revert Cancelled();
-        if (!a.accepted) revert NotAccepted();
+    /// @dev Requires one of the three nonterminal milestone states.
+    function _requireUnsettled(Milestone storage m) internal view {
+        if (m.status != Status.Funded && m.status != Status.Delivered && m.status != Status.RefundRequested) {
+            revert InvalidStatus();
+        }
     }
 
-    /// @dev Pulls the payer's deposit and verifies the exact balance increase.
+    /// @dev Restores the pre-request state without clearing delivery history or URI.
+    function _restoreAfterRefundRequest(Milestone storage m) internal {
+        if (m.status != Status.RefundRequested) revert InvalidStatus();
+        m.status = m.deliveredAt != 0 ? Status.Delivered : Status.Funded;
+        m.stateAt = uint64(block.timestamp);
+        delete m.refundReason;
+    }
+
+    /// @dev Pulls the buyer's deposit and verifies an exact balance increase.
     function _deposit(uint256 amount) internal {
         uint256 beforeBalance = _balance();
         (bool success, bytes memory result) = usdc.call(
@@ -400,7 +357,7 @@ contract TrustoraEscrow {
         if (afterBalance < beforeBalance || afterBalance - beforeBalance != amount) revert IncorrectDeposit();
     }
 
-    /// @dev Reads the escrow's token balance; unlike transfers, balanceOf returns a uint256.
+    /// @dev Reads this contract's USDC balance; balanceOf must return a uint256.
     function _balance() internal view returns (uint256) {
         (bool success, bytes memory result) = usdc.staticcall(
             abi.encodeWithSelector(bytes4(0x70a08231), address(this))
@@ -409,8 +366,8 @@ contract TrustoraEscrow {
         return abi.decode(result, (uint256));
     }
 
-    /// @dev Accepts only successful empty returns or a canonical ABI true word.
-    /// Malformed return values are failures, never decoding reverts on payout paths.
+    /// @dev Accepts successful empty returns or a canonical ABI true word.
+    /// Malformed boolean returns count as failure rather than causing a decoding revert.
     function _returnedTrue(bool success, bytes memory result) internal pure returns (bool) {
         if (!success) return false;
         if (result.length == 0) return true;
@@ -420,7 +377,7 @@ contract TrustoraEscrow {
         return word == 1;
     }
 
-    /// @dev Attempts a low-level ERC-20 transfer and reports failure without reverting.
+    /// @dev Attempts a low-level USDC transfer, reporting failure without reverting.
     function _transfer(address to, uint256 amount) internal returns (bool) {
         (bool success, bytes memory result) = usdc.call(
             abi.encodeWithSelector(bytes4(0xa9059cbb), to, amount)
@@ -428,7 +385,7 @@ contract TrustoraEscrow {
         return _returnedTrue(success, result);
     }
 
-    /// @dev Pays non-zero amounts immediately, or credits them if the token rejects payment.
+    /// @dev Pays immediately or credits a failed payout; callers settle status first.
     function _pay(address to, uint256 amount) internal {
         if (amount == 0) return;
         if (!_transfer(to, amount)) {

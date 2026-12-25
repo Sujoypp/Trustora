@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 /** One headline figure with a label and an optional note. */
 export function StatCard({ label, value, note, tone }: { label: string; value: ReactNode; note?: ReactNode; tone?: 'teal' | 'blue' | 'gold' }) {
-  const color = tone === 'teal' ? 'var(--emerald)' : tone === 'blue' ? '#60a5fa' : tone === 'gold' ? 'var(--gold)' : 'var(--ink)'
+  const color = tone === 'teal' ? 'var(--emerald)' : tone === 'blue' ? 'var(--accent-hover)' : tone === 'gold' ? 'var(--gold)' : 'var(--ink)'
   return (
     <div className="glass p-5">
       <p className="eyebrow">{label}</p>

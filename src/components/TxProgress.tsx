@@ -58,7 +58,7 @@ export function TxProgress({ phase, txHash, title }: Props) {
   ]
 
   return createPortal(
-    <div className="anim-enter fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(5,7,12,0.8)' }}>
+    <div className="anim-enter fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'var(--scrim)' }}>
       <div role="dialog" aria-modal="true" aria-labelledby="txp-title" className="glass pop-in w-full max-w-sm p-6">
         <h2 id="txp-title" className="text-base font-semibold">
           {title}
@@ -81,7 +81,7 @@ export function TxProgress({ phase, txHash, title }: Props) {
                   }}
                 >
                   {s === 'done' && <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />}
-                  {s === 'active' && <span className="orbit-spinner size-3.5 rounded-full border-2" style={{ borderColor: '#2dd4bf', borderTopColor: 'transparent' }} />}
+                  {s === 'active' && <span className="orbit-spinner size-3.5 rounded-full border-2" style={{ borderColor: 'var(--teal)', borderTopColor: 'transparent' }} />}
                 </span>
                 <div className="min-w-0 text-sm">
                   <p className="font-medium" style={{ color: s === 'todo' ? 'var(--subtle)' : 'var(--ink)' }}>

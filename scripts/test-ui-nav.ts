@@ -25,19 +25,31 @@ document.body.innerHTML = '<div id="root"></div>'
 const root = createRoot(document.getElementById('root')!)
 root.render(React.createElement(WagmiProvider, { config }, React.createElement(QueryClientProvider, { client: queryClient }, React.createElement(App))))
 await wait(1800)
-check(text().includes('Trust Beyond Transactions.'), 'landing shows the hero')
+check(text().includes('Trust Beyond Transactions'), 'landing shows the hero')
 check((text().match(/Coming Soon/g) ?? []).length >= 2, 'landing labels Smart Escrow V2 and Circle Gateway as Coming Soon')
-byText('button', 'Inspect')?.click()
 byText('button', 'Trust Passport')?.click()
 await wait(500)
 check(path() === '/passport', 'landing Trust Passport button enters the app on /passport')
 navigate('/', { replace: true }); await wait(500)
 
+// theme toggle: switches, is saved, and the app keeps working
+const toggle = () => document.querySelector<HTMLElement>('button[aria-label^="Switch to"]')
+check(document.documentElement.dataset.theme === 'dark' || document.documentElement.dataset.theme === undefined, 'the app starts in dark mode')
+toggle()?.click(); await wait(300)
+check(document.documentElement.dataset.theme === 'light', 'the toggle switches to light mode')
+check(localStorage.getItem('trustora:theme') === 'light', 'the choice is saved on this device')
+navigate('/settings', { replace: true }); await wait(900)
+const darkRadio = document.querySelector('[role="radio"]:not([aria-checked="true"])') as HTMLElement | null
+check(!!document.querySelector('[role="radiogroup"][aria-label="Theme"]'), 'Settings has an Appearance choice')
+darkRadio?.click(); await wait(300)
+check(document.documentElement.dataset.theme === 'dark', 'Settings switches back to dark mode')
+navigate('/', { replace: true }); await wait(500)
+
 // overview quick actions -> routes
-const rows: [string, string][] = [['Send USDC', '/send'], ['Receive with QR', '/receive'], ['Create an escrow deal', '/escrow'], ['Open your Trust Passport', '/passport']]
+const rows: [string, string][] = [['Send', '/send'], ['Receive', '/receive'], ['Swap', '/swap'], ['Bridge', '/bridge'], ['New deal', '/escrow'], ['My Deals', '/deals'], ['Trust Score', '/trust-score'], ['Trust Passport', '/passport']]
 for (const [title, to] of rows) {
   navigate('/', { replace: true }); await wait(400)
-  const btn = Array.from(document.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(title)) as HTMLElement | undefined
+  const btn = Array.from(document.querySelectorAll('button')).find((b) => b.querySelector('.display')?.textContent === title) as HTMLElement | undefined
   if (!btn) console.log('  (no button found for', title, ')')
   btn?.click(); await wait(500)
   check(path() === to, `overview action "${title}" opens ${to}`)

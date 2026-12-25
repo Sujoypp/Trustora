@@ -39,7 +39,7 @@ function DealRow({ deal, owner }: { deal: DealView; owner: string }) {
           <p className="text-xs" style={muted}>{STATE_LABEL[dealState(deal)]}</p>
         </div>
       </div>
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-2 text-xs font-medium underline-offset-4 hover:underline" style={{ color: '#2dd4bf' }}>
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-2 text-xs font-medium underline-offset-4 hover:underline" style={{ color: 'var(--teal)' }}>
         {open ? 'Hide proof' : 'Show proof'}
       </button>
       {open && (

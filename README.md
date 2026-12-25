@@ -6,10 +6,15 @@ TRUSTORA is a payment app built for **Arc Mainnet** (chain ID 5042) and the **Ci
 
 Built with [Arc Studio](https://studio.arc.io)
 
+## Look and feel
+
+- **Dark and light mode:** a toggle in the top bar (and in Settings under Appearance) switches themes. The choice is saved on this device and the app starts in dark mode. All colors come from theme variables in `src/index.css`.
+- `bun run test:contrast` checks every text and background pair of both themes against WCAG AA.
+
 ## What is live and what is coming
 
 **Live**
-- **Wallet:** USDC balance, available and locked-in-escrow amounts, Send, Receive with QR codes and payment requests, Circle Swap and the CCTP Bridge.
+- **Wallet:** USDC balance, available and locked-in-escrow amounts, Send, Receive with QR codes and payment requests, Circle Swap and the CCTP V2 Bridge.
 - **Smart Escrow V1** (needs the escrow contract deployed, see below): create a milestone deal, seller accepts and delivers, the buyer releases payment, refund requests and an overdue reclaim for undelivered work.
 - **My Deals:** every deal with its milestone timeline and one clear next step.
 - **Trust Score and Trust Passport:** a reputation calculated only from real onchain records, with a public profile for any wallet.

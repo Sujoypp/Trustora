@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { useAccount, useDisconnect, usePublicClient, useSwitchChain } from 'wagmi'
 import { formatGwei } from 'viem'
 import { toast } from 'sonner'
+import { useTheme } from '@/lib/theme'
 import { SecurityPrefs } from '@/components/SecurityPrefs'
 import { useEscrowDeployment } from '@/hooks/useEscrow'
 import { ESCROW_ADDRESS } from '@/lib/escrow'
 import { navigate } from '@/lib/router'
-import { ExternalLink, LogOut, Network, ShieldCheck, Trash2, TriangleAlert } from 'lucide-react'
+import { ExternalLink, LogOut, Network, ShieldCheck, Trash2, TriangleAlert, Palette } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Section } from '@/components/SettingsParts'
 import { useApp } from '@/lib/appContext'
@@ -75,6 +76,10 @@ export function SettingsPage() {
     <div className="mx-auto max-w-4xl">
       <PageHeader />
       <div className="grid gap-5">
+        <Section icon={<Palette className="size-4" />} title="Appearance">
+          <AppearanceChoice />
+        </Section>
+
         <Section icon={<Network className="size-4" />} title={`${NETWORK_NAME} RPC status`}>
           <div className="mb-4 flex items-center gap-2.5">
             <span className="live-dot size-2.5 rounded-full" style={{ background: status.color }} />
@@ -231,6 +236,27 @@ function EscrowStatus() {
           </a>
         )}
       </div>
+    </div>
+  )
+}
+
+function AppearanceChoice() {
+  const [theme, setTheme] = useTheme()
+  return (
+    <div role="radiogroup" aria-label="Theme" className="inline-flex rounded-xl border p-1" style={{ borderColor: 'var(--border)' }}>
+      {(['dark', 'light'] as const).map((t) => (
+        <button
+          key={t}
+          type="button"
+          role="radio"
+          aria-checked={theme === t}
+          onClick={() => setTheme(t)}
+          className="min-h-10 rounded-lg px-5 text-sm font-semibold capitalize transition-colors"
+          style={{ background: theme === t ? 'var(--accent)' : 'transparent', color: theme === t ? 'var(--accent-contrast)' : 'var(--muted)' }}
+        >
+          {t}
+        </button>
+      ))}
     </div>
   )
 }

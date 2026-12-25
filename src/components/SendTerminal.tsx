@@ -165,7 +165,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
           >
             <Info className="mt-0.5 size-4 shrink-0" style={{ color: 'var(--accent)' }} />
             <p className="flex-1 text-pretty">This form was filled in from a payment link. Check the recipient before you send.</p>
-            <button onClick={() => setShowRequest(false)} aria-label="Dismiss" className="flex size-6 items-center justify-center rounded-md hover:bg-white/10">
+            <button onClick={() => setShowRequest(false)} aria-label="Dismiss" className="flex size-6 items-center justify-center rounded-md hover:bg-[var(--w-10)]">
               <X className="size-4" />
             </button>
           </div>
@@ -222,7 +222,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
               }}
               placeholder="0.00"
               aria-label="Amount in USDC"
-              className="display w-full min-w-0 bg-transparent text-4xl font-bold tabular-nums outline-none placeholder:text-[#64748B]"
+              className="display w-full min-w-0 bg-transparent text-4xl font-bold tabular-nums outline-none placeholder:text-[var(--subtle)]"
             />
             <span className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>
               USDC
@@ -272,7 +272,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
               onChange={(e) => setNote(e.target.value)}
               disabled={busy}
               placeholder="What is this payment for?"
-              className="w-full bg-transparent text-sm outline-none placeholder:text-[#64748B]"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-[var(--subtle)]"
             />
           </div>
         </label>

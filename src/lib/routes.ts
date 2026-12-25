@@ -36,7 +36,7 @@ export const ROUTES: RouteDef[] = [
   { path: '/send', nav: 'send', title: 'Send & Receive', subtitle: 'Instant USDC transfers, QR codes and payment requests.', crumbs: [OVERVIEW, WALLET, { label: 'Send & Receive' }] },
   { path: '/receive', nav: 'receive', title: 'Send & Receive', subtitle: 'Instant USDC transfers, QR codes and payment requests.', crumbs: [OVERVIEW, WALLET, { label: 'Send & Receive' }] },
   { path: '/swap', nav: 'swap', title: 'Circle Swap', subtitle: 'Swap USDC, EURC and cirBTC on Arc Mainnet with a live rate preview.', crumbs: [OVERVIEW, WALLET, { label: 'Circle Swap' }] },
-  { path: '/bridge', nav: 'bridge', title: 'CCTP Bridge', subtitle: 'Move native USDC between Arc Mainnet and other chains with Circle CCTP.', crumbs: [OVERVIEW, WALLET, { label: 'CCTP Bridge' }] },
+  { path: '/bridge', nav: 'bridge', title: 'CCTP V2 Bridge', subtitle: 'Move native USDC between Arc Mainnet and other chains with Circle CCTP.', crumbs: [OVERVIEW, WALLET, { label: 'CCTP V2 Bridge' }] },
   { path: '/escrow', nav: 'escrow', title: 'Escrow', subtitle: 'Create a milestone deal. The USDC is locked until you release it.', crumbs: [OVERVIEW, { label: 'Escrow' }] },
   { path: '/deals', nav: 'deals', title: 'My Deals', subtitle: 'Every deal you take part in, with its milestones and your next step.', crumbs: [OVERVIEW, { label: 'My Deals' }] },
   { path: '/trust-score', nav: 'trustScore', title: 'Trust Score', subtitle: 'A reputation score calculated only from real onchain records.', crumbs: [OVERVIEW, { label: 'Trust Score' }] },

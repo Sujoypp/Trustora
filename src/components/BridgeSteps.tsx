@@ -28,7 +28,7 @@ export function BridgeSteps({ stage, failedAt, from, to }: { stage: BridgeStage;
           >
             <span
               className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold"
-              style={{ borderColor: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? '#2dd4bf' : 'var(--border)', color: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? '#2dd4bf' : 'var(--muted)' }}
+              style={{ borderColor: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? 'var(--teal)' : 'var(--border)', color: failed ? 'var(--danger)' : done ? 'var(--emerald)' : active ? 'var(--teal)' : 'var(--muted)' }}
             >
               {failed ? <X className="size-3.5" aria-hidden="true" /> : done ? <Check className="size-3.5" aria-hidden="true" /> : active ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : i + 1}
             </span>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, Fingerprint, Handshake, LayoutGrid, ListChecks, MoreHorizontal, Settings, ShieldCheck, Wallet, X, type LucideIcon } from 'lucide-react'
 import { BrandMark } from '@/components/Logo'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { prefetchRoute } from '@/lib/prefetch'
 import { navigate, useRoute } from '@/lib/router'
 import { matchRoute, menuItemFor, type NavId } from '@/lib/routes'
@@ -56,14 +57,14 @@ function SideLink({ item, active }: { item: Item; active: boolean }) {
       aria-label={item.label}
       aria-current={active ? 'page' : undefined}
       title={item.label}
-      className="group relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 hover:bg-white/5 lg:px-3.5"
+      className="group relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 hover:bg-[var(--w-05)] lg:px-3.5"
       style={{
         background: active ? 'rgba(59, 130, 246, 0.14)' : undefined,
         color: active ? 'var(--ink)' : 'var(--muted)',
       }}
     >
-      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full" style={{ background: 'linear-gradient(#2dd4bf, #2dd4bf)' }} aria-hidden="true" />}
-      <Icon className="size-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110" style={{ color: active ? '#3b82f6' : undefined }} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
+      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full" style={{ background: 'linear-gradient(var(--teal), var(--teal))' }} aria-hidden="true" />}
+      <Icon className="size-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110" style={{ color: active ? 'var(--accent)' : undefined }} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
       <span className="hidden truncate lg:block">{item.label}</span>
     </button>
   )
@@ -114,7 +115,7 @@ export function Sidebar() {
       <nav
         aria-label="Main"
         className="thin-scroll fixed bottom-0 left-0 top-16 z-30 hidden w-[72px] flex-col gap-4 overflow-y-auto border-r px-2.5 py-4 md:flex lg:w-[248px] lg:px-3"
-        style={{ borderColor: 'var(--border)', background: '#070b14' }}
+        style={{ borderColor: 'var(--border)', background: 'var(--card)' }}
       >
         {GROUPS.map((g) => (
           <div key={g.title} className="space-y-1">
@@ -134,7 +135,7 @@ export function Sidebar() {
         {TABS.map((t) => (
           <TabButton key={t.id} item={t} active={isActive(current, t)} />
         ))}
-        <button type="button" onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={more} className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150 active:scale-95" style={{ color: !inTabs && !more ? '#ffffff' : 'var(--muted)' }}>
+        <button type="button" onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={more} className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150 active:scale-95" style={{ color: !inTabs && !more ? 'var(--ink)' : 'var(--muted)' }}>
           <span className="flex h-7 w-12 items-center justify-center rounded-full" style={{ background: !inTabs ? 'rgba(45,212,191,0.22)' : undefined }}>
             <MoreHorizontal className="size-5" aria-hidden="true" />
           </span>
@@ -144,7 +145,7 @@ export function Sidebar() {
 
       {more && (
         <div className="anim-enter fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="All screens">
-          <button type="button" className="blur-surface absolute inset-0 cursor-default" style={{ background: 'rgba(2, 4, 8, 0.72)' }} onClick={() => setMore(false)} aria-label="Close menu" tabIndex={-1} />
+          <button type="button" className="blur-surface absolute inset-0 cursor-default" style={{ background: 'var(--scrim)' }} onClick={() => setMore(false)} aria-label="Close menu" tabIndex={-1} />
           <div className="sheet-in glass absolute inset-x-0 bottom-0 max-h-[82dvh] overflow-y-auto rounded-b-none p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" style={{ borderRadius: '24px 24px 0 0' }}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="display flex items-center gap-2.5 text-lg font-semibold"><BrandMark className="size-8" />All screens</h2>
@@ -153,6 +154,10 @@ export function Sidebar() {
               </button>
             </div>
             <div className="space-y-4">
+              <div className="flex items-center justify-between rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border)' }}>
+                <span className="text-sm font-medium">Appearance</span>
+                <ThemeToggle />
+              </div>
               {[...GROUPS.slice(1), { title: 'Account', items: [SETTINGS] }].map((g) => (
                 <div key={g.title}>
                   <p className="eyebrow mb-2">{g.title}</p>
@@ -162,7 +167,7 @@ export function Sidebar() {
                       const active = isActive(current, item)
                       return (
                         <button key={item.id} type="button" onClick={() => navigate(item.to)} aria-current={active ? 'page' : undefined} className="glass-inner flex min-h-[76px] flex-col items-center justify-center gap-1.5 px-1 text-center text-[11px] font-semibold leading-tight transition-transform duration-150 active:scale-95" style={{ borderColor: active ? 'var(--border-hot)' : undefined, color: active ? 'var(--ink)' : 'var(--ink-2)' }}>
-                          <Icon className="size-5" style={{ color: active ? '#3b82f6' : 'var(--muted)' }} aria-hidden="true" />
+                          <Icon className="size-5" style={{ color: active ? 'var(--accent)' : 'var(--muted)' }} aria-hidden="true" />
                           {item.label}
                         </button>
                       )

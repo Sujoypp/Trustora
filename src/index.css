@@ -3,29 +3,86 @@
 @tailwind utilities;
 
 /* TRUSTORA design system: Midnight Carbon canvas, #0d1320 cards, Circle sapphire and cyan accents. */
+/* Theme tokens. Dark is the default; [data-theme='light'] overrides them. Components use only these variables. */
 :root {
   --bg: #05070c;
   --card: #0d1320;
+  --card-inner: #0a101c;
   --header: #05070c;
   --line: #1e2a40;
   --ink: #f8fafc;
   --ink-2: #cbd5e1;
   --muted: #94a3b8;
-  --subtle: #64748b;
+  --subtle: #7a889f;
   --border: #1e2a40;
   --border-hot: rgba(45, 212, 191, 0.55);
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
+  --accent-contrast: #05070c;
+  --teal: #2dd4bf;
+  --gold: #e8c47a;
+  --rose: #f472b6;
+  --danger: #fb7185;
+  --amber: #f5b544;
   --sapphire: #3b82f6;
   --sand: #2dd4bf;
   --glacier: #2dd4bf;
   --violet: #64748b;
-  --gold: #e8c47a;
   --cyan: #2dd4bf;
   --emerald: #2dd4bf;
-  --danger: #fb7185;
-  --amber: #f5b544;
+  --glow-a: rgba(59, 130, 246, 0.14);
+  --glow-b: rgba(45, 212, 191, 0.09);
+  --scrim: rgba(2, 4, 8, 0.72);
+  --w-03: rgba(255, 255, 255, 0.03);
+  --w-04: rgba(255, 255, 255, 0.04);
+  --w-05: rgba(255, 255, 255, 0.05);
+  --w-06: rgba(255, 255, 255, 0.06);
+  --w-08: rgba(255, 255, 255, 0.08);
+  --w-10: rgba(255, 255, 255, 0.1);
+  --w-12: rgba(255, 255, 255, 0.12);
+  --w-20: rgba(255, 255, 255, 0.2);
+  --w-50: rgba(255, 255, 255, 0.5);
   --radius: 16px;
+}
+
+:root[data-theme='light'] {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --card-inner: #f1f5fa;
+  --header: #f5f7fb;
+  --line: #e1e7f0;
+  --ink: #0b1220;
+  --ink-2: #334155;
+  --muted: #52607a;
+  --subtle: #64748b;
+  --border: #e1e7f0;
+  --border-hot: rgba(37, 99, 235, 0.5);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --teal: #0f766e;
+  --gold: #a16207;
+  --rose: #be185d;
+  --danger: #dc2626;
+  --amber: #b45309;
+  --sapphire: #2563eb;
+  --sand: #0f766e;
+  --glacier: #0f766e;
+  --violet: #64748b;
+  --cyan: #0f766e;
+  --emerald: #0f766e;
+  --glow-a: rgba(59, 130, 246, 0.13);
+  --glow-b: rgba(20, 184, 166, 0.1);
+  --scrim: rgba(15, 23, 42, 0.45);
+  --w-03: rgba(15, 23, 42, 0.03);
+  --w-04: rgba(15, 23, 42, 0.04);
+  --w-05: rgba(15, 23, 42, 0.05);
+  --w-06: rgba(15, 23, 42, 0.06);
+  --w-08: rgba(15, 23, 42, 0.08);
+  --w-10: rgba(15, 23, 42, 0.1);
+  --w-12: rgba(15, 23, 42, 0.12);
+  --w-20: rgba(15, 23, 42, 0.2);
+  --w-50: rgba(15, 23, 42, 0.5);
 }
 
 * {
@@ -37,14 +94,21 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* A flat, quiet charcoal canvas: no glows, no texture */
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Elegant canvas: two soft static glows over the base color */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: var(--bg);
+  background:
+    radial-gradient(900px 480px at 12% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(720px 420px at 92% -4%, var(--glow-b), transparent 62%),
+    var(--bg);
 }
 
 body {
@@ -100,7 +164,7 @@ p {
   position: relative;
   background: var(--card);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 var(--w-03);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -115,7 +179,7 @@ p {
 
 /* Quiet, inner surfaces: inputs, rows, chips */
 .glass-inner {
-  background: #0a101c;
+  background: var(--card-inner);
   border: 1px solid var(--border);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -139,12 +203,12 @@ p {
   background-color: var(--bg);
 }
 
-/* Primary action: a flat blue button with white text */
+/* Primary action: a flat blue button */
 .cta {
   position: relative;
-  background-color: #3b82f6;
+  background-color: var(--accent);
   background-image: none;
-  color: #ffffff;
+  color: var(--accent-contrast);
   font-weight: 600;
   min-height: 44px;
   border-radius: 12px;
@@ -152,7 +216,7 @@ p {
 }
 
 .cta:hover:not(:disabled) {
-  background-color: #60a5fa;
+  background-color: var(--accent-hover);
 }
 
 .cta:active:not(:disabled) {
@@ -226,9 +290,9 @@ select:focus-visible {
 
 .chip-ok { color: var(--emerald); background: rgba(45,212,191, 0.1); border-color: rgba(45,212,191, 0.28); }
 .chip-warn { color: var(--amber); background: rgba(245, 181, 68, 0.1); border-color: rgba(245, 181, 68, 0.28); }
-.chip-info { color: #2dd4bf; background: rgba(45,212,191, 0.12); border-color: rgba(45,212,191, 0.3); }
+.chip-info { color: var(--teal); background: rgba(45,212,191, 0.12); border-color: rgba(45,212,191, 0.3); }
 .chip-verified { color: var(--gold); background: rgba(232,196,122, 0.1); border-color: rgba(232,196,122, 0.3); }
-.chip-mute { color: var(--muted); background: rgba(255,255,255, 0.05); border-color: rgba(255,255,255, 0.08); }
+.chip-mute { color: var(--muted); background: var(--w-05); border-color: var(--w-08); }
 
 /* Gradient hairline border (static) */
 .gradient-border {
@@ -315,7 +379,7 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255, 0.06), transparent);
+  background: linear-gradient(90deg, transparent, var(--w-06), transparent);
   animation: sweep 1.3s ease-in-out infinite;
 }
 
@@ -387,17 +451,17 @@ select:focus-visible {
 
 /* Toasts follow the palette */
 [data-sonner-toaster] {
-  --normal-bg: #0d1320;
-  --normal-text: #f8fafc;
-  --normal-border: rgba(255,255,255,0.08);
-  --success-bg: #0d1320;
-  --success-text: #2dd4bf;
+  --normal-bg: var(--card);
+  --normal-text: var(--ink);
+  --normal-border: var(--w-08);
+  --success-bg: var(--card);
+  --success-text: var(--teal);
   --success-border: rgba(5, 150, 105, 0.35);
-  --error-bg: #0d1320;
-  --error-text: #fb7185;
+  --error-bg: var(--card);
+  --error-text: var(--danger);
   --error-border: rgba(220, 38, 38, 0.35);
-  --info-bg: #0d1320;
-  --info-text: #2dd4bf;
+  --info-bg: var(--card);
+  --info-text: var(--teal);
   --info-border: rgba(45,212,191, 0.35);
 }
 

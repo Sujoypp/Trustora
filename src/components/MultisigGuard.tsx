@@ -16,7 +16,7 @@ export function MultisigGuard({ guard, onChange, disabled, triggered }: Props) {
   return (
     <div className="rounded-2xl border px-4 py-3" style={{ borderColor: guard.enabled ? 'rgba(244,114,182,0.45)' : 'var(--border)', background: 'rgba(244,114,182,0.04)' }}>
       <div className="flex items-center gap-3">
-        <ShieldCheck className="size-5 shrink-0" style={{ color: '#f472b6' }} />
+        <ShieldCheck className="size-5 shrink-0" style={{ color: 'var(--rose)' }} />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             Multisig 2-of-2 Security Guard
@@ -36,7 +36,7 @@ export function MultisigGuard({ guard, onChange, disabled, triggered }: Props) {
           disabled={disabled}
           onClick={() => onChange({ enabled: !guard.enabled })}
           className="relative h-7 w-12 shrink-0 rounded-full transition-colors"
-          style={{ background: guard.enabled ? '#2dd4bf' : 'rgba(255,255,255,0.12)' }}
+          style={{ background: guard.enabled ? 'var(--teal)' : 'var(--w-12)' }}
         >
           <span className="absolute left-0.5 top-0.5 size-6 rounded-full bg-white transition-transform" style={{ transform: guard.enabled ? 'translateX(20px)' : 'none' }} />
         </button>
@@ -68,7 +68,7 @@ export function MultisigGuard({ guard, onChange, disabled, triggered }: Props) {
               placeholder="Co-signer address (0x...)"
               aria-label="Co-signer address"
               spellCheck={false}
-              className="glass-inner mono min-h-10 rounded-xl bg-transparent px-3 text-xs outline-none placeholder:text-[#64748B]"
+              className="glass-inner mono min-h-10 rounded-xl bg-transparent px-3 text-xs outline-none placeholder:text-[var(--subtle)]"
             />
           </div>
           {cosignerBad && (

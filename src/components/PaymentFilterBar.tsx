@@ -66,13 +66,13 @@ export function PaymentFilterBar({ state, tags, total, shown, showDirection = fa
           placeholder="Search memo, address or hash"
           aria-label="Search payments"
           spellCheck={false}
-          className="min-h-10 w-full bg-transparent text-sm outline-none placeholder:text-[#64748B]"
+          className="min-h-10 w-full bg-transparent text-sm outline-none placeholder:text-[var(--subtle)]"
         />
         {filters.query && (
           <button
             onClick={() => patch({ query: '' })}
             aria-label="Clear search"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full hover:bg-white/10"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full hover:bg-[var(--w-10)]"
             style={{ color: 'var(--muted)' }}
           >
             <X className="size-4" />
@@ -129,7 +129,7 @@ export function PaymentFilterBar({ state, tags, total, shown, showDirection = fa
                 style={{
                   borderColor: on ? 'rgba(244,114,182,0.7)' : 'var(--border)',
                   background: on ? 'rgba(244,114,182,0.16)' : 'transparent',
-                  color: on ? '#f472b6' : 'var(--ink-2)',
+                  color: on ? 'var(--rose)' : 'var(--ink-2)',
                 }}
               >
                 {tag} <span style={{ color: 'var(--subtle)' }}>{count}</span>

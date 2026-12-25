@@ -204,7 +204,7 @@ export function GatewayPanel() {
                         setMode('settle')
                         setQuote(null)
                       }}
-                      className="w-full rounded-lg px-2 py-1.5 text-left transition-colors duration-150 enabled:hover:bg-white/10 disabled:cursor-default"
+                      className="w-full rounded-lg px-2 py-1.5 text-left transition-colors duration-150 enabled:hover:bg-[var(--w-10)] disabled:cursor-default"
                       aria-label={selectable ? `Settle from ${labelOf(r.chain)}` : undefined}
                     >
                       <span className="flex items-center justify-between gap-3 text-sm">
@@ -215,7 +215,7 @@ export function GatewayPanel() {
                         </span>
                         <span className="font-medium tabular-nums">{formatDecimalString(r.amount, 6)} USDC</span>
                       </span>
-                      <span className="mt-1.5 block h-1 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
+                      <span className="mt-1.5 block h-1 overflow-hidden rounded-full" style={{ background: 'var(--w-06)' }}>
                         <span className="block h-full rounded-full" style={{ width: `${share}%`, background: r.chain === 'Arc' ? 'var(--emerald)' : 'var(--cyan)' }} />
                       </span>
                     </button>
@@ -257,7 +257,7 @@ export function GatewayPanel() {
             <label className="eyebrow" htmlFor="gw-dep-chain">Deposit from</label>
             <select id="gw-dep-chain" value={depChain} disabled={busy} onChange={(e) => setDepChain(e.target.value as BridgeChainName)} className="mt-2 w-full bg-transparent text-base font-medium outline-none">
               {BRIDGE_CHAINS.map((c) => (
-                <option key={c.kit} value={c.kit} className="bg-[#0d1320]">{c.label}</option>
+                <option key={c.kit} value={c.kit} className="bg-[var(--card)]">{c.label}</option>
               ))}
             </select>
             <p className="mt-1 text-xs tabular-nums" style={{ color: 'var(--muted)' }}>
@@ -267,7 +267,7 @@ export function GatewayPanel() {
           <div className="glass-inner p-5">
             <label className="eyebrow" htmlFor="gw-dep-amount">Amount</label>
             <div className="mt-2 flex items-center gap-3">
-              <input id="gw-dep-amount" inputMode="decimal" placeholder="0.00" value={depAmount} disabled={busy} onChange={(e) => AMOUNT_RE.test(e.target.value) && setDepAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20" />
+              <input id="gw-dep-amount" inputMode="decimal" placeholder="0.00" value={depAmount} disabled={busy} onChange={(e) => AMOUNT_RE.test(e.target.value) && setDepAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-[var(--subtle)]" />
               <span className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>USDC</span>
             </div>
           </div>
@@ -286,7 +286,7 @@ export function GatewayPanel() {
             ) : (
               <select id="gw-src" value={srcName} disabled={busy} onChange={(e) => { setSrcChain(e.target.value); setQuote(null) }} className="mt-2 w-full bg-transparent text-base font-medium outline-none">
                 {settleRows.map((r) => (
-                  <option key={r.chain} value={r.chain} className="bg-[#0d1320]">{labelOf(r.chain)} · {formatDecimalString(r.amount, 6)} USDC</option>
+                  <option key={r.chain} value={r.chain} className="bg-[var(--card)]">{labelOf(r.chain)} · {formatDecimalString(r.amount, 6)} USDC</option>
                 ))}
               </select>
             )}
@@ -294,7 +294,7 @@ export function GatewayPanel() {
           <div className="glass-inner p-5">
             <label className="eyebrow" htmlFor="gw-amount">Amount to settle on {NETWORK_NAME}</label>
             <div className="mt-2 flex items-center gap-3">
-              <input id="gw-amount" inputMode="decimal" placeholder="0.00" value={amount} disabled={busy || settleRows.length === 0} onChange={(e) => AMOUNT_RE.test(e.target.value) && setAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/20" />
+              <input id="gw-amount" inputMode="decimal" placeholder="0.00" value={amount} disabled={busy || settleRows.length === 0} onChange={(e) => AMOUNT_RE.test(e.target.value) && setAmount(e.target.value)} className="display w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-[var(--subtle)]" />
               <span className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>USDC</span>
             </div>
             {src && (
@@ -315,7 +315,7 @@ export function GatewayPanel() {
               </button>
             </div>
             {custom ? (
-              <input value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="0x..." spellCheck={false} className="mono mt-2 w-full bg-transparent text-sm outline-none placeholder:text-white/25" />
+              <input value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="0x..." spellCheck={false} className="mono mt-2 w-full bg-transparent text-sm outline-none placeholder:text-[var(--subtle)]" />
             ) : (
               <p className="mono mt-1 break-all">{address ?? 'Connect a wallet'}</p>
             )}

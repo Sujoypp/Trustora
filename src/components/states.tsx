@@ -3,8 +3,8 @@ import { Inbox, TriangleAlert, type LucideIcon } from 'lucide-react'
 
 export function EmptyState({ icon: Icon = Inbox, title, description, action }: { icon?: LucideIcon; title: string; description?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-5 py-9 text-center" style={{ borderColor: 'var(--border)', background: 'rgba(8,15,34,0.35)' }}>
-      <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: 'rgba(45,212,191,0.12)', color: '#3b82f6' }}>
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-5 py-9 text-center" style={{ borderColor: 'var(--border)', background: 'var(--w-03)' }}>
+      <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: 'rgba(45,212,191,0.12)', color: 'var(--accent)' }}>
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <div className="space-y-1">
@@ -20,7 +20,7 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action }: {
 export function SuccessMark({ className = 'size-16' }: { className?: string }) {
   return (
     <span className={`success-ring flex items-center justify-center rounded-full ${className}`} style={{ background: 'rgba(45,212,191,0.14)', boxShadow: '0 0 0 1px rgba(45,212,191,0.35)' }} aria-hidden="true">
-      <svg viewBox="0 0 24 24" className="check-draw size-1/2" fill="none" stroke="#2dd4bf" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="check-draw size-1/2" fill="none" stroke="var(--teal)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M5 12.5l4.5 4.5L19 7.5" />
       </svg>
     </span>

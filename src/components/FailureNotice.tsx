@@ -6,7 +6,7 @@ export function FailureNotice({ info, onDismiss }: { info: ErrorInfo | null; onD
   if (!info) return null
   const cancelled = info.kind === 'rejected'
   const Icon = cancelled ? Info : CircleAlert
-  const color = cancelled ? '#2dd4bf' : 'var(--amber)'
+  const color = cancelled ? 'var(--teal)' : 'var(--amber)'
   return (
     <div
       role="alert"

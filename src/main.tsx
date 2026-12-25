@@ -10,6 +10,7 @@
  *  https://studio.arc.io
  */
 
+import { useTheme } from '@/lib/theme'
 import './tracing'
 import './console-capture'
 
@@ -67,6 +68,11 @@ const StudioWatermark = () => (
   </a>
 )
 
+function ThemedToaster() {
+  const [theme] = useTheme()
+  return <Toaster position="top-center" theme={theme} />
+}
+
 installShareSync()
 warmConnectModal()
 
@@ -76,7 +82,7 @@ createRoot(document.getElementById('root')!).render(
       <QueryClientProvider client={queryClient}>
         <App />
         <StudioWatermark />
-        <Toaster position="top-center" theme="dark" />
+        <ThemedToaster />
       </QueryClientProvider>
     </WagmiProvider>
   </StrictMode>,

@@ -13,7 +13,7 @@ const bytes = (s: string) => new TextEncoder().encode(s).length
 const isWebLink = (s: string) => /^https?:\/\//i.test(s)
 
 const STATE_LABEL = { 'awaiting-acceptance': 'Awaiting seller', active: 'Active', completed: 'Completed', cancelled: 'Cancelled' } as const
-const STATE_COLOR = { 'awaiting-acceptance': 'var(--amber)', active: '#60a5fa', completed: 'var(--emerald)', cancelled: 'var(--subtle)' } as const
+const STATE_COLOR = { 'awaiting-acceptance': 'var(--amber)', active: 'var(--accent-hover)', completed: 'var(--emerald)', cancelled: 'var(--subtle)' } as const
 
 const CALLS: Record<ActionSpec['kind'], { fn: string; title: string; success: string }> = {
   accept: { fn: 'acceptDeal', title: 'Accepting the deal', success: 'Deal accepted' },
@@ -41,7 +41,7 @@ const CONFIRM_TEXT: Partial<Record<ActionSpec['kind'], string>> = {
 function Step({ status }: { status: number }) {
   const done = status === STATUS.Released
   const refunded = status === STATUS.Refunded
-  const color = done ? 'var(--emerald)' : refunded ? 'var(--subtle)' : status === STATUS.RefundRequested ? 'var(--amber)' : '#60a5fa'
+  const color = done ? 'var(--emerald)' : refunded ? 'var(--subtle)' : status === STATUS.RefundRequested ? 'var(--amber)' : 'var(--accent-hover)'
   return (
     <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full" style={{ background: `color-mix(in srgb, ${color} 18%, transparent)`, color }} aria-hidden="true">
       {done ? <Check className="size-3.5" /> : refunded ? <Undo2 className="size-3.5" /> : <CircleDot className="size-3.5" />}
@@ -141,7 +141,7 @@ export function DealCard({ deal, me, now, tx }: { deal: DealView; me?: string; n
                 <p className="mt-1 break-all text-xs">
                   Delivery:{' '}
                   {isWebLink(m.deliverableUri) ? (
-                    <a href={m.deliverableUri} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 underline underline-offset-2" style={{ color: '#2dd4bf' }}>
+                    <a href={m.deliverableUri} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 underline underline-offset-2" style={{ color: 'var(--teal)' }}>
                       {m.deliverableUri} <ExternalLink className="size-3" aria-hidden="true" />
                     </a>
                   ) : (
@@ -191,7 +191,7 @@ export function DealCard({ deal, me, now, tx }: { deal: DealView; me?: string; n
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs" style={muted}>
         <span>Created {fullDate(deal.createdAt)}</span>
-        <button type="button" onClick={() => setShowDetails((v) => !v)} aria-expanded={showDetails} className="font-medium underline-offset-4 hover:underline" style={{ color: '#2dd4bf' }}>
+        <button type="button" onClick={() => setShowDetails((v) => !v)} aria-expanded={showDetails} className="font-medium underline-offset-4 hover:underline" style={{ color: 'var(--teal)' }}>
           {showDetails ? 'Hide proof' : 'Show proof'}
         </button>
       </div>

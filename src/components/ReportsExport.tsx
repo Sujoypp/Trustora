@@ -33,7 +33,7 @@ function Choice<T extends string>({ label, value, onChange, options }: { label: 
             style={{
               borderColor: value === o.id ? 'rgba(45,212,191,0.6)' : 'var(--border)',
               background: value === o.id ? 'rgba(45,212,191,0.2)' : 'transparent',
-              color: value === o.id ? '#f8fafc' : 'var(--muted)',
+              color: value === o.id ? 'var(--ink)' : 'var(--muted)',
             }}
           >
             {o.label}

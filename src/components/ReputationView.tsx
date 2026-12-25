@@ -11,8 +11,8 @@ export function ScoreRing({ score, tier, size = 168 }: { score: number; tier: st
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`Trust Score ${score} out of 100, ${tier}`}>
       <svg viewBox="0 0 128 128" className="size-full -rotate-90">
-        <circle cx="64" cy="64" r={r} fill="none" stroke="#1e2a40" strokeWidth="10" />
-        <circle cx="64" cy="64" r={r} fill="none" stroke="#3b82f6" strokeWidth="10" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} />
+        <circle cx="64" cy="64" r={r} fill="none" stroke="var(--line)" strokeWidth="10" />
+        <circle cx="64" cy="64" r={r} fill="none" stroke="var(--accent)" strokeWidth="10" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="display text-4xl font-bold tabular-nums">{score}</span>
@@ -31,8 +31,8 @@ export function FactorList({ reputation }: { reputation: Reputation }) {
             <p className="text-sm font-semibold">{f.label}</p>
             <p className="text-sm font-semibold tabular-nums">{f.points}<span style={muted}> / {f.max}</span></p>
           </div>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full" style={{ background: '#1e2a40' }}>
-            <div className="h-full rounded-full" style={{ width: `${(f.points / f.max) * 100}%`, background: '#3b82f6' }} />
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full" style={{ background: 'var(--line)' }}>
+            <div className="h-full rounded-full" style={{ width: `${(f.points / f.max) * 100}%`, background: 'var(--accent)' }} />
           </div>
           <p className="mt-1.5 text-xs" style={muted}>{f.detail}</p>
         </li>

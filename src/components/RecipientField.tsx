@@ -57,7 +57,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
           spellCheck={false}
           autoComplete="off"
           disabled={disabled}
-          className="mono min-h-12 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#64748B]"
+          className="mono min-h-12 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--subtle)]"
         />
         {address && (
           <button
@@ -68,7 +68,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
             aria-label="Saved contacts"
             title="Saved contacts"
             className="ghost-btn flex size-10 shrink-0 items-center justify-center rounded-xl border"
-            style={{ borderColor: open ? 'var(--border-hot)' : 'var(--border)', color: open ? '#2dd4bf' : 'var(--muted)' }}
+            style={{ borderColor: open ? 'var(--border-hot)' : 'var(--border)', color: open ? 'var(--teal)' : 'var(--muted)' }}
           >
             <BookUser className="size-4" />
           </button>
@@ -102,7 +102,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
                       onChange(c.address)
                       setOpen(false)
                     }}
-                    className="flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-left transition-colors duration-150 hover:bg-white/10"
+                    className="flex min-h-10 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-left transition-colors duration-150 hover:bg-[var(--w-10)]"
                   >
                     <span className="truncate text-sm font-medium">{c.name}</span>
                     <span className="mono shrink-0 text-xs" style={{ color: 'var(--muted)' }}>
@@ -126,7 +126,7 @@ export function RecipientField({ value, onChange, disabled }: Props) {
                 }}
                 placeholder="Name this address"
                 aria-label="Contact name"
-                className="glass-inner min-h-10 min-w-0 flex-1 rounded-lg bg-transparent px-3 text-sm outline-none placeholder:text-[#64748B]"
+                className="glass-inner min-h-10 min-w-0 flex-1 rounded-lg bg-transparent px-3 text-sm outline-none placeholder:text-[var(--subtle)]"
               />
               <button type="button" onClick={save} className="cta min-h-10 px-4 text-sm font-semibold">
                 Save contact

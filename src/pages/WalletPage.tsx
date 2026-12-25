@@ -65,7 +65,7 @@ export function WalletPage() {
               { label: 'Bridge', note: 'Move USDC with Circle CCTP', icon: Network, to: '/bridge' },
             ].map((a) => (
               <button key={a.to} type="button" onClick={() => navigate(a.to)} className="glass glass-hover flex flex-col gap-2 p-5 text-left transition-transform duration-150 hover:-translate-y-0.5">
-                <a.icon className="size-6" style={{ color: '#60a5fa' }} aria-hidden="true" />
+                <a.icon className="size-6" style={{ color: 'var(--accent-hover)' }} aria-hidden="true" />
                 <span className="display font-semibold">{a.label}</span>
                 <span className="text-xs" style={muted}>{a.note}</span>
               </button>
@@ -79,7 +79,7 @@ export function WalletPage() {
         <section aria-label="Recent transactions">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="display text-xl font-semibold">Recent transactions</h2>
-            <button type="button" onClick={() => navigate('/activity')} className="text-sm font-medium" style={{ color: '#2dd4bf' }}>
+            <button type="button" onClick={() => navigate('/activity')} className="text-sm font-medium" style={{ color: 'var(--teal)' }}>
               Open Activity
             </button>
           </div>
@@ -89,7 +89,7 @@ export function WalletPage() {
             <ul className="glass divide-y" style={{ borderColor: 'var(--border)' }}>
               {recent.map((p) => (
                 <li key={p.id} style={{ borderColor: 'var(--border)' }}>
-                  <button type="button" onClick={() => app.openReceipt(paymentToReceipt(p))} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/5">
+                  <button type="button" onClick={() => app.openReceipt(paymentToReceipt(p))} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--w-05)]">
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold">{p.label ?? (p.direction === 'received' ? 'Received' : 'Sent')}</span>
                       <span className="block text-xs" style={muted}>{timeAgo(p.timestamp)}</span>

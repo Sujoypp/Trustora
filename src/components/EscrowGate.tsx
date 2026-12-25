@@ -49,7 +49,7 @@ export function EscrowGate({ children }: { children: ReactNode }) {
           ))}
         </ul>
         {ESCROW_ADDRESS && (
-          <a href={buildAddressExplorerUrl(CHAIN_ID, ESCROW_ADDRESS)} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline-offset-4 hover:underline" style={{ color: '#2dd4bf' }}>
+          <a href={buildAddressExplorerUrl(CHAIN_ID, ESCROW_ADDRESS)} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline-offset-4 hover:underline" style={{ color: 'var(--teal)' }}>
             Open this address in the Arc Explorer
           </a>
         )}
@@ -61,7 +61,7 @@ export function EscrowGate({ children }: { children: ReactNode }) {
   return (
     <div className="glass space-y-5 p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: 'rgba(59,130,246,0.14)', color: '#60a5fa' }}>
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: 'rgba(59,130,246,0.14)', color: 'var(--accent-hover)' }}>
           <Handshake className="size-6" aria-hidden="true" />
         </span>
         <div>

@@ -29,7 +29,7 @@ export function Logo({ size = 'sm', interactive = true }: Props) {
   const content = (
     <>
       <BrandMark className={lg ? 'h-14 w-auto' : xs ? 'h-7 w-auto' : 'h-10 w-auto'} />
-      <span className={`shrink-0 whitespace-nowrap font-semibold ${lg ? 'text-2xl' : xs ? 'text-sm' : 'text-lg'}`} style={{ color: '#ffffff', letterSpacing: '0.2em', lineHeight: 1, fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>
+      <span className={`shrink-0 whitespace-nowrap font-semibold ${lg ? 'text-2xl' : xs ? 'text-sm' : 'text-lg'}`} style={{ color: 'var(--ink)', letterSpacing: '0.2em', lineHeight: 1, fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>
         TRUSTORA
       </span>
     </>

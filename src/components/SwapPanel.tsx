@@ -161,7 +161,7 @@ export function SwapPanel() {
           </label>
           <select aria-label="Token to pay with" value={from} onChange={(e) => pick('from', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">
             {TOKENS.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[#0d1320]">
+              <option key={t.id} value={t.id} className="bg-[var(--card)]">
                 {t.label}
               </option>
             ))}
@@ -179,7 +179,7 @@ export function SwapPanel() {
               setFailure(null)
             }
           }}
-          className="display mt-2 w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-white/25"
+          className="display mt-2 w-full bg-transparent text-3xl font-semibold tabular-nums outline-none placeholder:text-[var(--subtle)]"
         />
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Quick amounts">
           {presets.map((preset) => (
@@ -217,7 +217,7 @@ export function SwapPanel() {
           <span className="eyebrow">You receive (estimate)</span>
           <select aria-label="Token to receive" value={to} onChange={(e) => pick('to', e.target.value as TokenId)} className="glass-inner rounded-lg bg-transparent px-2 py-1 text-sm font-semibold">
             {TOKENS.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[#0d1320]">
+              <option key={t.id} value={t.id} className="bg-[var(--card)]">
                 {t.label}
               </option>
             ))}

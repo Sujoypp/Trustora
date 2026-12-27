@@ -13,36 +13,30 @@ Built with [Arc Studio](https://studio.arc.io)
 
 ## What is live and what is coming
 
+Every feature carries one honest status in the app (Live, Beta, Setup needed or Coming Soon), kept in `src/lib/featureStatus.ts`.
+
 **Live**
-- **Wallet:** USDC balance, available and locked-in-escrow amounts, Send, Receive with QR codes and payment requests, Circle Swap and the CCTP V2 Bridge.
-- **Smart Escrow V1** (needs the escrow contract deployed, see below): create a milestone deal, seller accepts and delivers, the buyer releases payment, refund requests and an overdue reclaim for undelivered work.
-- **My Deals:** every deal with its milestone timeline and one clear next step.
-- **Trust Score and Trust Passport:** a reputation calculated only from real onchain records, with a public profile for any wallet.
-- **Activity:** a searchable payment history with digital receipts, PDF receipts and exports.
+- **Wallet:** USDC balance, available and locked-in-escrow amounts, Send, Receive with QR codes and payment requests.
+- **Transaction History:** sent and received payments with receipts, PDF receipts and exports.
+- **Circle Swap** and the **CCTP V2 Bridge**, through Circle App Kit.
+- **Trust Score and Trust Passport:** a reputation calculated only from real onchain records.
+
+**Beta** (quotes and safety checks are tested against the live services; a first real transaction has not been confirmed yet)
+- **Uniswap** swaps between USDC and EURC across every live v3 and v4 pool, with price-impact warnings, a 1% slippage cap, Permit2 and a simulation before sending.
+- **LI.FI Bridge** between Arc and Ethereum, Base, Arbitrum, Optimism, Polygon and Avalanche. A route is refused if it calls an unexpected contract, targets the wrong chain or promises more than you send.
+- **Lending:** Morpho vaults for USDC and EURC on Arc through Circle Earn, with live yields, liquidity and risk notes.
+
+**Setup needed**
+- **Smart Escrow V1** (create a milestone deal, seller accepts and delivers, the buyer releases payment, refund requests and an overdue reclaim) and **My Deals**: live only after you deploy the escrow contract, see below.
+- **Across:** its API now needs a secret key, which a browser-only app cannot keep private. Nothing sends a transaction through Across. LI.FI already includes Across routes.
 
 **Coming Soon** (labeled in the app and not available): Smart Escrow V2 (advanced milestone automation, improved dispute resolution, enhanced payment protection) and the Circle Gateway integration. The Gateway code is kept in the repository but is not routed.
 
-## Smart Escrow V1 setup
-
-The escrow contract is `contracts/TrustoraEscrow.sol`. Nothing is deployed for you.
-
-1. `forge build` and `forge test` (168 escrow tests).
-2. Deploy `TrustoraEscrow` from your own wallet, for example in Remix. The only constructor argument is the Arc Mainnet USDC address `0x3600000000000000000000000000000000000000`.
-3. Set `VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET` to the new address (in `.env` and in your hosting provider), then restart and redeploy.
-4. The app checks the network (chain 5042), the contract code and the USDC address before it enables Escrow. Settings shows the result.
-
-Version 1 has no arbiter and no automatic release: delivered work stays locked until the buyer releases it or the seller approves a refund. The reviews so far are automated and AI-assisted, not an independent audit. Get an audit before holding meaningful funds.
-
-## Live application and contract
-
-- **Live app:** [trustora.site](https://trustora.site)
-- **Network:** Arc Mainnet (chain ID 5042)
 - **Payment contract:** `0x2cfE548823cD4e0dDaA69bAFD15f5bc1F32d6dDa`. Open it on the Arc Explorer from the Smart Contract Inspector. The contract has no owner and no fees. Whether its source is published as verified depends on the deployer submitting it on the explorer; the app only shows "verified" when the explorer reports it.
 
 ## Key features
 
 - **Unified USDC balance:** your Arc Mainnet USDC with a USD, EUR or GBP display, a "Circle Native USDC" check, and a "USDC by chain" breakdown for Arc Mainnet, Ethereum, Base and Arbitrum.
-- **Circle Gateway:** one unified USDC balance across chains. See your Gateway balance by chain, deposit USDC from a supported chain, and settle it onto Arc Mainnet through Circle's Forwarding Service, with a live fee estimate before you sign. It uses Circle's App Kit, and you sign every step in your wallet.
 - **Send, Receive and Payment Requests:** USDC transfers with quick amounts (10, 50, 100, MAX), saved contacts, a live USDC network fee estimate and a total cost preview. Receive with a QR code and one-click address copy, or create a payment request (amount plus memo) as a shareable link and message.
 - **Circle Swap:** swap USDC, EURC and cirBTC on Arc Mainnet with a live rate, quick amounts and a fee preview, using Circle's App Kit.
 - **CCTP Native USDC Bridge:** move native USDC between Arc Mainnet and other chains with Circle's Cross-Chain Transfer Protocol, tracked as Initiate, Attestation and Complete, with amount validation against your real source-chain balance.
@@ -84,12 +78,15 @@ Copy `.env.example` to `.env` and fill in what you have deployed. Restart the de
 - `VITE_TRUSTORA_PAY_ADDRESS_MAINNET`: your TrustoraPay contract on Arc Mainnet. Sending and history stay paused until it is set.
 - `VITE_TRUSTORA_PAY_DEPLOY_BLOCK_MAINNET`: the block it was deployed at. History scans start here.
 - `VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET`: your Smart Escrow V1 contract on Arc Mainnet. Escrow, My Deals, locked balance, Trust Score deals and Trust Passport history stay empty until it is set and passes the app's checks.
+- `VITE_LIFI_API_KEY` (optional): a LI.FI API key for higher rate limits. LI.FI works without one. It is visible in the browser, so never use a key that needs to stay secret.
 - `RPC_PROXY_BASE_URL`, `RPC_PROXY_TOKEN`, `RPC_PROXY_CHAINS`: provisioned by Arc Studio. Optional outside Arc Studio.
 
 ## Scripts
 
 - `bun run test:logic`: checks the PDF receipt writer, the deal next-step rules and the reputation score.
 - `bun run test:ui`: clicks every button, checks navigation, and runs the Send flow, the forms and the full escrow flow through the app on a local test node with a test token (needs `anvil` and `forge build`; it never touches Arc Mainnet).
+- `bun run test:trade`: read-only checks of the Uniswap pools and calldata (simulated with state overrides), the LI.FI quotes and safety rules, and the Circle Earn vault list, all against live services. No transaction is sent.
+- `bun run test:contrast`: WCAG contrast checks for both themes.
 - `bun run test:chain`: read-only checks against the real Arc Mainnet (chain id, Circle USDC, Multicall3, the payment router, cross-chain USDC reads, the history scan and the index file).
 - `bun run index:router`: rebuilds `public/router-index.json`, every payment the router has emitted so far. The app loads it first and scans only the blocks since. Arc Mainnet's public RPC rejects log ranges above 10,000 blocks and allows about 3 requests per second, so run this before each deploy to keep first loads fast.
 

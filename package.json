@@ -17,7 +17,8 @@
     "test:chain": "bun scripts/verify-chain.ts",
     "index:router": "bun scripts/build-router-index.ts",
     "test:ui": "bun scripts/test-ui-clicks.ts && bun scripts/test-ui-nav.ts && bun scripts/test-send-flow.ts && bun scripts/test-forms.ts && bun scripts/test-escrow-flow.ts",
-    "test:contrast": "bun scripts/check-contrast.ts"
+    "test:contrast": "bun scripts/check-contrast.ts",
+    "test:trade": "bun scripts/test-uniswap.ts && bun scripts/test-lifi.ts && bun scripts/test-earn.ts"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.19.2",

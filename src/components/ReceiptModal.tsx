@@ -164,7 +164,7 @@ export function ReceiptModal({ receipt, onClose }: Props) {
               onClick={() => void downloadPdf()}
               disabled={pdfBusy}
               className="ghost-btn flex min-h-10 items-center justify-center gap-1.5 border text-sm font-semibold"
-              style={{ borderColor: 'rgba(45,212,191,0.45)', color: 'var(--ink)' }}
+              style={{ borderColor: 'rgba(61,220,151,0.45)', color: 'var(--ink)' }}
               title="A PDF with the transaction hash, a QR code and a link anyone can use to verify it"
             >
               <FileDown className="size-4" aria-hidden="true" />

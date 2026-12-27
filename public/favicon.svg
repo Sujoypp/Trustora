@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 40 204 232">
-  <polygon points="190,48 284,102 284,210 190,264 96,210 96,102" fill="none" stroke="#2A3A55" stroke-width="3"/>
-  <polygon points="128,108 187,108 187,230 165,217 165,132 128,132" fill="#3B82F6"/>
-  <polygon points="193,108 252,108 252,132 215,132 215,217 193,230" fill="#2DD4BF"/>
-  <polygon points="190,237 200,247 190,257 180,247" fill="#E8C47A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="g" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3DDC97"/>
+      <stop offset="1" stop-color="#8D92FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#g)"/>
+  <path d="M13 14h22a2.5 2.5 0 0 1 0 5H26.5v14.5a2.5 2.5 0 0 1-5 0V19H13a2.5 2.5 0 0 1 0-5Z" fill="#0A0B0E"/>
+  <circle cx="35.5" cy="34.5" r="3.4" fill="#0A0B0E"/>
 </svg>

@@ -25,7 +25,7 @@ document.body.innerHTML = '<div id="root"></div>'
 const root = createRoot(document.getElementById('root')!)
 root.render(React.createElement(WagmiProvider, { config }, React.createElement(QueryClientProvider, { client: queryClient }, React.createElement(App))))
 await wait(1800)
-check(text().includes('Trust Beyond Transactions'), 'landing shows the hero')
+check(/Trust beyond\s*transactions/i.test(text()), 'landing shows the hero')
 check((text().match(/Coming Soon/g) ?? []).length >= 2, 'landing labels Smart Escrow V2 and Circle Gateway as Coming Soon')
 byText('button', 'Trust Passport')?.click()
 await wait(500)

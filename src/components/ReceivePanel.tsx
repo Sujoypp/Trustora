@@ -136,7 +136,7 @@ export function ReceivePanel({ address }: { address?: string }) {
               onClick={() => setQrMode(m)}
               className="min-h-9 rounded-full px-4 text-xs font-semibold capitalize transition-colors"
               style={{
-                background: qrMode === m ? 'rgba(45,212,191,0.25)' : 'transparent',
+                background: qrMode === m ? 'rgba(61,220,151,0.25)' : 'transparent',
                 color: qrMode === m ? 'var(--ink)' : 'var(--muted)',
               }}
             >

@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowRight, ArrowUpRight, Fingerprint, Handshake, Layers, ListChecks, Network, QrCode, Repeat, ShieldCheck, Sparkles, Wallet as WalletIcon, type LucideIcon } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, ArrowUpRight, Fingerprint, Handshake, Landmark, Layers, ListChecks, Network, QrCode, Repeat, ShieldCheck, Sparkles, Wallet as WalletIcon, type LucideIcon } from 'lucide-react'
 import { ComingSoon } from '@/components/ComingSoon'
 import { StatusPill } from '@/components/ActivityFeed'
 import { EmptyState, Skeleton } from '@/components/states'
@@ -26,8 +26,9 @@ interface Tool {
 const MONEY: Tool[] = [
   { icon: ArrowUpRight, title: 'Send', text: 'Pay anyone in USDC', to: '/send' },
   { icon: QrCode, title: 'Receive', text: 'QR and payment requests', to: '/receive' },
-  { icon: Repeat, title: 'Swap', text: 'USDC, EURC, cirBTC', to: '/swap' },
-  { icon: Network, title: 'Bridge', text: 'CCTP V2 across chains', to: '/bridge' },
+  { icon: Repeat, title: 'Swap', text: 'Circle Swap and Uniswap', to: '/swap' },
+  { icon: Network, title: 'Bridge', text: 'CCTP V2 and LI.FI', to: '/bridge' },
+  { icon: Landmark, title: 'Lending', text: 'Earn in Morpho vaults', to: '/lending' },
 ]
 
 const TRUST: Tool[] = [
@@ -41,7 +42,7 @@ function ToolGrid({ title, tools }: { title: string; tools: Tool[] }) {
   return (
     <section aria-label={title}>
       <h2 className="eyebrow">{title}</h2>
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className={`mt-3 grid grid-cols-2 gap-3 ${tools.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
         {tools.map((t) => (
           <button key={t.to} type="button" onClick={() => navigate(t.to)} className="glass glass-hover group flex min-h-[104px] flex-col items-start justify-between p-4 text-left transition-transform duration-200 hover:-translate-y-0.5">
             <span className="flex size-9 items-center justify-center rounded-xl" style={{ background: 'var(--w-05)', color: 'var(--accent-hover)' }}>
@@ -88,7 +89,7 @@ export function OverviewPage() {
         <div className="glass flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="display text-xl font-semibold">Connect your wallet</h2>
-            <p className="mt-1 max-w-xl text-sm" style={muted}>Your balance, deals and Trust Score are read from your wallet's address. TRUSTORA never holds your keys or funds.</p>
+            <p className="mt-1 max-w-xl text-sm" style={muted}>Your balance, deals and Trust Score are read from your wallet's address. Trustora never holds your keys or funds.</p>
           </div>
           <ConnectKitButton.Custom>
             {({ show }) => (

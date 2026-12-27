@@ -38,7 +38,7 @@ function Segment<T extends string>({
               onClick={() => onChange(o.id)}
               className="min-h-8 rounded-full px-3 text-xs font-semibold transition-all"
               style={{
-                background: active ? 'rgba(45,212,191,0.3)' : 'transparent',
+                background: active ? 'rgba(61,220,151,0.3)' : 'transparent',
                 color: active ? 'var(--ink)' : 'var(--muted)',
                 }}
             >

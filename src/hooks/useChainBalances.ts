@@ -18,7 +18,7 @@ export interface ChainBalance {
 }
 
 const clients = new Map<number, PublicClient>()
-function clientFor(chainId: number): PublicClient {
+export function clientFor(chainId: number): PublicClient {
   let client = clients.get(chainId)
   if (!client) {
     const chain = getChain(chainId)

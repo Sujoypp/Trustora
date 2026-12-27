@@ -11,6 +11,7 @@ export type NavId =
   | 'receive'
   | 'swap'
   | 'bridge'
+  | 'lending'
   | 'contract'
 
 export interface Crumb {
@@ -35,8 +36,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/wallet', nav: 'wallet', title: 'Wallet', subtitle: 'Your USDC balance, what is locked in escrow, and everything you can do with it.', crumbs: [OVERVIEW, { label: 'Wallet' }] },
   { path: '/send', nav: 'send', title: 'Send & Receive', subtitle: 'Instant USDC transfers, QR codes and payment requests.', crumbs: [OVERVIEW, WALLET, { label: 'Send & Receive' }] },
   { path: '/receive', nav: 'receive', title: 'Send & Receive', subtitle: 'Instant USDC transfers, QR codes and payment requests.', crumbs: [OVERVIEW, WALLET, { label: 'Send & Receive' }] },
-  { path: '/swap', nav: 'swap', title: 'Circle Swap', subtitle: 'Swap USDC, EURC and cirBTC on Arc Mainnet with a live rate preview.', crumbs: [OVERVIEW, WALLET, { label: 'Circle Swap' }] },
-  { path: '/bridge', nav: 'bridge', title: 'CCTP V2 Bridge', subtitle: 'Move native USDC between Arc Mainnet and other chains with Circle CCTP.', crumbs: [OVERVIEW, WALLET, { label: 'CCTP V2 Bridge' }] },
+  { path: '/swap', nav: 'swap', title: 'Swap', subtitle: 'Swap USDC and EURC on Arc Mainnet with Circle Swap or Uniswap.', crumbs: [OVERVIEW, { label: 'Swap' }] },
+  { path: '/bridge', nav: 'bridge', title: 'Bridge', subtitle: 'Move USDC between Arc Mainnet and other chains with CCTP V2 or LI.FI.', crumbs: [OVERVIEW, { label: 'Bridge' }] },
+  { path: '/lending', nav: 'lending', title: 'Lending', subtitle: 'Earn on USDC and EURC in Morpho vaults on Arc through Circle Earn.', crumbs: [OVERVIEW, { label: 'Lending' }] },
   { path: '/escrow', nav: 'escrow', title: 'Escrow', subtitle: 'Create a milestone deal. The USDC is locked until you release it.', crumbs: [OVERVIEW, { label: 'Escrow' }] },
   { path: '/deals', nav: 'deals', title: 'My Deals', subtitle: 'Every deal you take part in, with its milestones and your next step.', crumbs: [OVERVIEW, { label: 'My Deals' }] },
   { path: '/trust-score', nav: 'trustScore', title: 'Trust Score', subtitle: 'A reputation score calculated only from real onchain records.', crumbs: [OVERVIEW, { label: 'Trust Score' }] },
@@ -52,7 +54,7 @@ export function matchRoute(path: string): RouteDef | undefined {
 
 /** Which main menu item a screen belongs to. */
 export function menuItemFor(nav: NavId | undefined): NavId | undefined {
-  if (nav === 'send' || nav === 'receive' || nav === 'swap' || nav === 'bridge') return 'wallet'
+  if (nav === 'send' || nav === 'receive') return 'wallet'
   if (nav === 'contract') return 'activity'
   return nav
 }

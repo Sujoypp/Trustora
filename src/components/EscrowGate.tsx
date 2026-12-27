@@ -36,7 +36,7 @@ export function EscrowGate({ children }: { children: ReactNode }) {
         <ul className="space-y-2">
           {deployment.checks.map((c) => (
             <li key={c.id} className="flex items-start gap-3 text-sm">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full" style={{ background: c.ok ? 'rgba(45,212,191,0.15)' : 'rgba(251,113,133,0.15)', color: c.ok ? 'var(--emerald)' : 'var(--danger)' }}>
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full" style={{ background: c.ok ? 'rgba(61,220,151,0.15)' : 'rgba(251,113,133,0.15)', color: c.ok ? 'var(--emerald)' : 'var(--danger)' }}>
                 {c.ok ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}
               </span>
               <span>
@@ -61,7 +61,7 @@ export function EscrowGate({ children }: { children: ReactNode }) {
   return (
     <div className="glass space-y-5 p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: 'rgba(59,130,246,0.14)', color: 'var(--accent-hover)' }}>
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: 'rgba(61,220,151,0.14)', color: 'var(--accent-hover)' }}>
           <Handshake className="size-6" aria-hidden="true" />
         </span>
         <div>

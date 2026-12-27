@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Activity, Fingerprint, Handshake, LayoutGrid, ListChecks, MoreHorizontal, Settings, ShieldCheck, Wallet, X, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowLeftRight, Fingerprint, Handshake, Landmark, LayoutGrid, ListChecks, Repeat, MoreHorizontal, Settings, ShieldCheck, Wallet, X, type LucideIcon } from 'lucide-react'
 import { BrandMark } from '@/components/Logo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { prefetchRoute } from '@/lib/prefetch'
@@ -21,28 +21,31 @@ const GROUPS: { title: string; items: Item[] }[] = [
     items: [
       { id: 'overview', label: 'Overview', short: 'Overview', to: '/', icon: LayoutGrid },
       { id: 'wallet', label: 'Wallet', short: 'Wallet', to: '/wallet', icon: Wallet },
+      { id: 'activity', label: 'Activity', short: 'Activity', to: '/activity', icon: Activity },
     ],
   },
   {
-    title: 'Escrow',
+    title: 'Trade',
+    items: [
+      { id: 'swap', label: 'Swap', short: 'Swap', to: '/swap', icon: Repeat },
+      { id: 'bridge', label: 'Bridge', short: 'Bridge', to: '/bridge', icon: ArrowLeftRight },
+    ],
+  },
+  { title: 'Earn', items: [{ id: 'lending', label: 'Lending', short: 'Lending', to: '/lending', icon: Landmark }] },
+  {
+    title: 'Trust',
     items: [
       { id: 'escrow', label: 'Escrow', short: 'Escrow', to: '/escrow', icon: Handshake },
       { id: 'deals', label: 'My Deals', short: 'Deals', to: '/deals', icon: ListChecks },
-    ],
-  },
-  {
-    title: 'Reputation',
-    items: [
       { id: 'trustScore', label: 'Trust Score', short: 'Score', to: '/trust-score', icon: ShieldCheck },
       { id: 'passport', label: 'Trust Passport', short: 'Passport', to: '/passport', icon: Fingerprint },
     ],
   },
-  { title: 'Records', items: [{ id: 'activity', label: 'Activity', short: 'Activity', to: '/activity', icon: Activity }] },
 ]
 
 const SETTINGS: Item = { id: 'settings', label: 'Settings', short: 'Settings', to: '/settings', icon: Settings }
 const ALL = [...GROUPS.flatMap((g) => g.items), SETTINGS]
-const TABS: Item[] = [ALL[0], ALL[1], ALL[2], ALL[3]]
+const TABS: Item[] = [ALL[0], ALL[1], ALL[3], ALL[4]]
 
 const isActive = (current: NavId | undefined, item: Item) => menuItemFor(current) === item.id
 
@@ -59,7 +62,7 @@ function SideLink({ item, active }: { item: Item; active: boolean }) {
       title={item.label}
       className="group relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 hover:bg-[var(--w-05)] lg:px-3.5"
       style={{
-        background: active ? 'rgba(59, 130, 246, 0.14)' : undefined,
+        background: active ? 'rgba(61,220,151, 0.14)' : undefined,
         color: active ? 'var(--ink)' : 'var(--muted)',
       }}
     >
@@ -81,7 +84,7 @@ function TabButton({ item, active }: { item: Item; active: boolean }) {
       className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150 active:scale-95"
       style={{ color: active ? 'var(--ink)' : 'var(--muted)' }}
     >
-      <span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150" style={{ background: active ? 'rgba(45,212,191,0.22)' : undefined }}>
+      <span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150" style={{ background: active ? 'rgba(61,220,151,0.22)' : undefined }}>
         <Icon className="size-5" strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
       </span>
       {item.short}
@@ -136,7 +139,7 @@ export function Sidebar() {
           <TabButton key={t.id} item={t} active={isActive(current, t)} />
         ))}
         <button type="button" onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={more} className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150 active:scale-95" style={{ color: !inTabs && !more ? 'var(--ink)' : 'var(--muted)' }}>
-          <span className="flex h-7 w-12 items-center justify-center rounded-full" style={{ background: !inTabs ? 'rgba(45,212,191,0.22)' : undefined }}>
+          <span className="flex h-7 w-12 items-center justify-center rounded-full" style={{ background: !inTabs ? 'rgba(61,220,151,0.22)' : undefined }}>
             <MoreHorizontal className="size-5" aria-hidden="true" />
           </span>
           More
@@ -158,7 +161,7 @@ export function Sidebar() {
                 <span className="text-sm font-medium">Appearance</span>
                 <ThemeToggle />
               </div>
-              {[...GROUPS.slice(1), { title: 'Account', items: [SETTINGS] }].map((g) => (
+              {[...GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !TABS.includes(i)) })).filter((g) => g.items.length > 0), { title: 'Account', items: [SETTINGS] }].map((g) => (
                 <div key={g.title}>
                   <p className="eyebrow mb-2">{g.title}</p>
                   <div className="grid grid-cols-3 gap-2">

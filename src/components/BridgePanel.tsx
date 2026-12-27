@@ -264,7 +264,7 @@ export function BridgePanel() {
       )}
 
       {result && (
-        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: result.state === 'success' ? 'rgba(45,212,191,0.3)' : 'rgba(245,158,11,0.4)' }} role="status">
+        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: result.state === 'success' ? 'rgba(61,220,151,0.3)' : 'rgba(245,158,11,0.4)' }} role="status">
           <p className="flex items-center gap-2 font-semibold" style={{ color: result.state === 'success' ? 'var(--emerald)' : 'var(--amber)' }}>
             {result.state === 'success' ? <Check className="size-4" aria-hidden="true" /> : <TriangleAlert className="size-4" aria-hidden="true" />}
             {result.state === 'success' ? `Bridge complete: ${result.amount} USDC` : `Bridge stopped${failed ? ` at the ${failed.name} step` : ''}`}

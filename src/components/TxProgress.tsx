@@ -75,8 +75,8 @@ export function TxProgress({ phase, txHash, title }: Props) {
                 <span
                   className="relative mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border"
                   style={{
-                    borderColor: s === 'todo' ? 'var(--border)' : s === 'done' ? 'rgba(45,212,191,0.5)' : 'rgba(45,212,191,0.6)',
-                    background: s === 'done' ? 'rgba(45,212,191,0.14)' : 'transparent',
+                    borderColor: s === 'todo' ? 'var(--border)' : s === 'done' ? 'rgba(61,220,151,0.5)' : 'rgba(61,220,151,0.6)',
+                    background: s === 'done' ? 'rgba(61,220,151,0.14)' : 'transparent',
                     color: 'var(--emerald)',
                   }}
                 >

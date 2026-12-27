@@ -11,7 +11,7 @@ export function FailureNotice({ info, onDismiss }: { info: ErrorInfo | null; onD
     <div
       role="alert"
       className="flex items-start gap-3 rounded-xl border p-3 text-sm"
-      style={{ borderColor: cancelled ? 'rgba(45,212,191,0.4)' : 'rgba(245,158,11,0.4)', background: cancelled ? 'rgba(45,212,191,0.08)' : 'rgba(245,158,11,0.07)' }}
+      style={{ borderColor: cancelled ? 'rgba(61,220,151,0.4)' : 'rgba(245,158,11,0.4)', background: cancelled ? 'rgba(61,220,151,0.08)' : 'rgba(245,158,11,0.07)' }}
     >
       <Icon className="mt-0.5 size-4 shrink-0" style={{ color }} aria-hidden="true" />
       <div className="min-w-0 flex-1">

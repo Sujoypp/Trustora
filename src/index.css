@@ -4,35 +4,36 @@
 
 /* TRUSTORA design system: Midnight Carbon canvas, #0d1320 cards, Circle sapphire and cyan accents. */
 /* Theme tokens. Dark is the default; [data-theme='light'] overrides them. Components use only these variables. */
+/* TRUSTORA 2.0: warm graphite and paper surfaces, a mint accent and Sora headings. Components use only these variables. */
 :root {
-  --bg: #05070c;
-  --card: #0d1320;
-  --card-inner: #0a101c;
-  --header: #05070c;
-  --line: #1e2a40;
-  --ink: #f8fafc;
-  --ink-2: #cbd5e1;
-  --muted: #94a3b8;
-  --subtle: #7a889f;
-  --border: #1e2a40;
-  --border-hot: rgba(45, 212, 191, 0.55);
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-contrast: #05070c;
-  --teal: #2dd4bf;
-  --gold: #e8c47a;
+  --bg: #0a0b0e;
+  --card: #12141a;
+  --card-inner: #0e1015;
+  --header: #0a0b0e;
+  --line: #23262f;
+  --ink: #f4f4f1;
+  --ink-2: #d2d4d9;
+  --muted: #9a9fab;
+  --subtle: #8a909d;
+  --border: #23262f;
+  --border-hot: rgba(61, 220, 151, 0.55);
+  --accent: #3ddc97;
+  --accent-hover: #6be8b4;
+  --accent-contrast: #05110b;
+  --teal: #3ddc97;
+  --gold: #e5c07b;
   --rose: #f472b6;
-  --danger: #fb7185;
+  --danger: #ff7a88;
   --amber: #f5b544;
-  --sapphire: #3b82f6;
-  --sand: #2dd4bf;
-  --glacier: #2dd4bf;
-  --violet: #64748b;
-  --cyan: #2dd4bf;
-  --emerald: #2dd4bf;
-  --glow-a: rgba(59, 130, 246, 0.14);
-  --glow-b: rgba(45, 212, 191, 0.09);
-  --scrim: rgba(2, 4, 8, 0.72);
+  --sapphire: #3ddc97;
+  --sand: #3ddc97;
+  --glacier: #3ddc97;
+  --violet: #8d92ff;
+  --cyan: #3ddc97;
+  --emerald: #3ddc97;
+  --glow-a: rgba(61, 220, 151, 0.12);
+  --glow-b: rgba(141, 146, 255, 0.1);
+  --scrim: rgba(3, 4, 6, 0.74);
   --w-03: rgba(255, 255, 255, 0.03);
   --w-04: rgba(255, 255, 255, 0.04);
   --w-05: rgba(255, 255, 255, 0.05);
@@ -42,47 +43,47 @@
   --w-12: rgba(255, 255, 255, 0.12);
   --w-20: rgba(255, 255, 255, 0.2);
   --w-50: rgba(255, 255, 255, 0.5);
-  --radius: 16px;
+  --radius: 20px;
 }
 
 :root[data-theme='light'] {
-  --bg: #f5f7fb;
+  --bg: #f6f5f0;
   --card: #ffffff;
-  --card-inner: #f1f5fa;
-  --header: #f5f7fb;
-  --line: #e1e7f0;
-  --ink: #0b1220;
-  --ink-2: #334155;
-  --muted: #52607a;
-  --subtle: #64748b;
-  --border: #e1e7f0;
-  --border-hot: rgba(37, 99, 235, 0.5);
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --card-inner: #f0efe9;
+  --header: #f6f5f0;
+  --line: #e4e2d9;
+  --ink: #14130f;
+  --ink-2: #3a3933;
+  --muted: #5c5b53;
+  --subtle: #66655b;
+  --border: #e4e2d9;
+  --border-hot: rgba(10, 122, 85, 0.5);
+  --accent: #0a7a55;
+  --accent-hover: #086847;
   --accent-contrast: #ffffff;
-  --teal: #0f766e;
-  --gold: #a16207;
+  --teal: #0a7a55;
+  --gold: #8a5a00;
   --rose: #be185d;
-  --danger: #dc2626;
-  --amber: #b45309;
-  --sapphire: #2563eb;
-  --sand: #0f766e;
-  --glacier: #0f766e;
-  --violet: #64748b;
-  --cyan: #0f766e;
-  --emerald: #0f766e;
-  --glow-a: rgba(59, 130, 246, 0.13);
-  --glow-b: rgba(20, 184, 166, 0.1);
-  --scrim: rgba(15, 23, 42, 0.45);
-  --w-03: rgba(15, 23, 42, 0.03);
-  --w-04: rgba(15, 23, 42, 0.04);
-  --w-05: rgba(15, 23, 42, 0.05);
-  --w-06: rgba(15, 23, 42, 0.06);
-  --w-08: rgba(15, 23, 42, 0.08);
-  --w-10: rgba(15, 23, 42, 0.1);
-  --w-12: rgba(15, 23, 42, 0.12);
-  --w-20: rgba(15, 23, 42, 0.2);
-  --w-50: rgba(15, 23, 42, 0.5);
+  --danger: #c62839;
+  --amber: #a15c07;
+  --sapphire: #0b8f63;
+  --sand: #0a7a55;
+  --glacier: #0a7a55;
+  --violet: #5b5fd6;
+  --cyan: #0a7a55;
+  --emerald: #0a7a55;
+  --glow-a: rgba(61, 220, 151, 0.18);
+  --glow-b: rgba(141, 146, 255, 0.14);
+  --scrim: rgba(20, 19, 15, 0.45);
+  --w-03: rgba(20, 19, 15, 0.03);
+  --w-04: rgba(20, 19, 15, 0.04);
+  --w-05: rgba(20, 19, 15, 0.05);
+  --w-06: rgba(20, 19, 15, 0.06);
+  --w-08: rgba(20, 19, 15, 0.08);
+  --w-10: rgba(20, 19, 15, 0.1);
+  --w-12: rgba(20, 19, 15, 0.12);
+  --w-20: rgba(20, 19, 15, 0.2);
+  --w-50: rgba(20, 19, 15, 0.5);
 }
 
 * {
@@ -134,7 +135,7 @@ h1,
 h2,
 h3,
 .display {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -156,7 +157,7 @@ p {
 }
 
 ::selection {
-  background: rgba(45,212,191, 0.4);
+  background: rgba(61,220,151, 0.4);
 }
 
 /* Matte slate surface with a hairline border. No blur, no glow. */
@@ -194,7 +195,7 @@ p {
 
 
 .glass-inner:focus-within {
-  border-color: rgba(45,212,191, 0.6);
+  border-color: rgba(61,220,151, 0.6);
   box-shadow: none;
 }
 
@@ -238,7 +239,7 @@ p {
 }
 
 .ghost-btn:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(61, 220, 151, 0.08);
   border-color: var(--border-hot);
 }
 
@@ -261,7 +262,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgba(45,212,191, 0.95);
+  outline: 2px solid rgba(61,220,151, 0.95);
   outline-offset: 2px;
 }
 
@@ -288,9 +289,9 @@ select:focus-visible {
   border: 1px solid transparent;
 }
 
-.chip-ok { color: var(--emerald); background: rgba(45,212,191, 0.1); border-color: rgba(45,212,191, 0.28); }
+.chip-ok { color: var(--emerald); background: rgba(61,220,151, 0.1); border-color: rgba(61,220,151, 0.28); }
 .chip-warn { color: var(--amber); background: rgba(245, 181, 68, 0.1); border-color: rgba(245, 181, 68, 0.28); }
-.chip-info { color: var(--teal); background: rgba(45,212,191, 0.12); border-color: rgba(45,212,191, 0.3); }
+.chip-info { color: var(--teal); background: rgba(61,220,151, 0.12); border-color: rgba(61,220,151, 0.3); }
 .chip-verified { color: var(--gold); background: rgba(232,196,122, 0.1); border-color: rgba(232,196,122, 0.3); }
 .chip-mute { color: var(--muted); background: var(--w-05); border-color: var(--w-08); }
 
@@ -306,7 +307,7 @@ select:focus-visible {
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(45,212,191, 0.55), rgba(45,212,191, 0.35) 55%, rgba(139, 92, 246, 0.3));
+  background: linear-gradient(135deg, rgba(61,220,151, 0.55), rgba(61,220,151, 0.35) 55%, rgba(139, 92, 246, 0.3));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -419,7 +420,7 @@ select:focus-visible {
 
 .module:hover,
 .module:focus-within {
-  border-color: rgba(45,212,191, 0.45);
+  border-color: rgba(61,220,151, 0.45);
   transform: translateY(-2px);
 }
 
@@ -462,7 +463,7 @@ select:focus-visible {
   --error-border: rgba(220, 38, 38, 0.35);
   --info-bg: var(--card);
   --info-text: var(--teal);
-  --info-border: rgba(45,212,191, 0.35);
+  --info-border: rgba(61,220,151, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

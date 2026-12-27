@@ -103,7 +103,7 @@ export function WalletMenu() {
               {isPending ? 'Switching...' : `Switch to ${NETWORK_NAME}`}
             </button>
           )}
-          <p className="text-xs" style={{ color: 'var(--subtle)' }}>TRUSTORA runs on {NETWORK_NAME} only.</p>
+          <p className="text-xs" style={{ color: 'var(--subtle)' }}>Trustora runs on {NETWORK_NAME} only.</p>
         </div>
 
         <div className="grid gap-1">

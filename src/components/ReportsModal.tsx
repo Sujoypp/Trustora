@@ -50,7 +50,7 @@ export function ReportsModal({ onClose }: { onClose: () => void }) {
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className="rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150"
-                style={{ background: tab === t.id ? 'rgba(45,212,191,0.25)' : 'transparent', color: tab === t.id ? 'var(--ink)' : 'var(--muted)' }}
+                style={{ background: tab === t.id ? 'rgba(61,220,151,0.25)' : 'transparent', color: tab === t.id ? 'var(--ink)' : 'var(--muted)' }}
               >
                 {t.label}
               </button>

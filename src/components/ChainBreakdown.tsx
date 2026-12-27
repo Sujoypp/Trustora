@@ -52,7 +52,7 @@ export function ChainBreakdown({ owner, hideBalance }: { owner: Address | undefi
         Read from each chain&apos;s public RPC, so a chain may show Unavailable when its endpoint is busy. Only Arc Mainnet USDC counts toward your balance above.
       </p>
       {elsewhere && (
-        <button type="button" onClick={() => navigate('/bridge')} className="ghost-btn flex min-h-10 items-center gap-2 border px-4 text-sm font-semibold" style={{ borderColor: 'rgba(45,212,191,0.4)', color: 'var(--teal)' }}>
+        <button type="button" onClick={() => navigate('/bridge')} className="ghost-btn flex min-h-10 items-center gap-2 border px-4 text-sm font-semibold" style={{ borderColor: 'rgba(61,220,151,0.4)', color: 'var(--teal)' }}>
           Bridge USDC to Arc <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       )}

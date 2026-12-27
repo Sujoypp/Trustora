@@ -230,14 +230,14 @@ export function GatewayPanel() {
 
       <div role="tablist" aria-label="Gateway action" className="glass-inner grid grid-cols-2 rounded-full p-1">
         {(['settle', 'deposit'] as const).map((id) => (
-          <button key={id} role="tab" aria-selected={mode === id} type="button" disabled={busy} onClick={() => setMode(id)} className="min-h-10 rounded-full text-sm font-semibold transition-colors duration-150" style={{ background: mode === id ? 'rgba(45,212,191,0.16)' : 'transparent', color: mode === id ? 'var(--ink)' : 'var(--muted)' }}>
+          <button key={id} role="tab" aria-selected={mode === id} type="button" disabled={busy} onClick={() => setMode(id)} className="min-h-10 rounded-full text-sm font-semibold transition-colors duration-150" style={{ background: mode === id ? 'rgba(61,220,151,0.16)' : 'transparent', color: mode === id ? 'var(--ink)' : 'var(--muted)' }}>
             {id === 'settle' ? `Settle on ${NETWORK_NAME}` : 'Deposit'}
           </button>
         ))}
       </div>
 
       {done && (
-        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(45,212,191,0.3)', background: 'rgba(45,212,191,0.08)' }} role="status">
+        <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'rgba(61,220,151,0.3)', background: 'rgba(61,220,151,0.08)' }} role="status">
           <p className="flex items-center gap-2 font-semibold" style={{ color: 'var(--emerald)' }}>
             <Check className="size-4" aria-hidden="true" />
             {done.kind === 'deposit' ? 'Deposit confirmed' : 'Settlement submitted'}

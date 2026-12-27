@@ -23,7 +23,7 @@ export function BridgeSteps({ stage, failedAt, from, to }: { stage: BridgeStage;
           <li
             key={s.key}
             className="flex items-start gap-3 rounded-xl border p-3"
-            style={{ borderColor: failed ? 'rgba(244,63,94,0.45)' : active ? 'rgba(45,212,191,0.5)' : done ? 'rgba(45,212,191,0.35)' : 'var(--border)', background: active ? 'rgba(45,212,191,0.05)' : 'transparent' }}
+            style={{ borderColor: failed ? 'rgba(244,63,94,0.45)' : active ? 'rgba(61,220,151,0.5)' : done ? 'rgba(61,220,151,0.35)' : 'var(--border)', background: active ? 'rgba(61,220,151,0.05)' : 'transparent' }}
             aria-current={active ? 'step' : undefined}
           >
             <span

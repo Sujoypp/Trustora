@@ -73,7 +73,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
                   onClick={() => setCurrency(c.code)}
                   title={unavailable ? (fx.failed ? 'Exchange rates could not be loaded' : 'Loading exchange rates') : undefined}
                   className="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: active ? 'rgba(45,212,191,0.25)' : 'transparent', color: active ? 'var(--ink)' : 'var(--muted)' }}
+                  style={{ background: active ? 'rgba(61,220,151,0.25)' : 'transparent', color: active ? 'var(--ink)' : 'var(--muted)' }}
                 >
                   {c.symbol} {c.code}
                 </button>
@@ -116,7 +116,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
               style={
                 net === 0n
                   ? { background: 'var(--w-05)', color: 'var(--muted)' }
-                  : { background: up ? 'rgba(45,212,191,0.12)' : 'rgba(244,63,94,0.12)', color: up ? 'var(--emerald)' : 'var(--danger)' }
+                  : { background: up ? 'rgba(61,220,151,0.12)' : 'rgba(244,63,94,0.12)', color: up ? 'var(--emerald)' : 'var(--danger)' }
               }
             >
               {net !== 0n && (up ? <TrendingUp className="size-3.5" aria-hidden="true" /> : <TrendingDown className="size-3.5" aria-hidden="true" />)}
@@ -166,7 +166,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
         {!connected && (
           <ConnectKitButton.Custom>
             {({ show }) => (
-              <button type="button" onClick={show} className="ghost-btn min-h-12 border px-5 text-sm font-semibold" style={{ borderColor: 'rgba(45,212,191,0.45)', color: 'var(--teal)' }}>
+              <button type="button" onClick={show} className="ghost-btn min-h-12 border px-5 text-sm font-semibold" style={{ borderColor: 'rgba(61,220,151,0.45)', color: 'var(--teal)' }}>
                 Connect Wallet
               </button>
             )}

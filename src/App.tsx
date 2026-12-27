@@ -24,7 +24,7 @@ import {
   loadHistory,
   loadPassport,
   loadReceipt,
-  loadSettings,
+  loadLending, loadSettings,
   loadSwap,
   loadTrustScore,
   loadWallet,
@@ -47,6 +47,7 @@ const TrustScorePage = lazy(loadTrustScore)
 const PassportPage = lazy(loadPassport)
 const BridgePage = lazy(loadBridge)
 const HistoryPage = lazy(loadHistory)
+const LendingPage = lazy(loadLending)
 const SettingsPage = lazy(loadSettings)
 
 const PAGES: Record<string, () => ReactElement> = {
@@ -60,6 +61,7 @@ const PAGES: Record<string, () => ReactElement> = {
   '/receive': () => <ExchangePage />,
   '/swap': () => <SwapPage />,
   '/bridge': () => <BridgePage />,
+  '/lending': () => <LendingPage />,
   '/contract': () => <ContractPage />,
   '/activity': () => <HistoryPage />,
   '/settings': () => <SettingsPage />,

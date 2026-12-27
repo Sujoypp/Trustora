@@ -64,7 +64,7 @@ function DealList() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="Filter deals" className="flex gap-2">
           {tabs.map((t) => (
-            <button key={t.id} type="button" role="tab" aria-selected={filter === t.id} onClick={() => setFilter(t.id)} className="ghost-btn min-h-10 border px-4 text-sm font-semibold" style={filter === t.id ? { borderColor: 'var(--border-hot)', background: 'rgba(59,130,246,0.12)' } : undefined}>
+            <button key={t.id} type="button" role="tab" aria-selected={filter === t.id} onClick={() => setFilter(t.id)} className="ghost-btn min-h-10 border px-4 text-sm font-semibold" style={filter === t.id ? { borderColor: 'var(--border-hot)', background: 'rgba(61,220,151,0.12)' } : undefined}>
               {t.label} <span className="tabular-nums" style={{ color: 'var(--muted)' }}>{t.count}</span>
             </button>
           ))}

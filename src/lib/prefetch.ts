@@ -15,6 +15,7 @@ export const loadSwap: Loader = () => import('@/pages/SwapPage').then((m) => ({ 
 export const loadBridge: Loader = () => import('@/pages/BridgePage').then((m) => ({ default: m.BridgePage }))
 export const loadContract: Loader = () => import('@/pages/ContractPage').then((m) => ({ default: m.ContractPage }))
 export const loadHistory: Loader = () => import('@/pages/HistoryPage').then((m) => ({ default: m.HistoryPage }))
+export const loadLending: Loader = () => import('@/pages/LendingPage').then((m) => ({ default: m.LendingPage }))
 export const loadSettings: Loader = () => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 
 const ROUTE_LOADERS: Record<string, Loader> = {
@@ -27,6 +28,7 @@ const ROUTE_LOADERS: Record<string, Loader> = {
   '/receive': loadExchange,
   '/swap': loadSwap,
   '/bridge': loadBridge,
+  '/lending': loadLending,
   '/contract': loadContract,
   '/activity': loadHistory,
   '/settings': loadSettings,

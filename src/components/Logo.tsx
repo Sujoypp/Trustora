@@ -1,42 +1,52 @@
+import { useId } from 'react'
 import { navigate } from '@/lib/router'
 
 interface MarkProps {
   className?: string
 }
 
-/** The TRUSTORA mark: a hexagon holding a two-tone T, with a small gold diamond beneath it. Flat, with no glow. */
-export function BrandMark({ className = 'h-10 w-auto' }: MarkProps) {
+/** The Trustora mark: a rounded tile with a mint-to-violet gradient holding an ink "T" and a small verification dot. Flat, no glow. */
+export function BrandMark({ className = 'h-10 w-10' }: MarkProps) {
+  const id = useId().replace(/:/g, '')
   return (
-    <svg viewBox="88 40 204 232" className={className} aria-hidden="true" focusable="false">
-      <polygon points="190,48 284,102 284,210 190,264 96,210 96,102" fill="none" stroke="#2A3A55" strokeWidth="3" />
-      <polygon points="128,108 187,108 187,230 165,217 165,132 128,132" fill="#3B82F6" />
-      <polygon points="193,108 252,108 252,132 215,132 215,217 193,230" fill="#2DD4BF" />
-      <polygon points="190,237 200,247 190,257 180,247" fill="#E8C47A" />
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${id}-g`} x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#3DDC97" />
+          <stop offset="1" stopColor="#8D92FF" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="44" height="44" rx="14" fill={`url(#${id}-g)`} />
+      <path d="M13 14h22a2.5 2.5 0 0 1 0 5H26.5v14.5a2.5 2.5 0 0 1-5 0V19H13a2.5 2.5 0 0 1 0-5Z" fill="#0A0B0E" />
+      <circle cx="35.5" cy="34.5" r="3.4" fill="#0A0B0E" />
     </svg>
   )
 }
 
 interface Props {
   size?: 'xs' | 'sm' | 'lg'
-  /** Clicking the logo returns to the dashboard. Turn off where the logo is decorative. */
+  /** Clicking the logo returns to the overview. Turn off where the logo is decorative. */
   interactive?: boolean
 }
 
-/** Icon with the TRUSTORA wordmark to its right. */
+/** Mark with the Trustora wordmark to its right. */
 export function Logo({ size = 'sm', interactive = true }: Props) {
   const lg = size === 'lg'
   const xs = size === 'xs'
   const content = (
     <>
-      <BrandMark className={lg ? 'h-14 w-auto' : xs ? 'h-7 w-auto' : 'h-10 w-auto'} />
-      <span className={`shrink-0 whitespace-nowrap font-semibold ${lg ? 'text-2xl' : xs ? 'text-sm' : 'text-lg'}`} style={{ color: 'var(--ink)', letterSpacing: '0.2em', lineHeight: 1, fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>
-        TRUSTORA
+      <BrandMark className={lg ? 'h-14 w-14' : xs ? 'h-7 w-7' : 'h-9 w-9'} />
+      <span
+        className={`shrink-0 whitespace-nowrap font-semibold ${lg ? 'text-3xl' : xs ? 'text-base' : 'text-xl'}`}
+        style={{ color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1, fontFamily: "'Sora', 'Inter', sans-serif" }}
+      >
+        Trustora
       </span>
     </>
   )
-  if (!interactive) return <div className="flex min-w-0 items-center gap-3">{content}</div>
+  if (!interactive) return <div className="flex min-w-0 items-center gap-2.5">{content}</div>
   return (
-    <button type="button" onClick={() => navigate('/')} aria-label="TRUSTORA home" className="group flex min-w-0 items-center gap-3 rounded-lg active:scale-95">
+    <button type="button" onClick={() => navigate('/')} aria-label="Trustora home" className="group flex min-w-0 items-center gap-2.5 rounded-lg active:scale-95">
       {content}
     </button>
   )

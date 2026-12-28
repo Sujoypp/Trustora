@@ -1,9 +1,11 @@
 import { useState, useSyncExternalStore } from 'react'
-import { useAccount, useAccountEffect } from 'wagmi'
+import { useAccount, useAccountEffect, useSwitchChain } from 'wagmi'
 import { ConnectKitButton } from '@/lib/connectModal'
-import { Loader2, PlugZap, RefreshCw, WifiOff, X } from 'lucide-react'
+import { ArrowLeftRight, Loader2, PlugZap, RefreshCw, WifiOff, X } from 'lucide-react'
 import { probeNetworkNow, useNetworkStatus } from '@/lib/networkReading'
-import { NETWORK_NAME } from '@/lib/trustora'
+import { consumeIntentionalDisconnect } from '@/lib/session'
+import { useRoute } from '@/lib/router'
+import { CHAIN_ID, NETWORK_NAME } from '@/lib/trustora'
 
 const subscribeOnline = (notify: () => void) => {
   window.addEventListener('online', notify)
@@ -46,15 +48,19 @@ function Notice({ tone, icon, title, detail, children }: { tone: 'warn' | 'info'
 export function ConnectionStatus() {
   const online = useOnline()
   const rpc = useNetworkStatus()
-  const { status } = useAccount()
+  const { status, isConnected, chainId } = useAccount()
+  const { switchChain, isPending: switching } = useSwitchChain()
+  const route = useRoute()
   const [lost, setLost] = useState(false)
   useAccountEffect({
     onConnect: () => setLost(false),
-    onDisconnect: () => setLost(true),
+    onDisconnect: () => setLost(!consumeIntentionalDisconnect()),
   })
 
   const reconnecting = status === 'reconnecting'
-  if (online && rpc !== 'down' && !reconnecting && !lost) return null
+  // The bridge screen switches your wallet to other chains on purpose, so the warning stays off there.
+  const wrongNetwork = isConnected && chainId !== undefined && chainId !== CHAIN_ID && route.path !== '/bridge'
+  if (online && rpc !== 'down' && !reconnecting && !lost && !wrongNetwork) return null
 
   return (
     <div className="mb-4 grid gap-2" aria-live="polite">
@@ -63,6 +69,13 @@ export function ConnectionStatus() {
         <Notice tone="warn" icon={<RefreshCw className="size-5" />} title={`${NETWORK_NAME} is not responding`} detail="The network node did not answer. Balances may be out of date. The app keeps retrying every few seconds, and your funds are not affected.">
           <button type="button" onClick={probeNetworkNow} className="ghost-btn min-h-9 border px-3 text-xs font-semibold" style={{ borderColor: 'var(--border)' }}>
             Retry now
+          </button>
+        </Notice>
+      )}
+      {wrongNetwork && (
+        <Notice tone="warn" icon={<ArrowLeftRight className="size-5" />} title="Your wallet is on another network" detail={`Trustora runs on ${NETWORK_NAME}. Switch networks to see your balance and make payments.`}>
+          <button type="button" onClick={() => switchChain({ chainId: CHAIN_ID })} disabled={switching} className="cta min-h-9 px-4 text-xs font-semibold">
+            {switching ? 'Switching...' : `Switch to ${NETWORK_NAME}`}
           </button>
         </Notice>
       )}

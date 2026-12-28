@@ -58,7 +58,7 @@ export const PortfolioStrip = memo(function PortfolioStrip({ connected, balanceR
     <section className="glass relative flex flex-col gap-8 p-6 sm:p-10" aria-label="Total balance">
       <div className="relative min-w-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="eyebrow">Total Trustora balance</p>
+          <p className="eyebrow">Total balance</p>
           <div role="radiogroup" aria-label="Display currency" className="inline-flex rounded-lg border p-0.5" style={{ borderColor: 'var(--border)' }}>
             {CURRENCIES.map((c) => {
               const active = currency === c.code

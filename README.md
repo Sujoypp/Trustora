@@ -13,7 +13,7 @@ Built with [Arc Studio](https://studio.arc.io)
 
 ## What is live and what is coming
 
-Every feature carries one honest status in the app (Live, Beta, Setup needed or Coming Soon), kept in `src/lib/featureStatus.ts`.
+Every feature carries one honest status in the app (Live, Setup needed or Coming Soon), kept in `src/lib/featureStatus.ts`. Features that are built but have no confirmed real transaction yet are listed as Beta on the landing status board only, not as badges on screens.
 
 **Live**
 - **Wallet:** USDC balance, available and locked-in-escrow amounts, Send, Receive with QR codes and payment requests.
@@ -78,6 +78,7 @@ Copy `.env.example` to `.env` and fill in what you have deployed. Restart the de
 - `VITE_TRUSTORA_PAY_ADDRESS_MAINNET`: your TrustoraPay contract on Arc Mainnet. Sending and history stay paused until it is set.
 - `VITE_TRUSTORA_PAY_DEPLOY_BLOCK_MAINNET`: the block it was deployed at. History scans start here.
 - `VITE_TRUSTORA_ESCROW_ADDRESS_MAINNET`: your Smart Escrow V1 contract on Arc Mainnet. Escrow, My Deals, locked balance, Trust Score deals and Trust Passport history stay empty until it is set and passes the app's checks.
+- `VITE_WALLETCONNECT_PROJECT_ID` (recommended): a free WalletConnect project id from https://dashboard.reown.com. With it, phone wallets and wallets without a browser extension can connect by QR code or deep link. Without it, only browser wallets connect (including wallet apps' built-in browsers). It is a public id, safe to ship in the browser.
 - `VITE_LIFI_API_KEY` (optional): a LI.FI API key for higher rate limits. LI.FI works without one. It is visible in the browser, so never use a key that needs to stay secret.
 - `RPC_PROXY_BASE_URL`, `RPC_PROXY_TOKEN`, `RPC_PROXY_CHAINS`: provisioned by Arc Studio. Optional outside Arc Studio.
 

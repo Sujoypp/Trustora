@@ -7,9 +7,11 @@ const TONE: Record<FeatureState, { color: string; bg: string }> = {
   soon: { color: 'var(--muted)', bg: 'var(--w-06)' },
 }
 
-/** A small status pill that always matches the feature table in `featureStatus.ts`. */
-export function StatusChip({ feature, state }: { feature?: FeatureId; state?: FeatureState }) {
+/** A small status pill that always matches the feature table in `featureStatus.ts`. Live, Setup needed and Coming Soon are shown; Beta only on request. */
+export function StatusChip({ feature, state, showBeta = false }: { feature?: FeatureId; state?: FeatureState; showBeta?: boolean }) {
   const s = state ?? (feature ? FEATURES[feature].state : 'soon')
+  // Beta is not shown as a badge on tiles, tabs or panels. It only appears in the status board, where the details are spelled out.
+  if (s === 'beta' && !showBeta) return null
   const tone = TONE[s]
   return (
     <span

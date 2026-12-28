@@ -3,7 +3,7 @@ import { NetworkPill } from '@/components/NetworkPill'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { WalletMenu } from '@/components/WalletMenu'
 
-/** Top bar: brand on the left, live network status and the wallet menu on the right. */
+/** Top bar: brand on the left; the theme switch, live network status and the wallet menu on the right, on every screen size. */
 export function Header() {
   return (
     <header
@@ -12,7 +12,7 @@ export function Header() {
     >
       <Logo />
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <ThemeToggle className="hidden sm:flex" />
+        <ThemeToggle />
         <NetworkPill />
         <WalletMenu />
       </div>

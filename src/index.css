@@ -494,3 +494,51 @@ select:focus-visible {
     animation: none;
   }
 }
+
+/* Touch and small screens: no sideways scroll, no double-tap delay, comfortable targets, and no zoom-on-focus on iOS. */
+html,
+body {
+  overflow-x: clip;
+}
+button,
+[role='tab'],
+[role='radio'],
+a,
+select,
+label {
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  button:not([role='switch']),
+  [role='tab'],
+  select {
+    min-height: 40px;
+  }
+  input.text-sm,
+  input.text-xs,
+  textarea.text-sm,
+  textarea.text-xs,
+  select.text-sm,
+  select.text-xs {
+    font-size: 16px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* On phones the "Built with" badge sits above the bottom tab bar instead of covering its buttons. */
+@media (max-width: 767px) {
+  .studio-watermark {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    right: 12px !important;
+    padding: 6px 12px !important;
+  }
+}
+
+/* The "Built with" badge must never sit above dialogs, sheets or the receipt: it would cover their buttons. */
+.studio-watermark {
+  z-index: 35 !important;
+}

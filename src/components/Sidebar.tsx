@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Activity, ArrowLeftRight, Fingerprint, Handshake, Landmark, LayoutGrid, ListChecks, Repeat, MoreHorizontal, Settings, ShieldCheck, Wallet, X, type LucideIcon } from 'lucide-react'
 import { BrandMark } from '@/components/Logo'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { prefetchRoute } from '@/lib/prefetch'
 import { navigate, useRoute } from '@/lib/router'
 import { matchRoute, menuItemFor, type NavId } from '@/lib/routes'
@@ -157,10 +156,6 @@ export function Sidebar() {
               </button>
             </div>
             <div className="space-y-4">
-              <div className="flex items-center justify-between rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border)' }}>
-                <span className="text-sm font-medium">Appearance</span>
-                <ThemeToggle />
-              </div>
               {[...GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !TABS.includes(i)) })).filter((g) => g.items.length > 0), { title: 'Account', items: [SETTINGS] }].map((g) => (
                 <div key={g.title}>
                   <p className="eyebrow mb-2">{g.title}</p>

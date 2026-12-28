@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { Popover } from '@/components/Popover'
 import { useApp } from '@/lib/appContext'
 import { formatUsdc, shortAddress } from '@/lib/format'
+import { markIntentionalDisconnect } from '@/lib/session'
 import { CHAIN_ID, NETWORK_NAME } from '@/lib/trustora'
 import { buildAddressExplorerUrl } from '@/onchain-facts'
 
@@ -113,7 +114,7 @@ export function WalletMenu() {
           <button type="button" onClick={() => { setOpen(false); openConnect(true) }} className="ghost-btn flex min-h-10 items-center gap-2 rounded-lg px-3 text-left text-sm" style={{ color: 'var(--ink-2)' }}>
             <Repeat className="size-4" aria-hidden="true" /> Switch wallet
           </button>
-          <button type="button" onClick={() => { setOpen(false); disconnect() }} className="ghost-btn flex min-h-10 items-center gap-2 rounded-lg px-3 text-left text-sm" style={{ color: 'var(--danger)' }}>
+          <button type="button" onClick={() => { setOpen(false); markIntentionalDisconnect(); disconnect() }} className="ghost-btn flex min-h-10 items-center gap-2 rounded-lg px-3 text-left text-sm" style={{ color: 'var(--danger)' }}>
             <LogOut className="size-4" aria-hidden="true" /> Disconnect
           </button>
         </div>

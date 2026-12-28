@@ -12,7 +12,7 @@ export const CURRENCIES: { code: Currency; symbol: string }[] = [
 export const symbolOf = (c: Currency) => CURRENCIES.find((x) => x.code === c)?.symbol ?? '$'
 
 /** Reference rates from the European Central Bank, served by Frankfurter (no key needed). */
-const RATE_URL = 'https://api.frankfurter.app/latest?from=USD&to=EUR,GBP'
+const RATE_URL = 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP'
 const CACHE_KEY = 'trustora:fx'
 const MAX_AGE_MS = 6 * 60 * 60 * 1000
 

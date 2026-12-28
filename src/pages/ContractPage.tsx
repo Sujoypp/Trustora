@@ -93,7 +93,7 @@ export function ContractPage() {
                   href={`https://arc.etherscan.io/address/${ROUTER_ADDRESS}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2"
+                  className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium underline underline-offset-2"
                   style={{ color: 'var(--teal)' }}
                 >
                   View on Arc Etherscan
@@ -103,7 +103,7 @@ export function ContractPage() {
                   href={buildAddressExplorerUrl(CHAIN_ID, ROUTER_ADDRESS)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2"
+                  className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium underline underline-offset-2"
                   style={{ color: 'var(--teal)' }}
                 >
                   View on Arc Explorer

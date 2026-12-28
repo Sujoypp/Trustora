@@ -23,7 +23,6 @@ export default defineConfig({
       'wagmi/connectors',
       'viem',
       'viem/chains',
-      'connectkit',
       'lucide-react',
       'sonner',
       'vite-plugin-node-polyfills/shims/buffer',

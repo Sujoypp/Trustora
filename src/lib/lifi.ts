@@ -42,7 +42,7 @@ export interface LifiQuote {
 export class LifiError extends Error {}
 
 const headers = (): Record<string, string> => {
-  const key = import.meta.env.VITE_LIFI_API_KEY as string | undefined
+  const key = import.meta.env.VITE_LIFI_API_KEY
   return key ? { 'x-lifi-api-key': key } : {}
 }
 

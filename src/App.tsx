@@ -8,6 +8,7 @@ import { Header } from '@/components/Header'
 import { Sidebar } from '@/components/Sidebar'
 import { PageSkeleton } from '@/components/states'
 import { OverviewPage } from '@/pages/OverviewPage'
+import { ConnectDialogHost } from '@/lib/connectModal'
 import { LandingPage } from '@/pages/LandingPage'
 import { useUsdcBalance } from '@/hooks/useUsdcBalance'
 import { usePaymentHistory } from '@/hooks/usePaymentHistory'
@@ -196,6 +197,7 @@ export default function App() {
 
   return (
     <AppContext.Provider value={data}>
+      <ConnectDialogHost />
       {showLanding ? (
         <LandingPage onEnter={enter} />
       ) : (

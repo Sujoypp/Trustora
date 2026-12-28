@@ -9,10 +9,7 @@ import { Amount, parseAmount, usdcDecimalsFor } from '@/onchain-money'
 import { TxProgress } from '@/components/TxProgress'
 import { ReceivePanel } from '@/components/ReceivePanel'
 import { RecipientField } from '@/components/RecipientField'
-import { MultisigGuard } from '@/components/MultisigGuard'
 import { CostSummary } from '@/components/CostSummary'
-import { GasInUsdc } from '@/components/GasInUsdc'
-import { useGuard } from '@/lib/guard'
 import { MASK } from '@/lib/prefs'
 import { useSendPayment } from '@/hooks/useSendPayment'
 import { CHAIN_ID, MAX_NOTE_BYTES, ROUTER_ADDRESS, type Payment, type Rail, type ReceiptData } from '@/lib/trustora'
@@ -105,9 +102,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
   }
   if (bytes > MAX_NOTE_BYTES) problems.push(`Note is ${bytes - MAX_NOTE_BYTES} bytes too long.`)
 
-  const [guard, patchGuard] = useGuard(address)
-  const guardTriggered = guard.enabled && amountRaw !== null && amountRaw >= BigInt(guard.threshold) * 1_000_000n
-  const needsConfirm = guardTriggered || (warnAbove > 0 && amountRaw !== null && amountRaw >= BigInt(warnAbove) * 1_000_000n)
+  const needsConfirm = (warnAbove > 0 && amountRaw !== null && amountRaw >= BigInt(warnAbove) * 1_000_000n)
   const ready =
     Boolean(recipient) && amountRaw !== null && problems.length === 0 && Boolean(ROUTER_ADDRESS) && (!needsConfirm || checked)
 
@@ -277,10 +272,6 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
           </div>
         </label>
 
-        <MultisigGuard guard={guard} onChange={patchGuard} disabled={busy} triggered={guardTriggered} />
-
-        <GasInUsdc feeUsdc={fee?.usdc} loading={feeLoading} />
-
         <CostSummary amountRaw={amountRaw} feeUsdc={fee?.usdc} feeLoading={feeLoading} approval={fee?.kind === 'approval'} />
 
         <AnimatePresence initial={false}>
@@ -313,7 +304,7 @@ export function SendTerminal({ balance, onPending, onSettled, onSuccess, warnAbo
           <label className="flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: 'rgba(245,158,11,0.4)', background: 'rgba(245,158,11,0.07)' }}>
             <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 size-4 accent-violet-500" />
             <span className="text-pretty" style={{ color: 'var(--ink-2)' }}>
-              {guardTriggered ? 'This payment is above my multisig guard threshold. I have double-checked the recipient and the amount.' : 'This is a large payment. I have double-checked the recipient and the amount.'}
+              This is a large payment. I have double-checked the recipient and the amount.
             </span>
           </label>
         )}

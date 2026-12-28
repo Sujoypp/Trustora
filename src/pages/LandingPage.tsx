@@ -78,7 +78,7 @@ function StatusRow({ id }: { id: FeatureId }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
       <span className="text-sm font-semibold">{FEATURES[id].label}</span>
-      <StatusChip feature={id} state={state} />
+      <StatusChip feature={id} state={state} showBeta />
       <span className="basis-full text-xs sm:basis-auto sm:flex-1 sm:text-right" style={{ color: 'var(--muted)' }}>{FEATURES[id].note}</span>
     </li>
   )
@@ -159,7 +159,7 @@ export function LandingPage({ onEnter }: { onEnter: (to?: string) => void }) {
           <section id="status" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 md:py-16">
             <p className="eyebrow">Status</p>
             <h2 className="display mt-2 text-3xl font-semibold sm:text-4xl" style={{ letterSpacing: '-0.025em' }}>What is live, and what is not</h2>
-            <p className="mt-3 max-w-2xl text-base" style={{ color: 'var(--muted)' }}>Every feature carries its real status. Beta means tested against live services but waiting for a first confirmed transaction. Coming Soon means nothing is available yet.</p>
+            <p className="mt-3 max-w-2xl text-base" style={{ color: 'var(--muted)' }}>Live means built and tested end to end. Beta means built and checked against live services, but a first real transaction has not been confirmed yet. Setup needed and Coming Soon are not available to use.</p>
             <ul className="glass mt-8 divide-y px-5" style={{ borderColor: 'var(--border)' }}>
               {STATUS_ROWS.map((id) => <StatusRow key={id} id={id} />)}
             </ul>
